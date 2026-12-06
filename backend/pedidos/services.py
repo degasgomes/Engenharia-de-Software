@@ -8,6 +8,7 @@ o pedido segue para a triagem sem sugestões.
 from django.db import transaction
 from django.db.models import Max
 
+from colaboracao.models import Comentario
 from colaboracao.services import por_na_fila
 from contas.models import Perfil
 from integracao_ia import adaptador
@@ -38,11 +39,14 @@ def codigo(pedido):
     return f"F-{pedido.pk:03d}"
 
 
+def e_autor_ou_gestor(utilizador, pedido):
+    """Quem pode editar um pedido: o autor e o Gestor de Produto."""
+    return utilizador.id == pedido.autor_id or utilizador.perfil == Perfil.GESTOR_PRODUTO
+
+
 def pode_editar(utilizador, pedido):
     """O autor e o Gestor de Produto editam, enquanto o pedido não estiver terminado."""
-    return pedido.aceita_votos and (
-        utilizador.id == pedido.autor_id or utilizador.perfil == Perfil.GESTOR_PRODUTO
-    )
+    return pedido.aceita_votos and e_autor_ou_gestor(utilizador, pedido)
 
 
 def aprovar(pedido):
@@ -157,7 +161,7 @@ def processar_submissao(pedido: Pedido):
 
 
 def fundir(pedido, destino):
-    """Triagem: o duplicado fica Rejeitado e os seus votos passam para o pedido que fica."""
+    """Triagem: o duplicado fica Rejeitado; votos, etiquetas e comentários passam para o destino."""
     if pedido.pk == destino.pk:
         raise FusaoInvalida("Um pedido não se funde consigo próprio.")
     if not destino.aceita_votos:
@@ -166,6 +170,8 @@ def fundir(pedido, destino):
         for voto in list(Voto.objects.filter(pedido=pedido)):
             Voto.objects.get_or_create(utilizador_id=voto.utilizador_id, pedido=destino)
         Voto.objects.filter(pedido=pedido).delete()
+        destino.tags.add(*pedido.tags.all())
+        Comentario.objects.filter(pedido=pedido).update(pedido=destino)
         pedido.duplicado_de = destino
         pedido.save(update_fields=["duplicado_de"])
         pedido.rejeitar(f"Duplicado de {codigo(destino)}. Os votos foram transferidos.")

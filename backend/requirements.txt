@@ -6,3 +6,5 @@ argon2-cffi>=23.1
 psycopg[binary]>=3.2
 celery[redis]>=5.4
 anthropic>=2.8,<3
+gunicorn>=23.0
+whitenoise>=6.7

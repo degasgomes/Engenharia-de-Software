@@ -149,8 +149,8 @@ O registo público cria sempre contas de **Cliente**. Os outros perfis atribuem-
 - **Triagem com IA** em cada pedido Em Triagem: prioridade sugerida (impacto e esforço, com
   justificação), categoria sugerida e possíveis duplicados. A IA só sugere: o Gestor aplica a
   sugestão ou decide à mão.
-- **Fundir duplicados**: o pedido duplicado fica Rejeitado, aponta para o original e os seus votos
-  passam para o original (um utilizador nunca conta duas vezes).
+- **Fundir duplicados**: o pedido duplicado fica Rejeitado e aponta para o original. Os votos, as
+  etiquetas e os comentários passam para o original (um utilizador nunca conta duas vezes).
 - Editar qualquer pedido que ainda não esteja terminado.
 
 ### Gestor de Projeto
@@ -279,7 +279,7 @@ Todos os endpoints, exceto os de autenticação, precisam do cabeçalho
 | GET | `/pedidos/{id}/versoes` | autenticado | Histórico de versões do pedido |
 | GET | `/pedidos/{id}/historico` | autenticado | Histórico de estados do pedido |
 | GET, POST | `/pedidos/{id}/comentarios` | autenticado | Lista e cria comentários; `@nome` avisa o mencionado |
-| POST | `/pedidos/{id}/fundir` | Gestor de Produto | Marca o pedido como duplicado de `destino` e passa os votos |
+| POST | `/pedidos/{id}/fundir` | Gestor de Produto | Marca o pedido como duplicado de `destino` e passa os votos, as etiquetas e os comentários |
 | GET | `/mencionaveis` | autenticado | Quem se pode mencionar (`handle`) |
 | GET | `/metricas` | autenticado | Indicadores do Dashboard (a carga das equipas só para a equipa interna) |
 | GET | `/equipas/{id}/workspace` | equipa | Workspace da equipa |
@@ -333,7 +333,7 @@ A documentação interativa está em http://localhost:8000/api/v1/docs.
 | Cada gravação do pedido cria uma versão; um pedido Rejeitado ou Lançado já não se edita | `pedidos/services.py` |
 | Cada mudança de estado do pedido fica no histórico de estados | `Pedido._registar()` |
 | A triagem com IA só sugere; se a IA falhar, o pedido segue para a triagem sem sugestões | `pedidos/services.py`, `integracao_ia/adaptador.py` |
-| Fundir um duplicado rejeita-o e passa os votos, sem votos repetidos; o destino tem de aceitar votos | `pedidos/services.py` |
+| Fundir um duplicado rejeita-o e passa os votos (sem repetidos), as etiquetas e os comentários; o destino tem de aceitar votos | `pedidos/services.py` |
 | Uma story bloqueada (depende de outra por concluir) não arranca | `UserStory.mudar_estado()` |
 | Uma story não depende de si própria nem fecha um ciclo de dependências | `requisitos/serializers.py` |
 | Uma story está em risco se o Sprint terminou, ou termina em 3 dias ou menos e está bloqueada | `UserStory.em_risco` |
@@ -375,7 +375,7 @@ cd backend
 ```
 
 Sem a variável `POSTGRES_DB`, o back-end usa SQLite, o que chega para os testes locais. A CI
-corre os mesmos testes contra PostgreSQL. Neste momento há 174 testes, com cerca de 97% de
+corre os mesmos testes contra PostgreSQL. Neste momento há 180 testes, com cerca de 97% de
 cobertura do código da aplicação. Os testes nunca chamam a IA real nem precisam do Redis: usam
 um adaptador falso e as tarefas do Worker correm no próprio processo.
 
@@ -423,31 +423,61 @@ O workflow `.github/workflows/ci.yml` corre em cada pull request e em cada push 
 - **Front-end:** ESLint, testes Vitest (82 testes) e build.
 - **E2E:** arranca o `docker compose`, corre o Playwright e guarda o relatório como artefacto
   se falhar.
-- **Deployment:** só num push para a `main`, depois dos três jobs anteriores.
+- **Imagens:** constrói as imagens de produção do back-end e do front-end (sem as publicar), para
+  que um erro nos Dockerfiles apareça no pull request e não só no deploy.
+- **Deployment:** só num push para a `main`, depois dos quatro jobs anteriores.
 
 ## Deployment
 
 O job `deploy` da CI corre só num push para a `main`, depois de os testes passarem. Publica as
-imagens do back-end e do front-end em `ghcr.io/<utilizador>/<repositório>/backend` e `/frontend`
-(com as etiquetas `latest` e o hash do commit) e pede o deploy ao alojamento.
+imagens de produção do back-end e do front-end em `ghcr.io/<utilizador>/<repositório>/backend` e
+`/frontend` (com as etiquetas `latest` e o hash do commit) e pede o deploy ao alojamento.
+
+Os dois Dockerfiles têm dois alvos. O `docker compose` usa o alvo `desenvolvimento` (servidores
+de desenvolvimento do Django e do Vite, com recarregamento). A CI publica o alvo `producao`:
+
+| Imagem | Alvo `producao` |
+|---|---|
+| Back-end | gunicorn, `DJANGO_DEBUG=0`, sem as dependências de teste, utilizador sem privilégios, ficheiros estáticos servidos pelo WhiteNoise |
+| Front-end | build do Vite servido pelo nginx, que reencaminha `/api` e `/media` para o back-end |
 
 Para o ligar a um alojamento (Render, Railway, Fly.io ou um servidor):
 
-1. Cria os serviços no alojamento a partir das imagens, mais uma base de dados PostgreSQL e um Redis.
-2. Configura nos serviços as variáveis: `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=0`,
-   `DJANGO_ALLOWED_HOSTS`, `POSTGRES_*`, `REDIS_URL`, `ANTHROPIC_API_KEY` e `GITHUB_WEBHOOK_SECRET`.
+1. Cria os serviços no alojamento a partir das imagens, mais uma base de dados PostgreSQL e um
+   Redis. O Worker usa a imagem do back-end com o comando `celery -A config worker -l info`.
+2. Configura as variáveis do back-end:
+
+   | Variável | Obrigatória | Para quê |
+   |---|---|---|
+   | `DJANGO_SECRET_KEY` | Sim | Sem ela, o back-end não arranca em produção |
+   | `DJANGO_ALLOWED_HOSTS` | Sim | Domínio do back-end |
+   | `DJANGO_CSRF_TRUSTED_ORIGINS` | Para o admin | Endereço `https://` do site |
+   | `POSTGRES_*`, `REDIS_URL` | Sim | Base de dados e fila |
+   | `ANTHROPIC_API_KEY`, `GITHUB_WEBHOOK_SECRET` | Não | IA real e webhook do GitHub |
+   | `CARREGAR_DADOS_EXEMPLO=1` | Não | Só para uma demonstração: cria as contas do README, cujas palavras-passe são públicas |
+
+   No front-end, `BACKEND_URL` é o endereço do back-end (por exemplo `https://featureflow-api.onrender.com`).
 3. Em *Settings → Secrets and variables → Actions*, cria `DEPLOY_HOOK_BACKEND` e
    `DEPLOY_HOOK_FRONTEND` com os endereços de deploy do alojamento.
 
 Sem estes segredos, o job publica as imagens e avisa que o deploy não está configurado.
 
-**Limitações conhecidas:** as imagens usam o servidor de desenvolvimento do Django e do Vite, como
-no `docker compose`, e não um servidor de produção; os anexos ficam no disco do contentor.
+**Limitações conhecidas:** os anexos ficam no disco do contentor e perdem-se quando o contentor
+é recriado. Em produção a sério iriam para um armazenamento de objetos (S3 ou equivalente).
+
+### Segurança da sessão
+
+Os tokens JWT ficam no `localStorage` do browser (ADR-006). É simples e funciona sem cookies nem
+proteção CSRF, mas um ataque de XSS conseguiria lê-los. Para o reduzir: o React escapa todo o
+texto que mostra (a aplicação não usa `dangerouslySetInnerHTML`), o token de acesso dura 30
+minutos e o de renovação um dia. A alternativa seria um cookie `HttpOnly`, que o JavaScript não
+lê, mas que obriga a tratar o CSRF.
 
 ## Fluxo de trabalho
 
 - **Planeamento:** o trabalho é feito no Jira, no espaço "Engenharia de software", com chaves `EDS-xx`.
 - **Branches:** a `main` é estável. Cada item tem a sua branch, `feature/EDS-xx-descricao`.
 - **Commits:** levam a chave do Jira (`EDS-xx: ...`).
-- **Pull requests:** todo o código entra por pull request, com a CI verde e revisão de alguém que não seja o autor.
+- **Pull requests:** todo o código entra por pull request, com a CI verde e revisão de alguém que não seja o autor. O modelo em `.github/pull_request_template.md` lembra a chave do Jira e a lista de verificação.
+- **Merge:** *squash and merge*, com a chave do Jira na mensagem final, para a `main` ter um commit por item.
 - **Documentos:** os PDFs dos diagramas, os ADRs e as atas ficam fora deste repositório, que guarda só o código.

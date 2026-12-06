@@ -2,7 +2,10 @@
 
 import pytest
 
+from colaboracao import services as colaboracao
+from colaboracao.models import Comentario
 from integracao_ia import adaptador
+from pedidos import services
 from pedidos.models import EstadoPedido, Pedido
 from priorizacao.models import Voto
 
@@ -228,3 +231,18 @@ def test_so_se_funde_um_pedido_em_triagem(como, gestor, par):
     Pedido.objects.filter(pk=duplicado.pk).update(estado=EstadoPedido.APROVADO)
     resposta = como(gestor).post(f"{URL}/{duplicado.id}/fundir", {"destino": destino.id})
     assert resposta.status_code == 400
+
+
+def test_fundir_passa_as_etiquetas_para_o_destino(como, gestor, par):
+    destino, duplicado = par
+    services.definir_tags(destino, ["exportação"])
+    services.definir_tags(duplicado, ["exportação", "pdf"])
+    como(gestor).post(f"{URL}/{duplicado.id}/fundir", {"destino": destino.id})
+    assert sorted(t.nome for t in destino.tags.all()) == ["exportação", "pdf"]
+
+
+def test_fundir_passa_os_comentarios_para_o_destino(como, gestor, outro_cliente, par):
+    destino, duplicado = par
+    colaboracao.comentar(duplicado, outro_cliente, "Também preciso disto.")
+    como(gestor).post(f"{URL}/{duplicado.id}/fundir", {"destino": destino.id})
+    assert [c.texto for c in Comentario.objects.filter(pedido=destino)] == ["Também preciso disto."]

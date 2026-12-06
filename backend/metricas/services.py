@@ -93,7 +93,11 @@ def calcular(interno: bool):
         "cycle_time_dias": cycle_time_dias(),
         "progresso_roadmap": round(100 * concluidas / stories.count()) if stories.exists() else 0,
         "stories_em_risco": (
-            sum(1 for s in UserStory.objects.select_related("sprint") if s.em_risco)
+            sum(
+                1
+                for s in UserStory.objects.select_related("sprint").prefetch_related("depende_de")
+                if s.em_risco
+            )
             if interno
             else 0
         ),

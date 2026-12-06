@@ -8,7 +8,6 @@ from rest_framework.response import Response
 from colaboracao import services as colaboracao
 from colaboracao.models import Comentario
 from colaboracao.serializers import ComentarioSerializer
-from contas.models import Perfil
 from contas.permissions import EGestorProduto
 from priorizacao import services as priorizacao
 from priorizacao.models import Voto
@@ -125,10 +124,7 @@ class PedidoViewSet(
     def editar(self, request, pk=None):
         """US 1.4: o autor ou o Gestor de Produto edita; cada alteração gera uma versão."""
         pedido = self.get_object()
-        autorizado = (
-            request.user.id == pedido.autor_id or request.user.perfil == Perfil.GESTOR_PRODUTO
-        )
-        if not autorizado:
+        if not services.e_autor_ou_gestor(request.user, pedido):
             raise PermissionDenied("Só o autor ou o Gestor de Produto edita o pedido.")
         dados = EdicaoSerializer(data=request.data)
         dados.is_valid(raise_exception=True)

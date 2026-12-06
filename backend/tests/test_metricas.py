@@ -2,6 +2,8 @@
 
 from datetime import timedelta
 
+from django.db import connection
+from django.test.utils import CaptureQueriesContext
 from django.utils import timezone
 
 from backlog.models import Sprint
@@ -92,6 +94,31 @@ def test_carga_das_equipas_so_para_a_equipa_interna(
     assert equipas[0]["equipa"] == "Equipa Alfa" and equipas[0]["sprint"] == 1
     rui = next(m for m in equipas[0]["membros"] if m["nome"] == "Rui")
     assert rui["story_points"] == 5
+
+
+def consultas_das_metricas(api, quantas, pedido, sprint):
+    base = UserStory.objects.create(pedido=pedido, descricao="base", ordem_backlog=0)
+    for i in range(quantas):
+        nova = UserStory.objects.create(
+            pedido=pedido, descricao=f"s{i}", ordem_backlog=i + 1, sprint=sprint
+        )
+        nova.depende_de.add(base)
+    with CaptureQueriesContext(connection) as consultas:
+        assert api.get(URL).status_code == 200
+    UserStory.objects.all().delete()
+    return len(consultas)
+
+
+def test_metricas_nao_fazem_uma_consulta_por_story(como, programador, sprint, pedido_aprovado):
+    """Sprint a acabar: o «em risco» precisa das dependências de cada story."""
+    Sprint.objects.filter(pk=sprint.pk).update(
+        data_inicio=timezone.localdate() - timedelta(days=5),
+        data_fim=timezone.localdate() + timedelta(days=2),
+    )
+    api = como(programador)
+    assert consultas_das_metricas(api, 2, pedido_aprovado, sprint) == consultas_das_metricas(
+        api, 8, pedido_aprovado, sprint
+    )
 
 
 def test_metricas_exigem_sessao(api):

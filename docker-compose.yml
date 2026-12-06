@@ -21,13 +21,17 @@ services:
       retries: 20
 
   backend:
-    build: ./backend
+    build:
+      context: ./backend
+      target: desenvolvimento
     environment: &ambiente-backend
       POSTGRES_DB: featureflow
       POSTGRES_USER: featureflow
       POSTGRES_PASSWORD: featureflow
       POSTGRES_HOST: db
       REDIS_URL: redis://redis:6379/0
+      # M-07: carrega as contas e os dados de demonstração numa base de dados vazia.
+      CARREGAR_DADOS_EXEMPLO: "1"
       # ADR-009: a chave do LLM vem do ficheiro .env (fora do Git). Sem chave, usa-se o
       # adaptador falso e não há chamadas à rede.
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
@@ -45,7 +49,9 @@ services:
 
   # O mesmo código do back-end, a consumir a fila: envia os e-mails (consola em desenvolvimento).
   worker:
-    build: ./backend
+    build:
+      context: ./backend
+      target: desenvolvimento
     entrypoint: []
     command: celery -A config worker -l info
     environment: *ambiente-backend
@@ -58,7 +64,9 @@ services:
         condition: service_healthy
 
   frontend:
-    build: ./frontend
+    build:
+      context: ./frontend
+      target: desenvolvimento
     environment:
       VITE_API_PROXY: http://backend:8000
     volumes:
