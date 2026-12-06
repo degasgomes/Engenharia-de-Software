@@ -1,0 +1,42 @@
+@startuml componentes_backend
+!include <C4/C4_Component>
+skinparam dpi 96
+skinparam defaultFontName Helvetica
+title Estrutura do Back-end — Camadas e Módulos (C4 Nível 3)
+Container(spa, "Aplicação Web (SPA)", "React + Vite")
+ContainerDb(db, "Base de Dados", "PostgreSQL")
+ContainerDb(redis, "Fila de Tarefas", "Redis")
+System_Ext(ia, "Serviço de IA", "API de LLM")
+System_Ext(github, "GitHub", "Webhooks")
+Container_Boundary(api, "API Back-end (Django + DRF)") {
+Component(rest, "Camada API", "DRF views, serializers, permissões", "Recebe pedidos HTTP, valida dados, aplica autenticação JWT e permissões por perfil")
+Component(contas, "contas", "Django app", "Utilizadores, perfil (nome e palavra-passe), equipas")
+Component(pedidos, "pedidos", "Django app", "Pedidos, categorias, tags, anexos, versões, histórico de estados, triagem e fusão de duplicados")
+Component(prior, "priorizacao", "Django app", "Votos, esforço e impacto, aprovação")
+Component(backlog, "backlog", "Django app", "Sprints, Definition of Ready, workspace da equipa")
+Component(req, "requisitos", "Django app", "User Stories, critérios de aceitação, Product Backlog, dependências")
+Component(roadmap, "roadmap", "Django app", "Releases, milestones, roadmap visual, Visão Executiva e links de partilha sem conta")
+Component(colab, "colaboracao", "Django app", "Comentários, @menções, notificações e e-mail")
+Component(anal, "metricas", "Django app", "Lead Time, Cycle Time, Velocity, progresso do roadmap, carga das equipas e alertas de atraso")
+Component(iaad, "integracao_ia", "Adaptador", "Única porta de acesso ao LLM: prompts, timeout e alternativa sem IA")
+Component(ghad, "integracao_github", "Adaptador", "Valida a assinatura HMAC e liga commits e PR a pedidos e User Stories")
+}
+Rel(spa, rest, "REST/JSON", "HTTPS")
+Rel(rest, pedidos, "usa")
+Rel(rest, prior, "usa")
+Rel(rest, backlog, "usa")
+Rel(rest, req, "usa")
+Rel(rest, roadmap, "usa")
+Rel(rest, anal, "usa")
+Rel(rest, colab, "usa")
+Rel(rest, contas, "autentica com")
+Rel(pedidos, iaad, "pede triagem")
+Rel(req, iaad, "pede esboço de User Story")
+Rel(iaad, ia, "HTTPS/JSON")
+Rel(colab, redis, "coloca tarefa de e-mail")
+Rel(anal, colab, "avisa os Gestores de Projeto")
+Rel(github, ghad, "Webhook HTTPS")
+Rel(ghad, req, "liga a User Stories")
+Rel(ghad, pedidos, "liga a pedidos")
+Rel_D(anal, db, "todos os módulos usam o ORM", "Django ORM")
+@enduml

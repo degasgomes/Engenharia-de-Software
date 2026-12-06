@@ -1,0 +1,28 @@
+@startuml c4_nivel2_contentores
+!include <C4/C4_Container>
+skinparam dpi 150
+skinparam defaultFontName Helvetica
+title C4 Nível 2 — Diagrama de Contentores
+Person(utilizadores, "Utilizadores", "Cliente, Gestor de Produto, Programador e Gestor de Projeto")
+Person(direcao, "Direção", "Sem conta: só o link de partilha do roadmap")
+System_Boundary(sistema, "Feature Request & Product Roadmap Management System") {
+Container(spa, "Aplicação Web (SPA)", "React + Vite; nginx em produção", "Ecrãs do sistema: portal do cliente, inbox, backlog, sprint board, roadmap e dashboards")
+Container(api, "API Back-end", "Django + Django REST Framework", "Monólito modular com os módulos Contas, Pedidos, Priorização, Backlog, Requisitos, Roadmap, Colaboração e Métricas e os adaptadores de IA e GitHub; autenticação JWT")
+Container(worker, "Worker", "Celery (mesmo código Django)", "Executa as tarefas assíncronas: envio de e-mails e, de hora a hora, a verificação de stories atrasadas")
+ContainerDb(redis, "Fila de Tarefas", "Redis", "Fila de mensagens entre a API e o Worker")
+ContainerDb(db, "Base de Dados", "PostgreSQL", "Utilizadores, pedidos, votos, User Stories, sprints e releases")
+}
+System_Ext(ia, "Serviço de IA", "API de LLM")
+System_Ext(github, "GitHub", "Commits e pull requests")
+System_Ext(email, "Serviço de E-mail", "SMTP")
+Rel(utilizadores, spa, "Usa", "HTTPS")
+Rel(direcao, spa, "Abre o roadmap partilhado", "HTTPS")
+Rel(spa, api, "Chama a API", "REST/JSON, HTTPS")
+Rel(api, db, "Lê e escreve", "Django ORM")
+Rel(api, redis, "Coloca tarefas")
+Rel(worker, redis, "Lê tarefas")
+Rel(worker, db, "Procura stories atrasadas", "Django ORM")
+Rel(api, ia, "Triagem e geração de User Stories", "HTTPS/JSON")
+Rel(worker, email, "Envia e-mails", "SMTP")
+Rel(github, api, "Eventos de commits e PR", "Webhook HTTPS")
+@enduml

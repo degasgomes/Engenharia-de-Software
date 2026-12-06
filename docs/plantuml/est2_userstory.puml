@@ -1,0 +1,38 @@
+@startuml est2_userstory
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 13
+skinparam dpi 96
+skinparam state {
+BackgroundColor #E6F4EA
+BorderColor #333333
+ArrowColor #555555
+}
+title Diagrama de Estados 2 — User Story
+state "A Fazer" as AFazer
+state "Em Progresso" as EmProgresso
+state "Em Revisão" as EmRevisao
+state "Concluído" as Concluido
+[*] -down-> AFazer : gerarUserStory()\nou criar manualmente
+AFazer -down-> EmProgresso : iniciar()\n[não estaBloqueada()]
+EmProgresso -up-> AFazer : devolver
+EmProgresso -down-> EmRevisao : enviar para revisão
+EmRevisao -up-> EmProgresso : alterações pedidas
+EmRevisao -down-> Concluido : revisão aprovada
+Concluido --> [*]
+AFazer : estaPronta() = tem critérios de aceitação;\nexigido para entrar num Sprint (US 3.2)
+EmProgresso : entry / guardar dataInicio (só na 1.ª vez)
+EmProgresso : do / verificar dependências (US 3.3)
+Concluido : entry / guardar dataConclusao
+note right of EmProgresso
+Bloqueada: depende de uma story
+ainda não Concluída (não arranca).
+Em risco: o Sprint terminou, ou termina
+em 3 dias ou menos e está bloqueada.
+end note
+note left of EmProgresso
+A 1.ª story em Em Progresso
+passa o pedido de Planeado
+a Em Desenvolvimento
+end note
+@enduml

@@ -1,0 +1,28 @@
+@startuml uc0_geral
+!include style.iuml
+top to bottom direction
+title Casos de Uso Comuns e Hierarquia de Atores
+actor "Utilizador" as U
+actor "Cliente" as C
+actor "Gestor de Produto" as GP
+actor "Programador" as P
+actor "Gestor de Projeto" as GPJ
+rectangle "Feature Request & Product Roadmap Management System" {
+usecase "Autenticar-se" as UC1
+usecase "Gerir perfil" as UC2
+usecase "Comentar pedido" as UC3
+usecase "Mencionar utilizador\n(@)" as UC4
+usecase "Consultar notificações" as UC5
+usecase "Consultar workspace\nda equipa" as UC6
+}
+U -up- UC1
+U -up- UC2
+U -up- UC3
+U -up- UC5
+U -up- UC6
+UC3 <. UC4 : <<extend>>
+C -up-|> U
+GP -up-|> U
+P -up-|> U
+GPJ -up-|> U
+@enduml
