@@ -187,3 +187,16 @@ export const fundirPedido = (id, destino) => pedir(`/pedidos/${id}/fundir`, { me
 
 export const obterMetricas = () => pedir('/metricas')
 export const obterWorkspace = (equipaId) => pedir(`/equipas/${equipaId}/workspace`)
+
+// --- Perfil, Visão Executiva partilhada e alertas (requisitos finais) ------------------------
+
+export const atualizarPerfil = (dados) => pedir('/auth/eu', { method: 'PATCH', json: dados })
+export const mudarPalavraPasse = (atual, nova) =>
+  pedir('/auth/eu/palavra-passe', { method: 'POST', json: { atual, nova } })
+
+// US 1.4: links só de leitura do roadmap. O roadmap partilhado abre-se sem sessão.
+export const listarPartilhas = () => pedir('/roadmap/partilhas')
+export const criarPartilha = () => pedir('/roadmap/partilhas', { method: 'POST' })
+export const revogarPartilha = (id) => pedir(`/roadmap/partilhas/${id}`, { method: 'DELETE' })
+export const obterRoadmapPublico = (token) =>
+  pedir(`/publico/roadmap/${encodeURIComponent(token)}`, { autenticado: false })

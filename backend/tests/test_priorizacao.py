@@ -177,13 +177,19 @@ def test_dados_de_exemplo_carregam_com_votos(db):
     assert Voto.objects.count() == 6
     assert Pedido.objects.get(pk=3).total_votos() == 2
     # Sprint 4: equipa, sprint, release e User Stories para a demonstração
-    planeado = Pedido.objects.get(pk=5)
-    assert planeado.release.nome == "v1.1"
-    assert planeado.user_stories.count() == 4
-    assert planeado.user_stories.filter(sprint__numero=1, pk=1).get().esta_pronta()
+    agendar = Pedido.objects.get(pk=5)
+    assert agendar.release.nome == "v1.1"
+    assert agendar.user_stories.count() == 4
+    assert agendar.user_stories.filter(sprint__numero=2, pk=1).get().esta_pronta()
     # Sprint 5: etiquetas, triagem com IA, dependências, comentários e ligações ao GitHub
     assert sorted(t.nome for t in Pedido.objects.get(pk=6).tags.all()) == ["pdf", "relatórios"]
     assert Pedido.objects.get(pk=6).sugestoes_ia["duplicados"][0]["id"] == 1
-    assert planeado.user_stories.get(pk=5).bloqueada
-    assert planeado.comentarios.count() == 2
-    assert planeado.ligacoes_github.count() == 1
+    assert agendar.user_stories.get(pk=5).bloqueada
+    assert agendar.comentarios.count() == 2
+    assert agendar.ligacoes_github.count() == 1
+    # Requisitos finais: Velocity do Sprint 1 e uma story atrasada no Sprint 2 (US 4.1 e 4.3)
+    from metricas import services as metricas
+
+    assert agendar.estado == "EM_DESENVOLVIMENTO"
+    assert metricas.velocity()[0]["story_points"] == 13
+    assert [alerta["id"] for alerta in metricas.verificar_atrasos()] == [1]

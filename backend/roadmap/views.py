@@ -1,14 +1,22 @@
-from rest_framework import mixins, status, viewsets
+from django.shortcuts import get_object_or_404
+from rest_framework import mixins, permissions, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
+from rest_framework.views import APIView
 
-from contas.permissions import LeituraParaTodosEscritaParaGestores
+from contas.permissions import EGestor, LeituraParaTodosEscritaParaGestores
 from pedidos.models import TransicaoInvalida
 
 from . import services
-from .models import Release
-from .serializers import AssociarPedidoSerializer, MilestoneSerializer, ReleaseSerializer
+from .models import LinkPartilha, Release
+from .serializers import (
+    AssociarPedidoSerializer,
+    LinkPartilhaSerializer,
+    MilestoneSerializer,
+    ReleasePublicaSerializer,
+    ReleaseSerializer,
+)
 
 
 class ReleaseViewSet(
@@ -19,7 +27,9 @@ class ReleaseViewSet(
 ):
     """O roadmap: Releases com os seus pedidos e Milestones. Todos o veem; os Gestores gerem."""
 
-    queryset = Release.objects.prefetch_related("milestones", "pedidos__user_stories")
+    queryset = Release.objects.prefetch_related(
+        "milestones", "pedidos__user_stories", "pedidos__categoria"
+    )
     serializer_class = ReleaseSerializer
     permission_classes = [LeituraParaTodosEscritaParaGestores]
     pagination_class = None
@@ -54,3 +64,36 @@ class ReleaseViewSet(
         release = self.get_object()
         self._executar(services.publicar, release)
         return self._resposta(release)
+
+
+class LinkPartilhaViewSet(
+    mixins.ListModelMixin,
+    mixins.CreateModelMixin,
+    mixins.DestroyModelMixin,
+    viewsets.GenericViewSet,
+):
+    """US 1.4: os Gestores criam e revogam links só de leitura do roadmap."""
+
+    queryset = LinkPartilha.objects.ativos()
+    serializer_class = LinkPartilhaSerializer
+    permission_classes = [EGestor]
+    pagination_class = None
+
+    def perform_create(self, serializer):
+        serializer.save(criado_por=self.request.user)
+
+    def perform_destroy(self, link):
+        # Revogar em vez de apagar: fica o registo de quem partilhou e quando.
+        link.revogar()
+
+
+class RoadmapPublicoView(APIView):
+    """GET /publico/roadmap/{token}: a Visão Executiva, sem sessão e sem poder alterar nada."""
+
+    permission_classes = [permissions.AllowAny]
+    authentication_classes = []
+
+    def get(self, request, token):
+        get_object_or_404(LinkPartilha.objects.ativos(), token=token)
+        releases = Release.objects.prefetch_related("milestones", "pedidos__categoria")
+        return Response({"releases": ReleasePublicaSerializer(releases, many=True).data})

@@ -9,6 +9,8 @@ from .permissions import EDaEquipa, EGestor
 from .serializers import (
     EquipaSerializer,
     MembroSerializer,
+    PalavraPasseSerializer,
+    PerfilSerializer,
     RegistoSerializer,
     UtilizadorSerializer,
 )
@@ -21,8 +23,27 @@ class RegistoView(generics.CreateAPIView):
 
 
 class EuView(APIView):
+    """O próprio utilizador: consultar e mudar o nome (Gerir perfil)."""
+
     def get(self, request):
         return Response(UtilizadorSerializer(request.user).data)
+
+    def patch(self, request):
+        dados = PerfilSerializer(request.user, data=request.data, partial=True)
+        dados.is_valid(raise_exception=True)
+        dados.save()
+        return Response(dados.data)
+
+
+class PalavraPasseView(APIView):
+    """Mudar a palavra-passe, confirmando a atual. Os tokens já emitidos continuam válidos."""
+
+    def post(self, request):
+        dados = PalavraPasseSerializer(data=request.data, context={"request": request})
+        dados.is_valid(raise_exception=True)
+        request.user.set_password(dados.validated_data["nova"])
+        request.user.save(update_fields=["password"])
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 class UtilizadorInternoListView(generics.ListAPIView):

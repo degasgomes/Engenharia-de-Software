@@ -1,9 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import * as api from '../api.js'
 import { useSessao } from '../sessao.jsx'
 import { useDados } from '../useDados.js'
-import { Erro, Estado, Pagina } from '../componentes/index.js'
+import { Erro, Estado, Pagina, VisaoExecutiva } from '../componentes/index.js'
 import { calcularGantt } from '../gantt.js'
 import { codigoPedido, dataCurta } from '../formatos.js'
 
@@ -47,6 +47,51 @@ function Gantt({ releases }) {
         <span className="gantt-milestone amostra" /> milestone
         <span className="gantt-hoje amostra" /> hoje
       </p>
+    </section>
+  )
+}
+
+// A Visão Executiva interna usa o mesmo formato que o link partilhado (estado por extenso).
+const paraExecutiva = (releases) =>
+  releases.map((r) => ({ ...r, pedidos: r.pedidos.map((p) => ({ titulo: p.titulo, categoria: p.categoria, estado: p.estado_display })) }))
+
+const linkDe = (token) => `${window.location.origin}/partilha/${token}`
+
+// US 1.4: links só de leitura, para a administração ver o roadmap sem criar conta.
+function Partilhas() {
+  const [links, setLinks] = useState([])
+  const [erro, setErro] = useState(null)
+
+  const carregar = () => api.listarPartilhas().then(setLinks).catch(setErro)
+  useEffect(() => {
+    carregar()
+  }, [])
+
+  async function executar(acao) {
+    setErro(null)
+    try {
+      await acao()
+      await carregar()
+    } catch (err) {
+      setErro(err)
+    }
+  }
+
+  return (
+    <section className="cartao">
+      <div className="cabecalho-cartao">
+        <h2>Partilhar</h2>
+        <button className="secundario" onClick={() => executar(api.criarPartilha)}>Gerar link de partilha</button>
+      </div>
+      <p className="suave nota-curta">Quem tiver o link vê esta Visão Executiva sem conta e sem poder alterar nada. Revogar corta o acesso de imediato.</p>
+      <Erro erro={erro} />
+      {links.map((l) => (
+        <div key={l.id} className="linha-formulario">
+          <input readOnly value={linkDe(l.token)} aria-label="Link de partilha" onFocus={(e) => e.target.select()} />
+          <button className="secundario" onClick={() => navigator.clipboard?.writeText(linkDe(l.token))}>Copiar</button>
+          <button onClick={() => executar(() => api.revogarPartilha(l.id))}>Revogar</button>
+        </div>
+      ))}
     </section>
   )
 }
@@ -133,14 +178,35 @@ export default function Roadmap() {
     return { releases, pedidos }
   })
   const [nova, setNova] = useState({ nome: '', data_prevista: '' })
+  const [executiva, setExecutiva] = useState(false)
 
   if (!dados) return <Pagina titulo="Roadmap">{erro ? <Erro erro={erro} /> : <p className="info">A carregar…</p>}</Pagina>
   const aprovados = dados.pedidos.filter((p) => p.estado === 'APROVADO')
 
   return (
     <Pagina titulo="Roadmap">
+      <div className="acoes margem">
+        <button className={executiva ? 'primario' : 'secundario'} aria-pressed={executiva} onClick={() => setExecutiva(!executiva)}>
+          Visão Executiva
+        </button>
+      </div>
       <Gantt releases={dados.releases} />
       <Erro erro={erro} />
+      {executiva ? (
+        <>
+          {podePlanear && <Partilhas />}
+          <VisaoExecutiva releases={paraExecutiva(dados.releases)} />
+        </>
+      ) : (
+        <RoadmapCompleto dados={dados} aprovados={aprovados} executar={executar} ocupado={ocupado} podePlanear={podePlanear} nova={nova} setNova={setNova} />
+      )}
+    </Pagina>
+  )
+}
+
+function RoadmapCompleto({ dados, aprovados, executar, ocupado, podePlanear, nova, setNova }) {
+  return (
+    <>
       {dados.releases.length === 0 && <p className="info">Ainda não há releases planeadas.</p>}
       {podePlanear && (
         <form
@@ -158,6 +224,6 @@ export default function Roadmap() {
       {dados.releases.map((r) => (
         <Release key={r.id} release={r} aprovados={aprovados} executar={executar} ocupado={ocupado} podePlanear={podePlanear} />
       ))}
-    </Pagina>
+    </>
   )
 }

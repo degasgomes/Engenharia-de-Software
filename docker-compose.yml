@@ -53,7 +53,8 @@ services:
       context: ./backend
       target: desenvolvimento
     entrypoint: []
-    command: celery -A config worker -l info
+    # -B: o Worker também agenda as tarefas periódicas (alerta de atraso, US 4.3).
+    command: celery -A config worker -B -l info
     environment: *ambiente-backend
     volumes:
       - ./backend:/app
