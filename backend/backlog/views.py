@@ -1,15 +1,16 @@
-from django.db.models import Prefetch
 from django.shortcuts import get_object_or_404
 from rest_framework import mixins, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.exceptions import APIException
 from rest_framework.response import Response
+from rest_framework.views import APIView
 
+from contas.models import Equipa
 from contas.permissions import EDaEquipa, EGestor
-from requisitos.models import UserStory
+from contas.serializers import EquipaSerializer
+from requisitos.serializers import UserStorySerializer
 
 from . import services
-from .models import Sprint
 from .serializers import EntradaNoSprintSerializer, SprintSerializer
 
 
@@ -30,12 +31,7 @@ class SprintViewSet(
     pagination_class = None
 
     def get_queryset(self):
-        stories = UserStory.objects.select_related(
-            "pedido", "sprint", "responsavel"
-        ).prefetch_related("criterios")
-        return Sprint.objects.select_related("equipa").prefetch_related(
-            Prefetch("user_stories", queryset=stories), "equipa__membros"
-        )
+        return services.sprints_com_stories()
 
     def get_permissions(self):
         if self.action in ("list", "retrieve"):
@@ -67,3 +63,36 @@ class SprintViewSet(
         sprint = self.get_object()
         services.retirar_do_sprint(sprint, get_object_or_404(sprint.user_stories, pk=story_id))
         return self._resposta(sprint)
+
+
+class WorkspaceView(APIView):
+    """Team workspace: Sprint atual, carga, stories em risco e conversa recente da equipa."""
+
+    permission_classes = [EDaEquipa]
+
+    def get(self, request, pk):
+        equipa = get_object_or_404(Equipa.objects.prefetch_related("membros"), pk=pk)
+        dados = services.workspace(equipa)
+        atual = dados["sprint_atual"]
+        return Response(
+            {
+                "equipa": EquipaSerializer(equipa).data,
+                "sprint_atual": SprintSerializer(atual).data if atual else None,
+                "sprints": [
+                    {"id": s.id, "numero": s.numero, "objetivo": s.objetivo}
+                    for s in dados["sprints"]
+                ],
+                "em_risco": UserStorySerializer(dados["em_risco"], many=True).data,
+                "comentarios_recentes": [
+                    {
+                        "id": c.id,
+                        "autor": c.autor.nome,
+                        "texto": c.texto,
+                        "data": c.data,
+                        "pedido": c.pedido_id,
+                        "pedido_titulo": c.pedido.titulo,
+                    }
+                    for c in dados["comentarios_recentes"]
+                ],
+            }
+        )

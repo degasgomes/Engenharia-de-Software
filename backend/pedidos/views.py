@@ -5,6 +5,9 @@ from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
 from rest_framework.response import Response
 
+from colaboracao import services as colaboracao
+from colaboracao.models import Comentario
+from colaboracao.serializers import ComentarioSerializer
 from contas.permissions import EGestorProduto
 from priorizacao import services as priorizacao
 from priorizacao.models import Voto
@@ -16,9 +19,13 @@ from .models import Categoria, Pedido, TransicaoInvalida
 from .serializers import (
     AvaliacaoSerializer,
     CategoriaSerializer,
+    EdicaoSerializer,
+    FusaoSerializer,
     PedidoSerializer,
     RejeicaoSerializer,
     SubmeterPedidoSerializer,
+    TransicaoSerializer,
+    VersaoSerializer,
 )
 
 
@@ -38,7 +45,12 @@ class PedidoViewSet(
         )
         return (
             Pedido.objects.select_related("autor", "categoria", "release")
-            .prefetch_related("anexos", "user_stories")
+            .prefetch_related(
+                "anexos",
+                "user_stories__ligacoes_github",
+                "tags",
+                "ligacoes_github",
+            )
             .annotate(
                 total_votos=Count("votos__utilizador", distinct=True),
                 votado=Exists(votos_do_utilizador),
@@ -47,7 +59,7 @@ class PedidoViewSet(
         )
 
     def get_permissions(self):
-        if self.action in ("partial_update", "aprovar", "rejeitar", "user_stories"):
+        if self.action in ("partial_update", "aprovar", "rejeitar", "user_stories", "fundir"):
             return [EGestorProduto()]
         return super().get_permissions()
 
@@ -82,7 +94,7 @@ class PedidoViewSet(
     def aprovar(self, request, pk=None):
         pedido = self.get_object()
         try:
-            pedido.aprovar()
+            services.aprovar(pedido)
         except TransicaoInvalida as erro:
             raise ValidationError({"detail": str(erro)}) from erro
         return self._resposta(pedido)
@@ -93,7 +105,7 @@ class PedidoViewSet(
         serializer = RejeicaoSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         try:
-            pedido.rejeitar(serializer.validated_data["justificacao"])
+            services.rejeitar(pedido, serializer.validated_data["justificacao"])
         except TransicaoInvalida as erro:
             raise ValidationError({"detail": str(erro)}) from erro
         return self._resposta(pedido)
@@ -107,6 +119,55 @@ class PedidoViewSet(
         except requisitos.PedidoNaoAprovado as erro:
             raise ValidationError({"detail": str(erro)}) from erro
         return Response(UserStorySerializer(story).data, status.HTTP_201_CREATED)
+
+    @action(detail=True, methods=["patch"])
+    def editar(self, request, pk=None):
+        """US 1.4: o autor ou o Gestor de Produto edita; cada alteração gera uma versão."""
+        pedido = self.get_object()
+        if not services.e_autor_ou_gestor(request.user, pedido):
+            raise PermissionDenied("Só o autor ou o Gestor de Produto edita o pedido.")
+        dados = EdicaoSerializer(data=request.data)
+        dados.is_valid(raise_exception=True)
+        try:
+            services.editar_pedido(pedido, request.user, dados.validated_data)
+        except services.EdicaoNaoPermitida as erro:
+            raise ValidationError({"detail": str(erro)}) from erro
+        return self._resposta(pedido)
+
+    @action(detail=True, methods=["get"])
+    def versoes(self, request, pk=None):
+        pedido = self.get_object()
+        return Response(VersaoSerializer(pedido.versoes.select_related("autor"), many=True).data)
+
+    @action(detail=True, methods=["get"])
+    def historico(self, request, pk=None):
+        pedido = self.get_object()
+        return Response(TransicaoSerializer(pedido.transicoes.all(), many=True).data)
+
+    @action(detail=True, methods=["get", "post"])
+    def comentarios(self, request, pk=None):
+        pedido = self.get_object()
+        if request.method == "GET":
+            lista = Comentario.objects.filter(pedido=pedido).select_related("autor")
+            return Response(
+                ComentarioSerializer(lista.prefetch_related("mencionados"), many=True).data
+            )
+        dados = ComentarioSerializer(data=request.data)
+        dados.is_valid(raise_exception=True)
+        comentario = colaboracao.comentar(pedido, request.user, dados.validated_data["texto"])
+        return Response(ComentarioSerializer(comentario).data, status.HTTP_201_CREATED)
+
+    @action(detail=True, methods=["post"])
+    def fundir(self, request, pk=None):
+        """Triagem: marca este pedido como duplicado de outro e junta os votos."""
+        pedido = self.get_object()
+        dados = FusaoSerializer(data=request.data)
+        dados.is_valid(raise_exception=True)
+        try:
+            services.fundir(pedido, dados.validated_data["destino"])
+        except (services.FusaoInvalida, TransicaoInvalida) as erro:
+            raise ValidationError({"detail": str(erro)}) from erro
+        return self._resposta(pedido)
 
     @action(detail=True, methods=["post", "delete"])
     def votos(self, request, pk=None):

@@ -1,3 +1,7 @@
+[project]
+name = "featureflow-backend"
+version = "1.0.0"
+
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "config.settings"
 python_files = ["tests.py", "test_*.py"]

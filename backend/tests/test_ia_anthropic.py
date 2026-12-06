@@ -83,3 +83,42 @@ def test_resposta_incompleta_ou_recusada_devolve_none(sdk, stop_reason):
 def test_json_invalido_devolve_none(sdk):
     sdk.resposta = resposta("isto não é JSON")
     assert adaptador.gerar_esboco("Título", "Problema") is None
+
+
+# --- triagem (Sprint 5) ------------------------------------------------------------------------
+
+TRIAGEM = {
+    "duplicados": [1],
+    "categoria": "Relatórios",
+    "impacto": 4,
+    "esforco": 2,
+    "justificacao": "Pedido claro e barato.",
+}
+EXISTENTES = [{"id": 1, "titulo": "PDF", "problema": "Exportar em PDF."}]
+
+
+def test_triagem_pede_json_com_esquema_e_lista_os_pedidos_existentes(sdk):
+    sdk.resposta = resposta(json.dumps(TRIAGEM))
+    resultado = adaptador.triar("Excel", "Exportar em Excel.", EXISTENTES, ["Relatórios"])
+
+    assert resultado == TRIAGEM
+    assert sdk.pedido["output_config"]["format"]["schema"] == adaptador.ESQUEMA_TRIAGEM
+    conteudo = sdk.pedido["messages"][0]["content"]
+    assert "id 1: PDF" in conteudo and "Relatórios" in conteudo and "Excel" in conteudo
+
+
+def test_triagem_devolve_none_se_a_ia_falhar(sdk):
+    sdk.erro = sdk.modulo.APIStatusError()
+    sdk.modulo.APIError = _Erro
+    assert adaptador.triar("x", "y", EXISTENTES, []) is None
+
+
+@pytest.mark.parametrize("texto", ["não é json", json.dumps({"impacto": 9, "esforco": 1})])
+def test_triagem_com_formato_invalido_devolve_none(sdk, texto):
+    sdk.resposta = resposta(texto)
+    assert adaptador.triar("x", "y", EXISTENTES, []) is None
+
+
+def test_triagem_recusada_devolve_none(sdk):
+    sdk.resposta = resposta(json.dumps(TRIAGEM), stop_reason="refusal")
+    assert adaptador.triar("x", "y", EXISTENTES, []) is None

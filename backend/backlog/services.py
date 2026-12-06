@@ -1,6 +1,10 @@
 """Serviços de domínio do backlog: Sprints e Definition of Ready."""
 
-from django.db.models import Max
+from django.db.models import Max, Prefetch
+from django.utils import timezone
+
+from colaboracao.models import Comentario
+from requisitos.models import UserStory
 
 from .models import Sprint
 
@@ -17,7 +21,7 @@ def criar_sprint(equipa, objetivo, data_inicio, data_fim):
 
 
 def mover_para_sprint(sprint, story):
-    """Entrar num Sprint exige estaPronta(); entrar não muda o estado da story."""
+    """Entrar num Sprint exige estaPronta(); não muda o estado da story."""
     if not story.esta_pronta():
         raise StoryNaoPronta(
             "A story não cumpre a Definition of Ready: falta pelo menos um critério de aceitação."
@@ -37,3 +41,38 @@ def retirar_do_sprint(sprint, story):
         story.sprint = None
         story.save(update_fields=["sprint"])
     return story
+
+
+def sprints_com_stories():
+    """Sprints com as stories, critérios, dependências e ligações já carregados (sem N+1)."""
+    stories = UserStory.objects.select_related("pedido", "sprint", "responsavel").prefetch_related(
+        "criterios", "depende_de", "ligacoes_github"
+    )
+    return Sprint.objects.select_related("equipa").prefetch_related(
+        Prefetch("user_stories", queryset=stories), "equipa__membros"
+    )
+
+
+def sprint_atual(equipa):
+    """O Sprint que está a decorrer; se não houver nenhum, o mais recente."""
+    hoje = timezone.localdate()
+    sprints = sprints_com_stories().filter(equipa=equipa)
+    return sprints.filter(data_inicio__lte=hoje, data_fim__gte=hoje).first() or sprints.first()
+
+
+def workspace(equipa):
+    """Team workspace: Sprint atual, stories em risco ou bloqueadas e conversa recente."""
+    atual = sprint_atual(equipa)
+    stories = list(atual.user_stories.all()) if atual else []
+    comentarios = (
+        Comentario.objects.filter(pedido__user_stories__sprint__equipa=equipa)
+        .select_related("autor", "pedido")
+        .distinct()
+        .order_by("-data")[:5]
+    )
+    return {
+        "sprint_atual": atual,
+        "sprints": list(equipa.sprints.all()),
+        "em_risco": [s for s in stories if s.em_risco or s.bloqueada],
+        "comentarios_recentes": list(comentarios),
+    }

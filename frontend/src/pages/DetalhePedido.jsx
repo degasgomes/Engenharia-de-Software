@@ -3,14 +3,21 @@ import { Link, useLocation, useParams } from 'react-router-dom'
 import * as api from '../api.js'
 import { useSessao } from '../sessao.jsx'
 import Estimativa from '../Estimativa.jsx'
-import { BotaoVoto, Erro, Estado, Pagina } from '../components.jsx'
+import { BotaoVoto, Erro, Estado, Pagina } from '../componentes/index.js'
+import Comentarios from '../componentes/Comentarios.jsx'
+import EdicaoPedido from '../componentes/EdicaoPedido.jsx'
+import { Etiquetas } from '../componentes/Etiquetas.jsx'
+import HistoricoPedido from '../componentes/HistoricoPedido.jsx'
+import LigacoesGithub from '../componentes/LigacoesGithub.jsx'
+import TriagemIA from '../componentes/TriagemIA.jsx'
 import { codigoPedido, codigoStory, dataCurta, NIVEL, score, tempoRelativo } from '../formatos.js'
 
 // Diagrama de Estados 1: o Gestor só decide depois da triagem.
 const EM_AVALIACAO = ['EM_TRIAGEM']
 const SEPARADORES = {
   descricao: 'Descrição',
-  historico: 'Histórico de versões',
+  discussao: 'Discussão',
+  historico: 'Histórico',
   rastreabilidade: 'Rastreabilidade',
 }
 
@@ -32,6 +39,7 @@ export default function DetalhePedido() {
   const [ocupado, setOcupado] = useState(false)
   const [separador, setSeparador] = useState('descricao')
   const [aRejeitar, setARejeitar] = useState(false)
+  const [aEditar, setAEditar] = useState(false)
   const [justificacao, setJustificacao] = useState('')
 
   useEffect(() => {
@@ -69,6 +77,9 @@ export default function DetalhePedido() {
           <h2 className="titulo-pedido">{pedido.titulo}</h2>
           <Estado pedido={pedido} />
         </div>
+        {pedido.pode_editar && !aEditar && (
+          <button className="secundario" onClick={() => setAEditar(true)}>Editar</button>
+        )}
         {podeDecidir && (
           <div className="acoes">
             <button className="secundario" onClick={() => setARejeitar(!aRejeitar)} disabled={ocupado}>Rejeitar</button>
@@ -83,6 +94,17 @@ export default function DetalhePedido() {
           </div>
         )}
       </section>
+
+      {aEditar && (
+        <EdicaoPedido
+          pedido={pedido}
+          aoGuardar={(atualizado) => {
+            setPedido(atualizado)
+            setAEditar(false)
+          }}
+          aoCancelar={() => setAEditar(false)}
+        />
+      )}
 
       {aRejeitar && (
         <form
@@ -128,6 +150,7 @@ export default function DetalhePedido() {
                 <>
                   <span className="rotulo">Que problema resolve?</span>
                   <p className="texto">{pedido.problema}</p>
+                  <Etiquetas tags={pedido.tags} />
                   {pedido.anexos.length > 0 && (
                     <>
                       <span className="rotulo">Anexos</span>
@@ -144,10 +167,15 @@ export default function DetalhePedido() {
                       <p className="texto">{pedido.justificacao_rejeicao}</p>
                     </>
                   )}
-                  <p className="suave nota">Os comentários e menções entram no sprint completo.</p>
+                  {pedido.duplicado_de && (
+                    <p className="suave nota">
+                      Duplicado de <Link to={`/pedidos/${pedido.duplicado_de}`}>{codigoPedido(pedido.duplicado_de)}</Link>.
+                    </p>
+                  )}
                 </>
               )}
-              {separador === 'historico' && <p className="info">O histórico de versões entra no Sprint 5.</p>}
+              {separador === 'discussao' && <Comentarios pedidoId={pedido.id} />}
+              {separador === 'historico' && <HistoricoPedido key={pedido.titulo + pedido.problema + pedido.tags.join()} pedidoId={pedido.id} />}
               {separador === 'rastreabilidade' && (
                 <>
                   <div className="rastreabilidade">
@@ -168,7 +196,8 @@ export default function DetalhePedido() {
                     ))}
                   </ul>
                   {eInterno && <p><Link to="/user-stories">Ver o Product Backlog →</Link></p>}
-                  <p className="suave nota">A ligação aos commits e pull requests do GitHub entra no Sprint 5.</p>
+                  <span className="rotulo">Commits e pull requests do GitHub</span>
+                  <LigacoesGithub ligacoes={pedido.ligacoes_github} />
                 </>
               )}
             </div>
@@ -191,7 +220,8 @@ export default function DetalhePedido() {
               {pedido.data_lancamento && <Detalhe nome="Lançado">{dataCurta(pedido.data_lancamento)}</Detalhe>}
             </dl>
           </section>
-          {podeDecidir && <Estimativa key={pedido.id} pedido={pedido} aoGuardar={setPedido} />}
+          {podeDecidir && <Estimativa key={`${pedido.id}-${pedido.impacto}-${pedido.esforco}`} pedido={pedido} aoGuardar={setPedido} />}
+          {eGestor && pedido.estado === 'EM_TRIAGEM' && <TriagemIA pedido={pedido} aoAtualizar={setPedido} />}
         </div>
       </div>
     </Pagina>

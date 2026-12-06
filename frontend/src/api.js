@@ -96,11 +96,12 @@ export const obterPedido = (id) => pedir(`/pedidos/${id}`)
 
 export const listarCategorias = () => pedir('/categorias')
 
-export function submeterPedido({ titulo, problema, categoria, anexo }) {
+export function submeterPedido({ titulo, problema, categoria, anexo, tags = [] }) {
   const form = new FormData()
   form.append('titulo', titulo)
   form.append('problema', problema)
   if (categoria) form.append('categoria', categoria)
+  tags.forEach((tag) => form.append('tags', tag))
   if (anexo) form.append('anexo', anexo)
   return pedir('/pedidos', { method: 'POST', form })
 }
@@ -169,3 +170,20 @@ export const publicarRelease = (releaseId) => pedir(`/releases/${releaseId}/publ
 export const listarNotificacoes = () => pedir('/notificacoes')
 export const marcarLida = (id) => pedir(`/notificacoes/${id}`, { method: 'PATCH', json: { lida: true } })
 export const marcarTodasLidas = () => pedir('/notificacoes/marcar-todas', { method: 'POST' })
+
+// --- Sprint 5: edição, versões, discussão, triagem e rastreabilidade -------------------------
+
+export const editarPedido = (id, dados) => pedir(`/pedidos/${id}/editar`, { method: 'PATCH', json: dados })
+export const listarVersoes = (id) => pedir(`/pedidos/${id}/versoes`)
+export const listarHistoricoEstados = (id) => pedir(`/pedidos/${id}/historico`)
+export const listarComentarios = (id) => pedir(`/pedidos/${id}/comentarios`)
+export const comentarPedido = (id, texto) =>
+  pedir(`/pedidos/${id}/comentarios`, { method: 'POST', json: { texto } })
+export const listarMencionaveis = () => pedir('/mencionaveis')
+// Triagem: o Gestor marca um pedido como duplicado de outro (fica Rejeitado e os votos passam).
+export const fundirPedido = (id, destino) => pedir(`/pedidos/${id}/fundir`, { method: 'POST', json: { destino } })
+
+// --- Sprint 5: métricas e workspace da equipa ----------------------------------------------
+
+export const obterMetricas = () => pedir('/metricas')
+export const obterWorkspace = (equipaId) => pedir(`/equipas/${equipaId}/workspace`)

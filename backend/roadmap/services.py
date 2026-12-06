@@ -7,6 +7,8 @@ from colaboracao.services import notificar_transicao
 from pedidos.models import EstadoPedido
 from requisitos.models import EstadoStory
 
+from .models import Milestone
+
 # Uma story nestes estados já está a ser trabalhada.
 ESTADOS_EM_CURSO = (EstadoStory.EM_PROGRESSO, EstadoStory.EM_REVISAO)
 
@@ -18,6 +20,10 @@ class ReleaseJaPublicada(Exception):
 def _garantir_aberta(release):
     if release.publicada:
         raise ReleaseJaPublicada(f"A release {release.nome} já foi publicada.")
+
+
+def criar_milestone(release, nome, data):
+    return Milestone.objects.create(release=release, nome=nome, data=data)
 
 
 def associar_pedido(release, pedido):

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import * as api from '../api.js'
 import { useDados } from '../useDados.js'
-import { Erro, Pagina } from '../components.jsx'
+import { Erro, Pagina } from '../componentes/index.js'
 import { tempoRelativo } from '../formatos.js'
 
 export default function Notificacoes() {

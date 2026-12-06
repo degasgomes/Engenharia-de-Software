@@ -441,3 +441,23 @@ button.chip { padding: 4px 12px; }
   .quadro { grid-template-columns: 1fr; }
   .linha-story, .item-planeamento, .notificacao { flex-wrap: wrap; }
 }
+
+/* --- Sprint 5: etiquetas, discussão, versões, triagem, workspace ------------------------------ */
+
+.chip-tag { background: var(--primaria-suave); color: var(--primaria); }
+.chip-risco { background: var(--vermelho-fundo); color: var(--vermelho-texto); }
+.chip-aviso { background: var(--amarelo-fundo); color: var(--amarelo-texto); }
+.chip-verde { background: var(--verde-fundo); color: var(--sucesso); }
+.dependencia { margin-right: 0; font-size: 0.85rem; }
+.dependencia input { width: auto; padding: 0; }
+
+.comentarios, .versoes { list-style: none; padding: 0; margin: 0 0 14px; }
+.comentarios li, .versoes li { padding: 12px 0; border-top: 1px solid var(--linha); }
+.comentarios .texto, .versoes .texto { margin: 4px 0 0; }
+.cabecalho-comentario { display: flex; justify-content: space-between; gap: 12px; }
+.mencao { color: var(--primaria); }
+.triagem .acoes { justify-content: flex-start; margin: 8px 0; }
+.quadro.mini { grid-template-columns: repeat(2, 1fr); margin-top: 16px; }
+.sinais { margin: 0; flex-direction: column; align-items: flex-end; flex-shrink: 0; align-self: flex-start; }
+.sinais .chip { white-space: nowrap; }
+.quadro.mini h3 { font-size: 0.85rem; margin: 0 0 8px; }

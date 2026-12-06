@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { BotaoTema } from '../components.jsx'
+import { BotaoTema } from '../componentes/index.js'
 import { aplicarTema, lerTema } from '../tema.js'
 
 const sistema = (escuro) => vi.stubGlobal('matchMedia', () => ({ matches: escuro }))

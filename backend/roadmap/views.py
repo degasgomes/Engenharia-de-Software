@@ -46,7 +46,7 @@ class ReleaseViewSet(
         release = self.get_object()
         dados = MilestoneSerializer(data=request.data)
         dados.is_valid(raise_exception=True)
-        dados.save(release=release)
+        services.criar_milestone(release, **dados.validated_data)
         return self._resposta(release, status.HTTP_201_CREATED)
 
     @action(detail=True, methods=["post"])

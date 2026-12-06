@@ -1,0 +1,23 @@
+# O nginx substitui ${PORT} e ${BACKEND_URL} ao arrancar (as variáveis do próprio nginx ficam).
+server {
+    listen ${PORT};
+    root /usr/share/nginx/html;
+    client_max_body_size 25m;  # vários anexos de até 10 MB; o back-end valida cada um
+
+    location ~ ^/(api|media)/ {
+        proxy_pass ${BACKEND_URL};
+        proxy_ssl_server_name on;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+
+    # Os ficheiros do build têm o hash no nome: podem ficar em cache.
+    location /assets/ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+
+    # React Router: qualquer outro caminho devolve a aplicação.
+    location / {
+        try_files $uri /index.html;
+    }
+}

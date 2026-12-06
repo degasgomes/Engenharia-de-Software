@@ -1,12 +1,35 @@
 import os
 from datetime import timedelta
 from pathlib import Path
+from urllib.parse import unquote, urlparse
+
+from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "dev-apenas-nao-usar-em-producao-chave-local")
+# Em desenvolvimento (docker compose, testes) o DEBUG está ligado e há uma chave local.
+# A imagem de produção (Dockerfile, alvo "producao") põe DJANGO_DEBUG=0: aí a chave é obrigatória.
 DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "")
+if not SECRET_KEY:
+    if not DEBUG:
+        raise ImproperlyConfigured(
+            "Em produção (DJANGO_DEBUG=0) é obrigatório definir DJANGO_SECRET_KEY."
+        )
+    SECRET_KEY = "dev-apenas-nao-usar-em-producao-chave-local"
 ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,backend").split(",")
+# O Render indica o domínio público do serviço nesta variável (render.yaml).
+if os.environ.get("RENDER_EXTERNAL_HOSTNAME"):
+    ALLOWED_HOSTS.append(os.environ["RENDER_EXTERNAL_HOSTNAME"])
+# Endereço público do front-end (https://...), para o admin do Django aceitar os formulários.
+CSRF_TRUSTED_ORIGINS = [
+    o for o in os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",") if o
+]
+
+# Em produção o alojamento termina o HTTPS e reencaminha para o contentor.
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https") if not DEBUG else None
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -27,6 +50,9 @@ INSTALLED_APPS = [
     "roadmap",
     "colaboracao",
     "integracao_ia",
+    # Sprint 5
+    "integracao_github",
+    "metricas",
 ]
 
 MIDDLEWARE = [
@@ -38,6 +64,9 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
+if not DEBUG:
+    # Em produção serve os ficheiros estáticos (admin, documentação da API) sem nginx à frente.
+    MIDDLEWARE.insert(1, "whitenoise.middleware.WhiteNoiseMiddleware")
 
 ROOT_URLCONF = "config.urls"
 
@@ -58,8 +87,21 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "config.wsgi.application"
 
-# PostgreSQL quando as variáveis existem (docker compose, CI); SQLite para testes rápidos locais.
-if os.environ.get("POSTGRES_DB"):
+# PostgreSQL quando as variáveis existem (docker compose, CI, alojamento); SQLite para testes
+# rápidos locais. O alojamento costuma dar um só endereço: DATABASE_URL=postgresql://u:p@host/bd.
+if os.environ.get("DATABASE_URL"):
+    _bd = urlparse(os.environ["DATABASE_URL"])
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": _bd.path.lstrip("/"),
+            "USER": unquote(_bd.username or ""),
+            "PASSWORD": unquote(_bd.password or ""),
+            "HOST": _bd.hostname,
+            "PORT": str(_bd.port or 5432),
+        }
+    }
+elif os.environ.get("POSTGRES_DB"):
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.postgresql",
@@ -97,6 +139,7 @@ USE_I18N = True
 USE_TZ = True
 
 STATIC_URL = "static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
@@ -152,3 +195,6 @@ IA_ADAPTADOR = os.environ.get("IA_ADAPTADOR") or ("anthropic" if ANTHROPIC_API_K
 IA_MODELO = os.environ.get("IA_MODELO", "claude-opus-5-5")
 IA_TIMEOUT_SEGUNDOS = float(os.environ.get("IA_TIMEOUT_SEGUNDOS", "20"))
 IA_TENTATIVAS = 2
+
+# Sprint 5: o GitHub assina os eventos do webhook com este segredo. Vazio: o webhook fica desligado.
+GITHUB_WEBHOOK_SECRET = os.environ.get("GITHUB_WEBHOOK_SECRET", "")

@@ -1,0 +1,51 @@
+# Deployment no Render (plano gratuito): New → Blueprint → escolher este repositório.
+# O Render constrói o último alvo de cada Dockerfile ("producao") e só faz deploy de um commit
+# da main depois de a CI do GitHub passar.
+databases:
+  - name: featureflow-db
+    plan: free
+    region: frankfurt
+    databaseName: featureflow
+    user: featureflow
+
+services:
+  # API Django (gunicorn). Sem Redis: as tarefas do Worker correm no próprio pedido.
+  - type: web
+    name: featureflow-eds-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    healthCheckPath: /api/v1/docs
+    autoDeployTrigger: checksPass
+    branch: main
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase: { name: featureflow-db, property: connectionString }
+      # Demonstração da apresentação: cria as contas do README (palavras-passe públicas).
+      - key: CARREGAR_DADOS_EXEMPLO
+        value: "1"
+      # Opcionais: preencher no painel do Render.
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: GITHUB_WEBHOOK_SECRET
+        sync: false
+
+  # Site React (build do Vite servido pelo nginx), que reencaminha /api e /media para a API.
+  - type: web
+    name: featureflow-eds
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerContext: ./frontend
+    dockerfilePath: ./frontend/Dockerfile
+    healthCheckPath: /
+    autoDeployTrigger: checksPass
+    branch: main
+    envVars:
+      # Endereço público da API. Se o Render lhe der outro nome, corrigir aqui e no painel.
+      - key: BACKEND_URL
+        value: https://featureflow-eds-api.onrender.com

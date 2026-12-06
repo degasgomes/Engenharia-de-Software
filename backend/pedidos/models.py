@@ -38,6 +38,19 @@ class Categoria(models.Model):
         return self.nome
 
 
+class Tag(models.Model):
+    """Etiqueta livre (US 1.5): ajuda a pesquisar e agrupar pedidos."""
+
+    nome = models.CharField(max_length=30, unique=True)
+
+    class Meta:
+        db_table = "tag"
+        ordering = ["nome"]
+
+    def __str__(self):
+        return self.nome
+
+
 class Pedido(models.Model):
     autor = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="pedidos"
@@ -59,6 +72,11 @@ class Pedido(models.Model):
     data_lancamento = models.DateTimeField(null=True, blank=True)
     justificacao_rejeicao = models.TextField(blank=True, default="")
     sugestoes_ia = models.JSONField(null=True, blank=True)
+    tags = models.ManyToManyField(Tag, blank=True, related_name="pedidos", db_table="pedido_tag")
+    # Triagem: um pedido fundido noutro fica Rejeitado e aponta para o pedido que ficou.
+    duplicado_de = models.ForeignKey(
+        "self", on_delete=models.SET_NULL, null=True, blank=True, related_name="duplicados"
+    )
 
     class Meta:
         db_table = "pedido"
@@ -74,6 +92,7 @@ class Pedido(models.Model):
         self.sugestoes_ia = sugestoes
         self.estado = EstadoPedido.EM_TRIAGEM
         self.save(update_fields=["estado", "sugestoes_ia"])
+        self._registar(EstadoPedido.SUBMETIDO)
 
     def aprovar(self):
         if self.estado not in ESTADOS_EM_AVALIACAO:
@@ -82,6 +101,7 @@ class Pedido(models.Model):
             raise TransicaoInvalida("Defina o esforço e o impacto antes de aprovar.")
         self.estado = EstadoPedido.APROVADO
         self.save(update_fields=["estado"])
+        self._registar(EstadoPedido.EM_TRIAGEM)
 
     def rejeitar(self, justificacao):
         if self.estado not in ESTADOS_EM_AVALIACAO:
@@ -93,6 +113,7 @@ class Pedido(models.Model):
         self.estado = EstadoPedido.REJEITADO
         self.justificacao_rejeicao = justificacao.strip()
         self.save(update_fields=["estado", "justificacao_rejeicao"])
+        self._registar(EstadoPedido.EM_TRIAGEM)
 
     def planear(self, release):
         """Aprovado → Planeado, ao ser associado a uma Release (Diagrama de Estados 1)."""
@@ -103,6 +124,7 @@ class Pedido(models.Model):
         self.release = release
         self.estado = EstadoPedido.PLANEADO
         self.save(update_fields=["estado", "release"])
+        self._registar(EstadoPedido.APROVADO)
 
     def iniciar_desenvolvimento(self):
         """Planeado → Em Desenvolvimento, quando a 1.ª User Story entra em Em Progresso."""
@@ -112,14 +134,21 @@ class Pedido(models.Model):
             )
         self.estado = EstadoPedido.EM_DESENVOLVIMENTO
         self.save(update_fields=["estado"])
+        self._registar(EstadoPedido.PLANEADO)
 
     def lancar(self, data):
         """Planeado ou Em Desenvolvimento → Lançado, quando a Release é publicada."""
         if self.estado not in (EstadoPedido.PLANEADO, EstadoPedido.EM_DESENVOLVIMENTO):
             raise TransicaoInvalida(f"Um pedido {self.get_estado_display()} não pode ser lançado.")
+        anterior = self.estado
         self.estado = EstadoPedido.LANCADO
         self.data_lancamento = data
         self.save(update_fields=["estado", "data_lancamento"])
+        self._registar(anterior)
+
+    def _registar(self, anterior):
+        """Guarda a transição no histórico de estados (rastreabilidade e métricas)."""
+        TransicaoEstado.objects.create(pedido=self, de=anterior, para=self.estado)
 
     @property
     def aceita_votos(self):
@@ -139,3 +168,44 @@ class Anexo(models.Model):
 
     def __str__(self):
         return self.nome_ficheiro
+
+
+class VersaoPedido(models.Model):
+    """US 1.4: cada gravação do pedido fica guardada; a versão 1 é a submissão original."""
+
+    pedido = models.ForeignKey(Pedido, on_delete=models.CASCADE, related_name="versoes")
+    numero = models.PositiveIntegerField()
+    titulo = models.CharField(max_length=200)
+    problema = models.TextField()
+    categoria = models.CharField(max_length=60, blank=True, default="")
+    tags = models.CharField(max_length=300, blank=True, default="")
+    autor = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="+"
+    )
+    data = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        db_table = "versao_pedido"
+        ordering = ["numero"]
+        constraints = [
+            models.UniqueConstraint(fields=["pedido", "numero"], name="versao_pedido_numero_unico")
+        ]
+
+    def __str__(self):
+        return f"{self.pedido_id} v{self.numero}"
+
+
+class TransicaoEstado(models.Model):
+    """Histórico das mudanças de estado do pedido (Diagrama de Estados 1)."""
+
+    pedido = models.ForeignKey(Pedido, on_delete=models.CASCADE, related_name="transicoes")
+    de = models.CharField(max_length=20, choices=EstadoPedido.choices)
+    para = models.CharField(max_length=20, choices=EstadoPedido.choices)
+    data = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        db_table = "transicao_estado"
+        ordering = ["data", "id"]
+
+    def __str__(self):
+        return f"{self.pedido_id}: {self.de} → {self.para}"

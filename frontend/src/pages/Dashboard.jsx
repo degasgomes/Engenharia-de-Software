@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import * as api from '../api.js'
 import { usePedidos } from '../usePedidos.js'
-import { Erro, Estado, Pagina } from '../components.jsx'
+import { Erro, Estado, Pagina } from '../componentes/index.js'
 import { codigoPedido, dataCurta } from '../formatos.js'
 
 // Um pedido passa de Submetido a Em Triagem logo na submissão, por isso Submetido não tem barra.
@@ -14,6 +14,41 @@ const ESTADOS = [
   ['EM_DESENVOLVIMENTO', 'Em desenv.'],
   ['LANCADO', 'Lançado'],
 ]
+
+// Estados em que o pedido já foi aprovado pelo Gestor de Produto (inclui os que já avançaram).
+const JA_APROVADOS = ['APROVADO', 'PLANEADO', 'EM_DESENVOLVIMENTO', 'LANCADO']
+
+const dias = (valor) => (valor === null || valor === undefined ? '—' : `${valor} d`)
+
+function CargaEquipas({ equipas }) {
+  return (
+    <section className="cartao">
+      <h2>Carga das equipas</h2>
+      {equipas.map((eq) => (
+        <div key={eq.equipa} className="carga">
+          <strong>{eq.equipa}</strong> <span className="suave">{eq.sprint ? `· Sprint ${eq.sprint}` : '· sem Sprint'}</span>
+          <ul className="carga-membros">
+            {eq.membros.map((m) => {
+              const excesso = m.capacidade_sp > 0 && m.story_points > m.capacidade_sp
+              return (
+                <li key={m.id}>
+                  <span>{m.nome}</span>
+                  <div className="trilho">
+                    <div
+                      className={excesso ? 'excesso' : ''}
+                      style={{ width: `${m.capacidade_sp ? Math.min(100, (m.story_points / m.capacidade_sp) * 100) : 0}%` }}
+                    />
+                  </div>
+                  <span>{m.story_points}/{m.capacidade_sp} SP</span>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      ))}
+    </section>
+  )
+}
 
 function Indicador({ titulo, valor, nota }) {
   return (
@@ -28,9 +63,11 @@ function Indicador({ titulo, valor, nota }) {
 export default function Dashboard() {
   const { pedidos, erro } = usePedidos()
   const [releases, setReleases] = useState([])
+  const [metricas, setMetricas] = useState(null)
 
   useEffect(() => {
     api.obterRoadmap().then(setReleases).catch(() => {})
+    Promise.resolve(api.obterMetricas()).then(setMetricas).catch(() => {})
   }, [])
 
   if (!pedidos) return <Pagina titulo="Dashboard">{erro ? <Erro erro={erro} /> : <p className="info">A carregar…</p>}</Pagina>
@@ -54,10 +91,23 @@ export default function Dashboard() {
     <Pagina titulo="Dashboard">
       <div className="grelha-4">
         <Indicador titulo="Pedidos submetidos" valor={pedidos.length} nota={`+${novos} nos últimos 7 dias`} />
-        <Indicador titulo="Aprovados / Rejeitados" valor={`${contar('APROVADO')} / ${contar('REJEITADO')}`} nota="decisões do Gestor de Produto" />
+        <Indicador
+          titulo="Aprovados / Rejeitados"
+          valor={`${pedidos.filter((p) => JA_APROVADOS.includes(p.estado)).length} / ${contar('REJEITADO')}`}
+          nota="decisões do Gestor de Produto"
+        />
         <Indicador titulo="Votos" valor={totalVotos} nota="em todos os pedidos" />
         <Indicador titulo="Por avaliar" valor={contar('SUBMETIDO') + contar('EM_TRIAGEM')} nota="à espera de decisão" />
       </div>
+
+      {metricas && (
+        <div className="grelha-4">
+          <Indicador titulo="Lead time" valor={dias(metricas.lead_time_dias)} nota="da submissão ao lançamento" />
+          <Indicador titulo="Cycle time" valor={dias(metricas.cycle_time_dias)} nota="do arranque à conclusão da story" />
+          <Indicador titulo="Progresso do roadmap" valor={`${metricas.progresso_roadmap}%`} nota="stories concluídas nas releases" />
+          <Indicador titulo="Stories em risco" valor={metricas.stories_em_risco} nota="Sprint terminado ou story bloqueada" />
+        </div>
+      )}
 
       <div className="grelha-2-1">
         <section className="cartao">
@@ -114,6 +164,8 @@ export default function Dashboard() {
           <p className="suave nota-curta">Percentagem de User Stories concluídas nos pedidos de cada release.</p>
         </section>
       )}
+
+      {metricas?.carga_equipas?.length > 0 && <CargaEquipas equipas={metricas.carga_equipas} />}
 
       <section className="cartao">
         <div className="cabecalho-cartao">

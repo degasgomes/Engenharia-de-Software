@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useSessao } from '../sessao.jsx'
-import { Erro } from '../components.jsx'
+import { Erro } from '../componentes/index.js'
 
 export default function Entrar() {
   const { entrar, registar } = useSessao()

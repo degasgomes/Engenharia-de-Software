@@ -63,3 +63,119 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+
+  # Sprint 5: percursos completos no browser (Playwright) contra a aplicação a funcionar.
+  e2e:
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      # As dependências instalam-se antes do docker compose: o contentor do front-end cria
+      # frontend/node_modules (volume) como root e depois o npm ci já não consegue limpá-lo.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - name: Arrancar a aplicação, sem chave de IA (adaptador falso)
+        run: docker compose up -d --build
+      - name: Esperar que o back-end e o front-end respondam
+        run: |
+          for i in $(seq 1 60); do
+            api=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8000/api/v1/pedidos || true)
+            web=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:5173/ || true)
+            if [ "$api" = 401 ] && [ "$web" = 200 ]; then exit 0; fi
+            sleep 3
+          done
+          docker compose logs
+          exit 1
+      - run: npm run e2e
+        working-directory: frontend
+      - name: Relatório do Playwright
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            frontend/playwright-report
+            frontend/test-results
+          retention-days: 7
+      - name: Registos dos serviços
+        if: failure()
+        run: docker compose logs --tail 200
+
+  # As imagens de produção (alvo "producao") constroem-se em cada pull request, para que um erro
+  # nos Dockerfiles apareça antes do merge e não só no deploy.
+  imagens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Imagem de produção do back-end
+        uses: docker/build-push-action@v6
+        with:
+          context: ./backend
+          target: producao
+          push: false
+      - name: Imagem de produção do front-end
+        uses: docker/build-push-action@v6
+        with:
+          context: ./frontend
+          target: producao
+          push: false
+
+  # Sprint 5: só num push para a main, depois de tudo verde. Publica as imagens no ghcr.io e
+  # pede o deploy ao alojamento (ver "Deployment" no README).
+  deploy:
+    runs-on: ubuntu-latest
+    needs: [backend, frontend, e2e, imagens]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      # Os nomes das imagens no ghcr.io têm de estar em minúsculas (o repositório tem maiúsculas).
+      - name: Nome das imagens
+        run: echo "IMAGEM=ghcr.io/$(echo "$GITHUB_REPOSITORY" | tr "[:upper:]" "[:lower:]")" >> "$GITHUB_ENV"
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Imagem do back-end
+        uses: docker/build-push-action@v6
+        with:
+          context: ./backend
+          target: producao
+          push: true
+          tags: |
+            ${{ env.IMAGEM }}/backend:latest
+            ${{ env.IMAGEM }}/backend:${{ github.sha }}
+      - name: Imagem do front-end
+        uses: docker/build-push-action@v6
+        with:
+          context: ./frontend
+          target: producao
+          push: true
+          tags: |
+            ${{ env.IMAGEM }}/frontend:latest
+            ${{ env.IMAGEM }}/frontend:${{ github.sha }}
+      - name: Deploy
+        env:
+          # Os segredos da aplicação (ANTHROPIC_API_KEY, GITHUB_WEBHOOK_SECRET, base de dados)
+          # ficam configurados no alojamento; aqui só estão os endereços que disparam o deploy.
+          DEPLOY_HOOK_BACKEND: ${{ secrets.DEPLOY_HOOK_BACKEND }}
+          DEPLOY_HOOK_FRONTEND: ${{ secrets.DEPLOY_HOOK_FRONTEND }}
+        run: |
+          if [ -z "$DEPLOY_HOOK_BACKEND" ] || [ -z "$DEPLOY_HOOK_FRONTEND" ]; then
+            echo "::warning::Deploy não configurado: faltam os segredos DEPLOY_HOOK_BACKEND e DEPLOY_HOOK_FRONTEND."
+            exit 0
+          fi
+          curl -fsS -X POST "$DEPLOY_HOOK_BACKEND"
+          curl -fsS -X POST "$DEPLOY_HOOK_FRONTEND"
