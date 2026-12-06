@@ -26,6 +26,8 @@ export function SessaoProvider({ children }) {
     eInterno: Boolean(utilizador) && utilizador.perfil !== 'CLIENTE',
     entrar: async (email, password) => setUtilizador(await api.entrar(email, password)),
     registar: async (dados) => setUtilizador(await api.registar(dados)),
+    // Depois de editar o perfil, o novo nome aparece logo no menu.
+    atualizarUtilizador: setUtilizador,
     sair: () => {
       api.sair()
       setUtilizador(null)

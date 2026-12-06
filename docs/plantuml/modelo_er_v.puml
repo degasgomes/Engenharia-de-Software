@@ -1,0 +1,239 @@
+@startuml modelo_er_v
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 16
+skinparam dpi 96
+skinparam linetype ortho
+skinparam nodesep 60
+skinparam ranksep 90
+hide circle
+skinparam class {
+BackgroundColor White
+BorderColor #111111
+FontStyle bold
+ArrowColor #222222
+ArrowThickness 1.6
+}
+title Modelo Entidade-Relação (PostgreSQL)
+entity "utilizador" as utilizador #E8F0FE {
+* id : SERIAL <<PK>>
+--
+* nome : VARCHAR(100)
+* email : VARCHAR(150) <<UNIQUE>>
+* password_hash : VARCHAR(255)
+* perfil : VARCHAR(20)
+capacidade_sp : INTEGER
+}
+entity "equipa" as equipa #E8F0FE {
+* id : SERIAL <<PK>>
+--
+* nome : VARCHAR(100) <<UNIQUE>>
+}
+entity "equipa_membro" as equipa_membro #E8F0FE {
+* equipa_id : INTEGER <<PK, FK>>
+* utilizador_id : INTEGER <<PK, FK>>
+}
+entity "notificacao" as notificacao #E8F0FE {
+* id : SERIAL <<PK>>
+--
+* utilizador_id : INTEGER <<FK>>
+pedido_id : INTEGER <<FK>>
+* mensagem : TEXT
+* lida : BOOLEAN
+* data : TIMESTAMP
+}
+entity "categoria" as categoria #FFF4E0 {
+* id : SERIAL <<PK>>
+--
+* nome : VARCHAR(60) <<UNIQUE>>
+}
+entity "pedido" as pedido #FFF4E0 {
+* id : SERIAL <<PK>>
+--
+* autor_id : INTEGER <<FK>>
+categoria_id : INTEGER <<FK>>
+release_id : INTEGER <<FK>>
+* titulo : VARCHAR(200)
+* problema : TEXT
+* estado : VARCHAR(20)
+esforco : SMALLINT
+impacto : SMALLINT
+* data_submissao : TIMESTAMP
+data_lancamento : TIMESTAMP
+justificacao_rejeicao : TEXT
+sugestoes_ia : JSONB
+duplicado_de_id : INTEGER <<FK>>
+}
+entity "versao_pedido" as versao_pedido #FFF4E0 {
+* id : SERIAL <<PK>>
+--
+* pedido_id : INTEGER <<FK>>
+autor_id : INTEGER <<FK>>
+* numero : INTEGER
+* titulo : VARCHAR(200)
+* problema : TEXT
+* categoria : VARCHAR(60)
+* tags : VARCHAR(300)
+* data : TIMESTAMP
+}
+entity "transicao_estado" as transicao_estado #FFF4E0 {
+* id : SERIAL <<PK>>
+--
+* pedido_id : INTEGER <<FK>>
+* de : VARCHAR(20)
+* para : VARCHAR(20)
+* data : TIMESTAMP
+}
+entity "tag" as tag #FFF4E0 {
+* id : SERIAL <<PK>>
+--
+* nome : VARCHAR(30) <<UNIQUE>>
+}
+entity "pedido_tag" as pedido_tag #FFF4E0 {
+* pedido_id : INTEGER <<PK, FK>>
+* tag_id : INTEGER <<PK, FK>>
+}
+entity "anexo" as anexo #FFF4E0 {
+* id : SERIAL <<PK>>
+--
+* pedido_id : INTEGER <<FK>>
+* nome_ficheiro : VARCHAR(255)
+* url : VARCHAR(500)
+}
+entity "voto" as voto #FFF4E0 {
+* utilizador_id : INTEGER <<PK, FK>>
+* pedido_id : INTEGER <<PK, FK>>
+--
+* data : TIMESTAMP
+}
+entity "comentario" as comentario #FFF4E0 {
+* id : SERIAL <<PK>>
+--
+* autor_id : INTEGER <<FK>>
+* pedido_id : INTEGER <<FK>>
+* texto : TEXT
+* data : TIMESTAMP
+}
+entity "comentario_mencao" as comentario_mencao #FFF4E0 {
+* comentario_id : INTEGER <<PK, FK>>
+* utilizador_id : INTEGER <<PK, FK>>
+}
+entity "ligacao_github" as ligacao_github #FDECEA {
+* id : SERIAL <<PK>>
+--
+pedido_id : INTEGER <<FK>>
+user_story_id : INTEGER <<FK>>
+* tipo : VARCHAR(10)
+* referencia : VARCHAR(60)
+* mensagem : TEXT
+* autor : VARCHAR(100)
+* url : VARCHAR(500)
+* data : TIMESTAMP
+}
+entity "sprint" as sprint #E6F4EA {
+* id : SERIAL <<PK>>
+--
+* equipa_id : INTEGER <<FK>>
+* numero : INTEGER
+* objetivo : TEXT
+* data_inicio : DATE
+* data_fim : DATE
+}
+entity "user_story" as user_story #E6F4EA {
+* id : SERIAL <<PK>>
+--
+pedido_id : INTEGER <<FK>>
+sprint_id : INTEGER <<FK>>
+responsavel_id : INTEGER <<FK>>
+* descricao : TEXT
+story_points : SMALLINT
+* ordem_backlog : INTEGER
+* estado : VARCHAR(20)
+data_prevista : DATE
+data_inicio : TIMESTAMP
+data_conclusao : TIMESTAMP
+* gerada_por_ia : BOOLEAN
+* alerta_atraso_enviado : BOOLEAN
+}
+entity "criterio_aceitacao" as criterio #E6F4EA {
+* id : SERIAL <<PK>>
+--
+* user_story_id : INTEGER <<FK>>
+* dado : TEXT
+* quando : TEXT
+* entao : TEXT
+}
+entity "user_story_dependencia" as dependencia #E6F4EA {
+* from_userstory_id : INTEGER <<PK, FK>>
+* to_userstory_id : INTEGER <<PK, FK>>
+}
+entity "release" as release #F3E8FD {
+* id : SERIAL <<PK>>
+--
+* nome : VARCHAR(100) <<UNIQUE>>
+* data_prevista : DATE
+data_publicacao : TIMESTAMP
+}
+entity "link_partilha" as link_partilha #F3E8FD {
+* id : SERIAL <<PK>>
+--
+* token : VARCHAR(64) <<UNIQUE>>
+* criado_por_id : INTEGER <<FK>>
+* data_criacao : TIMESTAMP
+revogado_em : TIMESTAMP
+}
+entity "milestone" as milestone #F3E8FD {
+* id : SERIAL <<PK>>
+--
+* release_id : INTEGER <<FK>>
+* nome : VARCHAR(100)
+* data : DATE
+}
+' --- relações (pé-de-galinha)
+equipa ||--o{ equipa_membro
+utilizador ||--o{ equipa_membro
+utilizador ||--o{ notificacao
+pedido |o--o{ notificacao
+utilizador ||--o{ pedido
+categoria |o--o{ pedido
+release |o--o{ pedido
+pedido ||--o{ anexo
+pedido ||--o{ pedido_tag
+tag ||--o{ pedido_tag
+utilizador ||--o{ voto
+pedido ||--o{ voto
+utilizador ||--o{ comentario
+pedido ||--o{ comentario
+comentario ||--o{ comentario_mencao
+utilizador ||--o{ comentario_mencao
+pedido |o--o{ pedido
+pedido ||--o{ versao_pedido
+utilizador |o--o{ versao_pedido
+pedido ||--o{ transicao_estado
+pedido |o--o{ ligacao_github
+user_story |o--o{ ligacao_github
+pedido |o--o{ user_story
+sprint |o--o{ user_story
+utilizador |o--o{ user_story
+equipa ||--o{ sprint
+user_story ||--o{ criterio
+user_story ||--o{ dependencia
+user_story ||--o{ dependencia
+release ||--o{ milestone
+utilizador ||--o{ link_partilha
+note bottom of versao_pedido
+UNIQUE (pedido_id, numero)
+end note
+note bottom of ligacao_github
+pedido_id ou user_story_id: o webhook do GitHub
+cria uma linha por pedido e por story mencionados
+end note
+note bottom of dependencia
+from = a story que depende;
+to = a story de que depende
+end note
+note bottom of voto
+PK composta (utilizador_id, pedido_id):
+um voto por utilizador e pedido
+end note
+@enduml

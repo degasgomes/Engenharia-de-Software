@@ -56,6 +56,8 @@ class UserStory(models.Model):
     data_conclusao = models.DateTimeField(null=True, blank=True)
     # US 1.3: a IA só sugere; fica registado que o esboço veio dela.
     gerada_por_ia = models.BooleanField(default=False)
+    # US 4.3: o alerta de atraso é enviado uma só vez por story.
+    alerta_atraso_enviado = models.BooleanField(default=False)
     # US 3.3: a story só arranca quando as stories de que depende estiverem concluídas.
     depende_de = models.ManyToManyField(
         "self",

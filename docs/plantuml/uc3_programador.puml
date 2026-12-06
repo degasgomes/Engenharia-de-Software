@@ -1,0 +1,24 @@
+@startuml uc3_programador
+!include style.iuml
+title Casos de Uso — Programador (Rui)
+actor "Programador" as P
+actor "GitHub" as GH <<sistema>>
+rectangle "Feature Request & Product Roadmap Management System" {
+usecase "Consultar Sprint Backlog" as SB
+usecase "Consultar User Story" as US
+usecase "Consultar origem\ndo pedido (US 3.1)" as OR
+usecase "Atualizar estado\nda User Story" as AE
+usecase "Verificar dependências\n(US 3.3)" as VD
+usecase "Editar critérios\nde aceitação (US 3.2)" as CA
+usecase "Receber alerta\nde bloqueio (US 3.3)" as AB
+usecase "Registar ligação\na commit / pull request" as TL
+}
+P -- SB
+P -- US
+P -- AE
+P -- CA
+P -- AB
+OR .> US : <<extend>>
+AE .> VD : <<include>>
+GH -- TL
+@enduml

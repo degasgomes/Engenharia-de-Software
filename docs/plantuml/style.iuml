@@ -1,0 +1,20 @@
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 13
+skinparam dpi 96
+skinparam actorStyle awesome
+skinparam usecase {
+BackgroundColor #FFF4E0
+BorderColor #555555
+ArrowColor #555555
+}
+skinparam rectangle {
+BorderColor #333333
+BackgroundColor White
+}
+skinparam actor {
+BorderColor #333333
+BackgroundColor #E8F0FE
+}
+skinparam ArrowColor #555555
+left to right direction

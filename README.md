@@ -155,7 +155,10 @@ O registo público cria sempre contas de **Cliente**. Os outros perfis atribuem-
 - Votar e retirar o voto. Em pedidos rejeitados ou lançados já não se vota.
 - Ver "Os meus pedidos", "Votados por mim" e o detalhe de cada pedido, incluindo a justificação
   quando é rejeitado.
-- Ver o roadmap com as Releases e os Milestones.
+- Ver o roadmap com as Releases e os Milestones e mudar para a **Visão Executiva**, que mostra só
+  as Releases, os Milestones e os pedidos de cada uma, com a opção de os agrupar por categoria.
+- Mudar o **nome e a palavra-passe** em *O meu perfil* (clicar no nome, no menu). O e-mail e o
+  perfil são geridos pelo administrador.
 - Receber uma notificação, na aplicação e por e-mail, quando um pedido que submeteu ou em que
   votou fica Planeado, Em Desenvolvimento ou Lançado.
 - Pôr **etiquetas** (até 8) nos pedidos, separadas por vírgulas.
@@ -180,6 +183,8 @@ O registo público cria sempre contas de **Cliente**. Os outros perfis atribuem-
 - **Fundir duplicados**: o pedido duplicado fica Rejeitado e aponta para o original. Os votos, as
   etiquetas e os comentários passam para o original (um utilizador nunca conta duas vezes).
 - Editar qualquer pedido que ainda não esteja terminado.
+- **Partilhar o roadmap** com quem não tem conta: na Visão Executiva, *Gerar link de partilha*
+  cria um link só de leitura (`/partilha/<token>`). *Revogar* corta o acesso de imediato.
 
 ### Gestor de Projeto
 - Criar equipas e Sprints.
@@ -192,6 +197,11 @@ O registo público cria sempre contas de **Cliente**. Os outros perfis atribuem-
   bloqueada, fica **em risco**.
 - Abrir o **workspace** de cada equipa: Sprint atual com o quadro, carga por membro, stories em
   risco e a conversa recente nos pedidos da equipa.
+- Ver a **Velocity** no Dashboard: os Story Points concluídos nos últimos cinco Sprints de cada
+  equipa e a média dos que já terminaram. Os indicadores voltam a ser lidos de 30 em 30 segundos.
+- Receber um **alerta de atraso** (notificação e e-mail) quando uma story de um pedido numa
+  Release está Em Progresso há mais tempo do que o Cycle Time médio das stories concluídas com a
+  mesma estimativa. O alerta chega uma vez por story e também aparece no Dashboard.
 
 ### Programador
 - Ver o backlog e os Sprints e mover as stories no quadro (A Fazer → Em Progresso → Em Revisão →
@@ -202,14 +212,16 @@ O registo público cria sempre contas de **Cliente**. Os outros perfis atribuem-
 | Ecrã | Caminho | Para quê |
 |---|---|---|
 | Entrar / Criar conta | `/entrar` | Autenticação |
-| Dashboard | `/` | Indicadores gerais, lead time, cycle time, progresso do roadmap, stories em risco e carga das equipas |
+| Dashboard | `/` | Indicadores gerais, lead time, cycle time, progresso do roadmap, stories em risco, alertas de atraso, Velocity e carga das equipas |
 | Pedidos | `/pedidos` | Lista com pesquisa, filtros e votos |
 | Submeter pedido | `/pedidos/novo` | Formulário com pedidos semelhantes |
 | Detalhe do pedido | `/pedidos/{id}` | Estado, votos, anexos e, para o Gestor, estimativa e decisão |
 | Priorização | `/priorizacao` | Matriz Impacto × Esforço (pedidos com os mesmos valores afastam-se, para todos os códigos se lerem) e ranking |
 | User Stories | `/user-stories` | Gerar com IA, Product Backlog, critérios e quadro de estados |
 | Backlog e Sprint | `/backlog` | Criar Sprints e mover stories com Definition of Ready |
-| Roadmap | `/roadmap` | Roadmap visual (Gantt), Releases, Milestones e publicação |
+| Roadmap | `/roadmap` | Roadmap visual (Gantt), Releases, Milestones e publicação; Visão Executiva e links de partilha |
+| Roadmap partilhado | `/partilha/{token}` | Visão Executiva só de leitura, sem conta |
+| O meu perfil | `/perfil` | Mudar o nome e a palavra-passe |
 | Equipas | `/equipas` | Equipas e membros |
 | Workspace da equipa | `/equipas/{id}` | Sprint atual, quadro, carga, stories em risco e conversa recente |
 | Notificações | `/notificacoes` | Avisos das mudanças de estado dos pedidos |
@@ -309,7 +321,7 @@ render.yaml             Blueprint do Render (deploy)
 
 ## API (`/api/v1/`)
 
-Todos os endpoints, exceto os de autenticação, precisam do cabeçalho
+Todos os endpoints, exceto os de autenticação e o do roadmap partilhado, precisam do cabeçalho
 `Authorization: Bearer <access>`.
 
 | Método | Endpoint | Quem | Descrição |
@@ -317,7 +329,8 @@ Todos os endpoints, exceto os de autenticação, precisam do cabeçalho
 | POST | `/auth/registo` | público | Cria uma conta de Cliente |
 | POST | `/auth/token` | público | Login (`email`, `password`) → `access` e `refresh` |
 | POST | `/auth/token/renovar` | público | Renova o token de acesso |
-| GET | `/auth/eu` | autenticado | Dados do utilizador atual |
+| GET, PATCH | `/auth/eu` | autenticado | Dados do utilizador atual; `PATCH` muda o `nome` |
+| POST | `/auth/eu/palavra-passe` | autenticado | Muda a palavra-passe (`atual`, `nova`) → 204 |
 | GET | `/pedidos` | autenticado | Lista de pedidos, ordenada por votos |
 | POST | `/pedidos` | autenticado | Submete um pedido (multipart, `anexo` opcional) → 201 |
 | GET | `/pedidos/{id}` | autenticado | Detalhe de um pedido |
@@ -334,7 +347,7 @@ Todos os endpoints, exceto os de autenticação, precisam do cabeçalho
 | GET, POST | `/pedidos/{id}/comentarios` | autenticado | Lista e cria comentários; `@nome` avisa o mencionado |
 | POST | `/pedidos/{id}/fundir` | Gestor de Produto | Marca o pedido como duplicado de `destino` e passa os votos, as etiquetas e os comentários |
 | GET | `/mencionaveis` | autenticado | Quem se pode mencionar (`handle`) |
-| GET | `/metricas` | autenticado | Indicadores do Dashboard (a carga das equipas só para a equipa interna) |
+| GET | `/metricas` | autenticado | Indicadores do Dashboard (Velocity, alertas de atraso e carga das equipas só para a equipa interna) |
 | GET | `/equipas/{id}/workspace` | equipa | Workspace da equipa |
 | POST | `/github/webhook` | assinatura do GitHub | Recebe `push` e `pull_request` e liga-os a pedidos e stories |
 | GET, POST | `/user-stories` | equipa / Gestores | Product Backlog; criar uma story manual |
@@ -353,6 +366,9 @@ Todos os endpoints, exceto os de autenticação, precisam do cabeçalho
 | POST | `/releases/{id}/pedidos` | Gestores | Associa um pedido aprovado (passa a Planeado) |
 | POST | `/releases/{id}/milestones` | Gestores | Cria um Milestone |
 | POST | `/releases/{id}/publicar` | Gestores | Publica a Release (pedidos passam a Lançado) |
+| GET, POST | `/roadmap/partilhas` | Gestores | Links de partilha ativos; criar um link |
+| DELETE | `/roadmap/partilhas/{id}` | Gestores | Revoga o link → 204 |
+| GET | `/publico/roadmap/{token}` | público | Visão Executiva do roadmap; 404 se o link não existir ou estiver revogado |
 | GET | `/notificacoes` | autenticado | As notificações do próprio utilizador |
 | PATCH | `/notificacoes/{id}` | autenticado | Marca como lida |
 | POST | `/notificacoes/marcar-todas` | autenticado | Marca todas como lidas |
@@ -383,6 +399,9 @@ A documentação interativa (OpenAPI/Swagger) está em http://localhost:8000/api
 | Progresso de uma Release = User Stories concluídas / total (100% depois de publicada) | `Release.progresso()` |
 | Só Planeado, Em Desenvolvimento e Lançado avisam o cliente (autor e votantes); aprovar e rejeitar não | `colaboracao/services.py` |
 | O e-mail é enviado pelo Worker, nunca dentro do pedido HTTP | `colaboracao/tasks.py` |
+| O alerta de atraso compara com o Cycle Time médio das stories concluídas com os mesmos Story Points e só é enviado uma vez por story | `metricas/services.py` |
+| Um link de partilha revogado deixa logo de dar acesso; só os Gestores criam e revogam links | `roadmap/views.py` |
+| O utilizador só muda o próprio nome e palavra-passe (com a atual); o e-mail e o perfil não | `contas/serializers.py` |
 | Cada gravação do pedido cria uma versão; um pedido Rejeitado ou Lançado já não se edita | `pedidos/services.py` |
 | Cada mudança de estado do pedido fica no histórico de estados | `Pedido._registar()` |
 | A triagem com IA só sugere; se a IA falhar, o pedido segue para a triagem sem sugestões | `pedidos/services.py`, `integracao_ia/adaptador.py` |
@@ -443,9 +462,9 @@ Redis, e as restantes vêm do `.env` (modelo em `.env.example`).
 
 | Conjunto | Ferramenta | Quantidade |
 |---|---|---|
-| Back-end | pytest (PostgreSQL na CI, SQLite local) | 183 testes, cerca de 97% de cobertura (mínimo de 70%, RNF-09) |
-| Front-end | Vitest + React Testing Library | 82 testes |
-| E2E | Playwright | 5 percursos |
+| Back-end | pytest (PostgreSQL na CI, SQLite local) | 206 testes, cerca de 97% de cobertura (mínimo de 70%, RNF-09) |
+| Front-end | Vitest + React Testing Library | 95 testes |
+| E2E | Playwright | 6 percursos |
 | Lint | ruff (Python), ESLint (JavaScript) | sem erros |
 
 ### Back-end (sem Docker)
@@ -492,6 +511,7 @@ npm run e2e
 | 3 | Gerar uma User Story com IA, acrescentar um critério e pô-la num Sprint |
 | 4 | Associar o pedido a uma Release e publicá-la; o cliente vê as notificações |
 | 5 | Comentário com `@menção` e notificação ao mencionado |
+| 6 | O gestor partilha a Visão Executiva; um visitante sem conta abre o link; depois de revogado, deixa de abrir |
 
 Cada teste cria os seus próprios dados com nomes únicos, por isso podem repetir-se sem limpar a
 base de dados. Para ter a certeza de que partem de uma base limpa: `docker compose down -v` e
@@ -545,7 +565,8 @@ A partir daí, cada commit na `main` é publicado automaticamente, mas só depoi
 Notas sobre o plano gratuito:
 
 - Os serviços adormecem sem tráfego; o primeiro pedido depois disso demora cerca de um minuto.
-- Não há Redis nem Worker: as tarefas (e-mails) correm no próprio pedido, como nos testes.
+- Não há Redis nem Worker: as tarefas (e-mails) correm no próprio pedido, como nos testes, e a
+  verificação dos atrasos (US 4.3) corre quando alguém da equipa abre o Dashboard.
 - Para a apresentação, o Blueprint define `CARREGAR_DADOS_EXEMPLO=1`, que cria as contas de
   demonstração, com as palavras-passe públicas deste README. Num serviço real, essa variável não
   se define.
@@ -558,12 +579,14 @@ Qualquer alojamento que corra contentores serve: usar as imagens do GitHub Conta
 configurar as [variáveis de ambiente](#variáveis-de-ambiente) e, se se quiser que a CI dispare o
 deploy, criar os segredos `DEPLOY_HOOK_BACKEND` e `DEPLOY_HOOK_FRONTEND` em *Settings → Secrets
 and variables → Actions*. O Worker usa a imagem do back-end com o comando
-`celery -A config worker -l info`.
+`celery -A config worker -B -l info` (o `-B` agenda a verificação de atrasos de hora a hora).
 
 ## Segurança
 
 - **Palavras-passe:** Argon2 (RNF-03).
 - **Autenticação:** JWT (ADR-005), com token de acesso de 30 minutos e de renovação de 1 dia.
+- **Roadmap partilhado:** é o único endpoint de dados sem sessão. O token é aleatório (192 bits),
+  dá só leitura da Visão Executiva (sem ids, progresso nem User Stories) e pode ser revogado.
 - **Permissões:** por perfil, em `contas/permissions.py`; o Cliente não vê a área da equipa.
 - **Segredos:** a chave da IA, o segredo do webhook e a `DJANGO_SECRET_KEY` ficam no `.env` ou no
   alojamento, nunca no Git.
@@ -590,7 +613,9 @@ and variables → Actions*. O Worker usa a imagem do back-end com o comando
 
 ## Documentação do projeto
 
-Os documentos de engenharia ficam fora deste repositório, que guarda só o código.
+Os documentos de engenharia estão na pasta [`docs/`](docs/README.md), atualizados para a versão
+1.0.0. Os diagramas que mudaram durante a implementação têm uma secção "Atualização do Sprint 5"
+e o código PlantUML novo; as fontes estão em [`docs/plantuml/`](docs/plantuml).
 
 | Documento | Conteúdo |
 |---|---|
@@ -603,7 +628,7 @@ Os documentos de engenharia ficam fora deste repositório, que guarda só o cód
 | EDS-13 | Diagrama de classes e decisões de design |
 | EDS-14 | Modelo entidade-relação |
 | Diagramas de Sequência 1 a 4 | Triagem com IA, gerar User Stories, votar, Definition of Ready |
-| Diagramas de Estados e de Atividade | Ciclo de vida do pedido e da User Story |
+| Diagramas de Estados e de Atividade | Ciclo de vida do pedido e da User Story; do pedido à User Story |
 | Planos dos Sprints 4 e 5 | Backlog do sprint, subtarefas, critérios e riscos |
 
 ADRs: 001 estilo arquitetural, 002 stack tecnológica, 003 adaptador de IA, 004 Celery e Redis,
@@ -637,9 +662,13 @@ Primeira versão completa, com os Sprints 3, 4 e 5.
   Backlog, Sprints com Definition of Ready, quadro de estados, dependências entre stories,
   equipas e workspace.
 - **Roadmap:** Releases e Milestones, roadmap visual, publicação de Releases e notificações aos
-  clientes.
+  clientes; Visão Executiva agrupável por categoria e links de partilha só de leitura, sem conta
+  e revogáveis.
 - **Integrações:** webhook do GitHub (commits e pull requests ligados a pedidos e stories) e
-  Worker para os e-mails.
-- **Métricas:** lead time, cycle time, progresso do roadmap, carga das equipas e stories em risco.
-- **Qualidade e entrega:** 183 testes no back-end, 82 no front-end, 5 percursos E2E, CI com cinco
+  Worker para os e-mails e para a verificação de atrasos.
+- **Métricas:** lead time, cycle time, Velocity, progresso do roadmap, carga das equipas, stories
+  em risco e alertas de atraso aos Gestores de Projeto (verificados de hora a hora pelo Worker).
+- **Contas:** perfil com mudança de nome e de palavra-passe.
+- **Qualidade e entrega:** 206 testes no back-end, 95 no front-end, 6 percursos E2E, CI com cinco
   jobs, imagens de produção e deploy no Render.
+- **Documentação:** documentos de engenharia na pasta `docs/`, com os diagramas atualizados.

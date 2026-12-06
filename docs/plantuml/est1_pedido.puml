@@ -1,0 +1,39 @@
+@startuml est1_pedido
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 13
+skinparam dpi 96
+skinparam state {
+BackgroundColor #FFF4E0
+BorderColor #333333
+ArrowColor #555555
+}
+title Diagrama de Estados 1 — Pedido
+[*] --> Submetido : submeter()
+Submetido --> EmTriagem : triagem com IA concluída\n(com ou sem sugestões)
+EmTriagem --> Aprovado : aprovar()\n[esforço e impacto definidos]
+EmTriagem --> Rejeitado : rejeitar(justificacao)
+EmTriagem --> Rejeitado : fundirCom(original) /\ntransferir votos, etiquetas\ne comentários
+Rejeitado --> [*]
+Aprovado --> Planeado : associado a uma Release /\nnotificar cliente
+Planeado --> EmDesenvolvimento : 1.ª User Story passa a EM_PROGRESSO /\nnotificar cliente
+EmDesenvolvimento --> Lancado : Release publicada /\nnotificar cliente
+Lancado --> [*]
+state "Em Triagem" as EmTriagem
+state "Em Desenvolvimento" as EmDesenvolvimento
+state "Lançado" as Lancado
+Submetido : entry / guardar dataSubmissao
+Lancado : entry / guardar dataLancamento
+Rejeitado : entry / guardar justificação
+note right of Planeado
+As transições para Planeado,
+Em Desenvolvimento e Lançado
+enviam e-mail a quem submeteu
+ou votou no pedido (US 2.3)
+end note
+note left of EmTriagem
+Cada transição fica registada
+em TransicaoEstado (histórico
+de estados e métricas)
+end note
+@enduml

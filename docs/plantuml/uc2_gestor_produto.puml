@@ -1,0 +1,51 @@
+@startuml uc2_gestor_produto
+!include style.iuml
+title Casos de Uso — Gestor de Produto (Tiago)
+actor "Gestor de Produto" as GP
+actor "Serviço de IA" as IA <<sistema>>
+rectangle "Feature Request & Product Roadmap Management System" {
+usecase "Triar pedidos no Inbox\n(US 1.2)" as T
+usecase "Sugerir categorias" as SC
+usecase "Detetar duplicados\n(US 1.5)" as D
+usecase "Fundir pedidos" as FU
+usecase "Avaliar esforço\ne impacto (US 1.6)" as AV
+usecase "Aprovar pedido" as AP
+usecase "Rejeitar pedido\n(com justificação)" as RJ
+usecase "Gerar User Story\n(US 1.3)" as GU
+usecase "Criar User Story\nmanualmente (US 3.1)" as UM
+usecase "Editar pedido\n(com histórico)" as ED
+usecase "Gerir categorias e tags" as CT
+usecase "Priorizar Product Backlog" as PB
+usecase "Obter sugestões\nde prioridade" as SP
+usecase "Planear Releases\ne Milestones" as RL
+usecase "Publicar Release" as PR
+usecase "Gerir dependências\nentre funcionalidades" as DP
+usecase "Visualizar Roadmap" as RM
+usecase "Aplicar Visão Executiva\n(US 1.1)" as VE
+usecase "Partilhar Roadmap\nview-only (US 1.4)" as SH
+}
+GP -- T
+GP -- AV
+GP -- AP
+GP -- RJ
+GP -- ED
+GP -- CT
+GP -- PB
+GP -- RL
+GP -- PR
+GP -- UM
+GP -- DP
+GP -- RM
+T .> SC : <<include>>
+D .> T : <<extend>>
+FU .> D : <<extend>>
+GU .> AP : <<extend>>
+AP .> AV : <<include>>
+SP .> PB : <<extend>>
+VE .> RM : <<extend>>
+SH .> RM : <<extend>>
+SC -- IA
+D -- IA
+GU -- IA
+SP -- IA
+@enduml

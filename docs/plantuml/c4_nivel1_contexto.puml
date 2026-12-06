@@ -1,0 +1,24 @@
+@startuml c4_nivel1_contexto
+!include <C4/C4_Context>
+skinparam dpi 150
+skinparam defaultFontName Helvetica
+title C4 Nível 1 — Diagrama de Contexto
+Person(cliente, "Cliente (Sofia)", "Submete pedidos de funcionalidades, vota e acompanha o seu estado")
+Person(gprod, "Gestor de Produto (Tiago)", "Tria, avalia e aprova pedidos; gere o backlog e o roadmap")
+Person(prog, "Programador (Rui)", "Implementa User Stories e acompanha dependências")
+Person(gproj, "Gestor de Projeto (Inês)", "Planeia sprints e acompanha métricas e capacidade")
+Person(direcao, "Direção", "Consulta o roadmap por um link só de leitura, sem conta (US 1.4)")
+System(sistema, "Feature Request & Product Roadmap Management System", "Plataforma web que gere pedidos de funcionalidades, desde a submissão até ao lançamento")
+System_Ext(ia, "Serviço de IA", "API de LLM: sugere categorias, deteta duplicados, gera User Stories e sugere prioridades")
+System_Ext(github, "GitHub", "Repositório de código; envia eventos de commits e pull requests")
+System_Ext(email, "Serviço de E-mail", "Envia confirmações e notificações por e-mail")
+Rel(cliente, sistema, "Submete e vota em pedidos", "HTTPS")
+Rel(gprod, sistema, "Tria, aprova e planeia", "HTTPS")
+Rel(prog, sistema, "Consulta e atualiza User Stories", "HTTPS")
+Rel(gproj, sistema, "Planeia sprints e consulta métricas", "HTTPS")
+Rel(direcao, sistema, "Vê o roadmap partilhado", "HTTPS")
+Rel(sistema, ia, "Pede sugestões", "HTTPS/JSON")
+Rel(github, sistema, "Envia eventos de commits e PR", "Webhook HTTPS")
+Rel(sistema, email, "Envia e-mails", "SMTP")
+Rel(email, cliente, "Entrega notificações")
+@enduml

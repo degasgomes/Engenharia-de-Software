@@ -1,0 +1,100 @@
+@startuml Diagrama1_Triagem_com_IA
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 13
+skinparam dpi 96
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+skinparam sequence {
+  ParticipantBackgroundColor #E8F0FE
+ ParticipantBorderColor #333333
+ ActorBackgroundColor #E8F0FE
+ ActorBorderColor #333333
+ LifeLineBorderColor #888888
+ GroupBackgroundColor #FFF4E0
+}
+autonumber
+title Diagrama de Sequência 1 — Submeter e triar pedido com IA (US 2.1, US 1.2, US 1.5)
+
+actor "Cliente" as C
+actor "Gestor de Produto" as GP
+participant "Aplicação Web\n(React)" as SPA
+participant "API Back-end\n(Django)" as API
+database "Base de Dados\n(PostgreSQL)" as DB
+queue "Fila de Tarefas\n(Redis)" as Q
+participant "Worker\n(Celery)" as W
+participant "Serviço de IA" as IA
+participant "Serviço de\nE-mail" as EM
+
+== Submissão ==
+C -> SPA : preenche "O que precisas?",\n"Que problema resolve?" e anexo opcional
+SPA -> API : POST /pedidos
+activate API
+alt campos obrigatórios em falta
+ API --> SPA : 400 Bad Request
+ SPA --> C : indica o campo em falta
+else campos válidos
+ API -> DB : guardar Pedido (estado = SUBMETIDO)\ne a versão 1
+ DB --> API : id do pedido
+ API -> Q : colocar tarefa: e-mail de confirmação
+
+ group Triagem com IA (na API, antes de responder)
+  API -> DB : ler pedidos existentes e categorias
+  DB --> API : candidatos a duplicado
+  loop até 2 tentativas, cada uma com tempo limite (IA_TIMEOUT_SEGUNDOS)
+   API -> IA : triar(titulo, problema, candidatos, categorias)
+   activate IA
+   IA --> API : categoria, prioridade e duplicados prováveis
+   deactivate IA
+  end
+  alt sugestão válida
+   API -> DB : guardar sugestões\n(campo sugestoesIA do Pedido)
+  else timeout, erro ou resposta inválida
+   API -> DB : seguir sem sugestões\n("Por classificar")
+  end
+  API -> DB : estado = EM_TRIAGEM\n(regista a TransicaoEstado)
+ end
+ API --> SPA : 201 Created
+ SPA --> C : "Pedido submetido"
+end
+deactivate API
+
+== Processamento assíncrono (Worker) ==
+Q -> W : entregar tarefa
+activate W
+W -> EM : enviar e-mail de confirmação
+deactivate W
+
+== Revisão pelo Gestor de Produto ==
+GP -> SPA : abre o pedido no Inbox
+SPA -> API : GET /pedidos/{id}
+API -> DB : ler pedido e sugestões
+DB --> API : dados
+API --> SPA : pedido + sugestões
+SPA --> GP : mostra sugestões e pedidos semelhantes
+
+alt aceita ou ajusta as categorias
+ GP -> SPA : confirma categorias
+ SPA -> API : PATCH /pedidos/{id}
+ API -> DB : atualizar categoria (continua EM_TRIAGEM)
+ API --> SPA : 200 OK
+else é duplicado (US 1.5)
+ GP -> SPA : funde com pedido existente
+ SPA -> API : POST /pedidos/{id}/fundir (destino)
+ API -> API : pedido.fundirCom(original)
+ API -> DB : transferir votos, etiquetas e comentários\npara o pedido original
+ API -> DB : duplicadoDe = original; estado = REJEITADO\n("Duplicado de F-xxx")
+ API --> SPA : 200 OK
+else rejeita
+ GP -> SPA : rejeita com justificação
+ SPA -> API : POST /pedidos/{id}/rejeitar (justificação)
+ API -> DB : atualizar estado = REJEITADO\ne guardar justificacaoRejeicao
+ API --> SPA : 200 OK
+end
+SPA --> GP : Inbox atualizado
+
+note over C, EM
+ O cliente só é notificado por e-mail na submissão (confirmação)
+ e nas mudanças para Planeado, Em Desenvolvimento e Lançado (US 2.3).
+end note
+@enduml

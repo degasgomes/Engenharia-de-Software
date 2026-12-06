@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import * as api from '../api.js'
 import { usePedidos } from '../usePedidos.js'
 import { Erro, Estado, Pagina } from '../componentes/index.js'
-import { codigoPedido, dataCurta } from '../formatos.js'
+import { codigoPedido, codigoStory, dataCurta } from '../formatos.js'
 
 // Um pedido passa de Submetido a Em Triagem logo na submissão, por isso Submetido não tem barra.
 const ESTADOS = [
@@ -17,6 +17,9 @@ const ESTADOS = [
 
 // Estados em que o pedido já foi aprovado pelo Gestor de Produto (inclui os que já avançaram).
 const JA_APROVADOS = ['APROVADO', 'PLANEADO', 'EM_DESENVOLVIMENTO', 'LANCADO']
+
+// US 4.1: os indicadores refletem as mudanças no quadro em menos de 30 segundos.
+export const INTERVALO_METRICAS = 30_000
 
 const dias = (valor) => (valor === null || valor === undefined ? '—' : `${valor} d`)
 
@@ -50,6 +53,57 @@ function CargaEquipas({ equipas }) {
   )
 }
 
+// US 4.1: Story Points concluídos em cada um dos últimos Sprints, por equipa.
+function Velocity({ velocity }) {
+  const equipas = [...new Set(velocity.map((v) => v.equipa))]
+  return (
+    <section className="cartao">
+      <h2>Velocity</h2>
+      {equipas.map((equipa) => {
+        const sprints = velocity.filter((v) => v.equipa === equipa)
+        const maximo = Math.max(1, ...sprints.map((s) => s.story_points))
+        // O Sprint em curso ainda vai a meio: a média só conta os que terminaram.
+        const terminados = sprints.filter((s) => s.terminado)
+        const media = terminados.length ? Math.round(terminados.reduce((soma, s) => soma + s.story_points, 0) / terminados.length) : null
+        return (
+          <div key={equipa} className="velocity">
+            <div className="linha-progresso">
+              <strong>{equipa}</strong>
+              <span className="suave">{media === null ? 'ainda sem Sprints terminados' : `média de ${media} SP por Sprint terminado`}</span>
+            </div>
+            <div className="barras barras-baixas" role="img" aria-label={`Velocity da ${equipa}`}>
+              {sprints.map((s) => (
+                <div key={s.sprint} className={s.terminado ? 'barra' : 'barra em-curso'}>
+                  <span className="valor">{s.story_points}</span>
+                  <div style={{ height: `${(s.story_points / maximo) * 100}%` }} />
+                  <small>{s.terminado ? `S${s.sprint}` : `S${s.sprint} · em curso`}</small>
+                </div>
+              ))}
+            </div>
+          </div>
+        )
+      })}
+      <p className="suave nota-curta">Story Points das User Stories concluídas em cada Sprint.</p>
+    </section>
+  )
+}
+
+// US 4.3: stories Em Progresso há mais tempo do que o Cycle Time médio da mesma estimativa.
+function AlertasAtraso({ alertas }) {
+  return (
+    <section className="cartao alerta-atraso" role="alert">
+      <h2>Risco de atraso</h2>
+      <ul>
+        {alertas.map((a) => (
+          <li key={a.id}>
+            <strong>{codigoStory(a.id)}</strong> {a.descricao} · {a.dias} d em progresso (média {a.media_dias} d para {a.story_points} SP) · release {a.release}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
 function Indicador({ titulo, valor, nota }) {
   return (
     <section className="cartao indicador">
@@ -67,7 +121,10 @@ export default function Dashboard() {
 
   useEffect(() => {
     api.obterRoadmap().then(setReleases).catch(() => {})
-    Promise.resolve(api.obterMetricas()).then(setMetricas).catch(() => {})
+    const lerMetricas = () => Promise.resolve(api.obterMetricas()).then(setMetricas).catch(() => {})
+    lerMetricas()
+    const intervalo = setInterval(lerMetricas, INTERVALO_METRICAS)
+    return () => clearInterval(intervalo)
   }, [])
 
   if (!pedidos) return <Pagina titulo="Dashboard">{erro ? <Erro erro={erro} /> : <p className="info">A carregar…</p>}</Pagina>
@@ -108,6 +165,8 @@ export default function Dashboard() {
           <Indicador titulo="Stories em risco" valor={metricas.stories_em_risco} nota="Sprint terminado ou story bloqueada" />
         </div>
       )}
+
+      {metricas?.alertas_atraso?.length > 0 && <AlertasAtraso alertas={metricas.alertas_atraso} />}
 
       <div className="grelha-2-1">
         <section className="cartao">
@@ -164,6 +223,8 @@ export default function Dashboard() {
           <p className="suave nota-curta">Percentagem de User Stories concluídas nos pedidos de cada release.</p>
         </section>
       )}
+
+      {metricas?.velocity?.length > 0 && <Velocity velocity={metricas.velocity} />}
 
       {metricas?.carga_equipas?.length > 0 && <CargaEquipas equipas={metricas.carga_equipas} />}
 

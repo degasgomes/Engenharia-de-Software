@@ -1,0 +1,105 @@
+@startuml atividade_pedido
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 13
+skinparam dpi 96
+skinparam activity {
+  BackgroundColor #FFF4E0
+  BorderColor #333333
+  DiamondBackgroundColor #F5F5F5
+ DiamondBorderColor #333333
+}
+skinparam swimlane {
+ BorderColor #888888
+ TitleFontStyle bold
+}
+title Diagrama de Atividade — Do pedido à User Story
+
+|#E8F0FE|Cliente|
+start
+repeat
+ :Preencher "O que precisas?"
+ e "Que problema resolve?";
+ if (Quer anexar ficheiro?) then (sim)
+   :Anexar ficheiro;
+ else (não)
+ endif
+ :Submeter pedido;
+ |#FFFFFF|Sistema|
+ :Validar campos e anexo;
+repeat while (Dados inválidos?\n(mostra erros e mantém o texto)) is (sim) not (não)
+:Guardar pedido (Submetido);
+fork
+ :Enviar e-mail de confirmação
+ (Worker);
+fork again
+ :Pedir sugestões à IA
+ (API, até 2 tentativas);
+ |#E6F4EA|Serviço de IA|
+ if (IA disponível?) then (sim)
+   :Sugerir categorias e
+   pedidos semelhantes;
+   |Sistema|
+   :Guardar sugestões;
+ else (não)
+   |Sistema|
+   :Marcar "Por classificar";
+ endif
+end fork
+:Colocar pedido no Inbox (Em Triagem);
+
+|#F3E8FD|Gestor de Produto|
+:Rever pedido e sugestões
+(ou classificar manualmente);
+if (É duplicado?) then (sim)
+ :Fundir com o pedido original
+ (votos, etiquetas e comentários);
+ |Sistema|
+ :Rejeitar o duplicado
+ ("Duplicado de F-xxx");
+ stop
+else (não)
+endif
+repeat
+ :Definir esforço e impacto;
+repeat while (Avaliação completa?) is (não) not (sim)
+if (Decisão?) then (rejeitar)
+  :Escrever justificação;
+  :Rejeitar pedido;
+  |Sistema|
+  :Estado Rejeitado e
+  guardar justificação;
+  stop
+else (aprovar)
+  |Gestor de Produto|
+  :Aprovar pedido;
+  |Sistema|
+  :Estado Aprovado;
+endif
+|Gestor de Produto|
+:Clicar "Criar User Story";
+
+|Sistema|
+:Pedir esboço à IA (até 2 tentativas);
+if (Esboço válido?) then (sim)
+  :Usar esboço e critérios da IA;
+else (não)
+  :Usar descrição original
+  (sem critérios);
+endif
+:Guardar User Story (A Fazer),
+no fim do Product Backlog
+e ligada ao pedido;
+
+|Gestor de Produto|
+if (Rever o esboço) then (confirmar)
+  :Editar e confirmar;
+  |Sistema|
+  :User Story no Product Backlog;
+  stop
+else (descartar)
+  |Sistema|
+  :Remover User Story;
+ stop
+endif
+@enduml

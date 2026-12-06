@@ -461,3 +461,37 @@ button.chip { padding: 4px 12px; }
 .sinais { margin: 0; flex-direction: column; align-items: flex-end; flex-shrink: 0; align-self: flex-start; }
 .sinais .chip { white-space: nowrap; }
 .quadro.mini h3 { font-size: 0.85rem; margin: 0 0 8px; }
+
+/* --- Requisitos finais: perfil, Visão Executiva, roadmap partilhado, Velocity e alertas --- */
+a.perfil { color: inherit; text-decoration: none; border-radius: 8px; padding: 8px 16px 8px 0; }
+a.perfil:hover strong, a.perfil.active strong { color: var(--primaria); }
+
+.dados-conta { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0 0 16px; }
+.dados-conta dt { color: var(--suave); }
+.dados-conta dd { margin: 0; }
+.formulario-senha { display: grid; gap: 12px; max-width: 360px; }
+.formulario-senha .campo, .linha-formulario .campo { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; }
+
+.opcao { display: inline-flex; flex-direction: row; align-items: center; gap: 8px; margin-bottom: 16px; cursor: pointer; }
+.opcao input { width: auto; margin: 0; }
+div.linha-formulario { display: flex; }
+.linha-formulario input[readonly] { flex: 1; min-width: 0; }
+.lista-executiva { list-style: none; padding: 0; margin: 8px 0 0; }
+.lista-executiva li {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 8px 0; border-bottom: 1px solid var(--trilho);
+}
+.lista-executiva li:last-child { border-bottom: 0; }
+.grupo-categoria h3 { margin: 16px 0 0; font-size: 0.9rem; color: var(--suave); }
+
+.pagina.publica { max-width: 960px; margin: 0 auto; }
+
+.velocity { margin-bottom: 20px; }
+.barras-baixas { height: 140px; justify-content: flex-start; gap: 16px; }
+.barras-baixas .barra { width: 72px; }
+.barra.em-curso div { opacity: 0.45; }
+
+.alerta-atraso { border-left: 4px solid var(--perigo); }
+.alerta-atraso h2 { color: var(--perigo); }
+.alerta-atraso ul { margin: 0; padding-left: 18px; }
+.alerta-atraso li { margin: 4px 0; }

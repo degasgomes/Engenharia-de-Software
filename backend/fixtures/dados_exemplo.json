@@ -190,7 +190,7 @@
       "release": 1,
       "titulo": "Agendar o envio de relatórios",
       "problema": "Todas as segundas-feiras alguém tem de se lembrar de enviar o relatório semanal à direção.",
-      "estado": "PLANEADO",
+      "estado": "EM_DESENVOLVIMENTO",
       "esforco": 3,
       "impacto": 5,
       "data_submissao": "2026-10-22T09:00:00Z"
@@ -248,17 +248,29 @@
     }
   },
   {
+    "model": "backlog.sprint",
+    "pk": 2,
+    "fields": {
+      "equipa": 1,
+      "numero": 2,
+      "objetivo": "Agendamento de relatórios",
+      "data_inicio": "2026-11-30",
+      "data_fim": "2026-12-11"
+    }
+  },
+  {
     "model": "requisitos.userstory",
     "pk": 1,
     "fields": {
       "pedido": 5,
-      "sprint": 1,
+      "sprint": 2,
       "responsavel": 5,
       "descricao": "Como gestora, eu preciso de agendar o envio semanal de um relatório, para que a direção o receba sem eu ter de me lembrar.",
       "story_points": 5,
       "ordem_backlog": 1,
-      "estado": "A_FAZER",
-      "gerada_por_ia": false
+      "estado": "EM_PROGRESSO",
+      "gerada_por_ia": false,
+      "data_inicio": "2026-12-01T09:00:00Z"
     }
   },
   {
@@ -461,6 +473,16 @@
     }
   },
   {
+    "model": "pedidos.transicaoestado",
+    "pk": 6,
+    "fields": {
+      "pedido": 5,
+      "de": "PLANEADO",
+      "para": "EM_DESENVOLVIMENTO",
+      "data": "2026-12-01T09:00:00Z"
+    }
+  },
+  {
     "model": "requisitos.userstory",
     "pk": 4,
     "fields": {
@@ -470,8 +492,9 @@
       "ordem_backlog": 4,
       "estado": "CONCLUIDO",
       "gerada_por_ia": false,
-      "data_inicio": "2026-11-10T09:00:00Z",
-      "data_conclusao": "2026-11-18T17:00:00Z"
+      "data_inicio": "2026-11-17T09:00:00Z",
+      "data_conclusao": "2026-11-25T17:00:00Z",
+      "sprint": 1
     }
   },
   {
@@ -479,7 +502,7 @@
     "pk": 5,
     "fields": {
       "pedido": 5,
-      "sprint": 1,
+      "sprint": 2,
       "responsavel": 5,
       "descricao": "Como gestora, eu preciso de ver o histórico de envios, para confirmar que os relatórios chegaram.",
       "story_points": 3,
@@ -489,6 +512,38 @@
       "depende_de": [
         1
       ]
+    }
+  },
+  {
+    "model": "requisitos.userstory",
+    "pk": 6,
+    "fields": {
+      "pedido": 7,
+      "sprint": 1,
+      "responsavel": 5,
+      "descricao": "Como cliente, eu preciso de pôr etiquetas nos meus pedidos, para os organizar.",
+      "story_points": 5,
+      "ordem_backlog": 6,
+      "estado": "CONCLUIDO",
+      "gerada_por_ia": false,
+      "data_inicio": "2026-11-16T09:00:00Z",
+      "data_conclusao": "2026-11-20T17:00:00Z"
+    }
+  },
+  {
+    "model": "requisitos.userstory",
+    "pk": 7,
+    "fields": {
+      "pedido": 7,
+      "sprint": 1,
+      "responsavel": 5,
+      "descricao": "Como cliente, eu preciso de ver as etiquetas na lista de pedidos, para perceber logo do que tratam.",
+      "story_points": 5,
+      "ordem_backlog": 7,
+      "estado": "CONCLUIDO",
+      "gerada_por_ia": false,
+      "data_inicio": "2026-11-18T09:00:00Z",
+      "data_conclusao": "2026-11-20T09:00:00Z"
     }
   },
   {

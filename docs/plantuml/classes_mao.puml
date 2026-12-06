@@ -1,0 +1,217 @@
+@startuml classes_mao
+skinparam shadowing false
+!option handwritten true
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Kalam
+skinparam defaultFontSize 16
+skinparam dpi 150
+skinparam classAttributeIconSize 0
+skinparam nodesep 60
+skinparam ranksep 80
+skinparam note {
+BackgroundColor #FFFFFF
+BorderColor #1F2A44
+}
+skinparam class {
+BackgroundColor White
+BorderColor #1F2A44
+FontColor #1F2A44
+AttributeFontColor #1F2A44
+ArrowColor #1F2A44
+}
+hide circle
+hide empty members
+title Diagrama de Classes
+class Utilizador {
+- nome: String
+- email: String
+- perfil: Perfil
+- capacidadeSP: int
++ cargaNoSprint(s: Sprint): float
+}
+class Equipa {
+- nome: String
+}
+class Notificacao {
+- mensagem: String
+- lida: boolean
+- data: DateTime
+}
+class Pedido {
+- titulo: String
+- problema: String
+- estado: EstadoPedido
+- esforco: int
+- impacto: int
+- dataSubmissao: DateTime
+- dataLancamento: DateTime
+- justificacaoRejeicao: String
+- sugestoesIA: JSON
+- duplicadoDe: Pedido [0..1]
++ aprovar(): void
++ rejeitar(justificacao: String): void
++ gerarUserStory(): UserStory
++ totalVotos(): int
++ fundirCom(original: Pedido): void
+}
+class Anexo {
+- nomeFicheiro: String
+- url: String
+}
+class Categoria {
+- nome: String
+}
+class Tag {
+- nome: String
+}
+class VersaoPedido {
+- numero: int
+- titulo: String
+- problema: String
+- categoria: String
+- tags: String
+- autor: Utilizador
+- data: DateTime
+}
+class TransicaoEstado {
+- de: EstadoPedido
+- para: EstadoPedido
+- data: DateTime
+}
+class LigacaoGithub {
+- tipo: TipoLigacao
+- referencia: String
+- mensagem: String
+- autor: String
+- url: String
+- data: DateTime
+}
+class Voto {
+- data: DateTime
+}
+class Comentario {
+- texto: String
+- data: DateTime
+}
+class UserStory {
+- descricao: String
+- storyPoints: int
+- ordemBacklog: int
+- dataPrevista: Date
+- estado: EstadoUserStory
+- dataInicio: DateTime
+- dataConclusao: DateTime
+- geradaPorIA: boolean
+- alertaAtrasoEnviado: boolean
++ iniciar(): void
++ estaPronta(): boolean
++ estaBloqueada(): boolean
++ emRisco(): boolean
++ emAtraso(): boolean
++ cycleTime(): int
+}
+class CriterioAceitacao {
+- dado: String
+- quando: String
+- entao: String
+}
+class Sprint {
+- numero: int
+- objetivo: String
+- dataInicio: Date
+- dataFim: Date
++ velocidade(): int
+}
+class Release {
+- nome: String
+- dataPrevista: Date
+- dataPublicacao: DateTime
++ progresso(): float
++ publicar(): void
+}
+class Milestone {
+- nome: String
+- data: Date
+}
+class LinkPartilha {
+- token: String
+- dataCriacao: DateTime
+- revogadoEm: DateTime [0..1]
++ revogar(): void
++ estaAtivo(): boolean
+}
+enum Perfil {
+CLIENTE
+GESTOR_PRODUTO
+PROGRAMADOR
+GESTOR_PROJETO
+}
+enum EstadoPedido {
+SUBMETIDO
+EM_TRIAGEM
+APROVADO
+REJEITADO
+PLANEADO
+EM_DESENVOLVIMENTO
+LANCADO
+}
+enum TipoLigacao {
+COMMIT
+PULL_REQUEST
+}
+enum EstadoUserStory {
+A_FAZER
+EM_PROGRESSO
+EM_REVISAO
+CONCLUIDO
+}
+' pessoas
+Equipa "*" -right- "*" Utilizador : tem membros >
+Utilizador "1" -right- "*" Notificacao : recebe >
+' pedidos
+Utilizador "1" -down- "*" Pedido : submete >
+Utilizador "1" -down- "*" Voto : dá >
+Pedido "1" -right- "*" Voto : recebe >
+Pedido "*" -left- "0..1" Categoria : pertence a >
+Pedido "*" -- "*" Tag : tem etiquetas >
+Pedido "1" *-- "*" Anexo : tem >
+Utilizador "1" -- "*" Comentario : escreve >
+Pedido "1" -- "*" Comentario : tem >
+Comentario "*" -- "*" Utilizador : menciona >
+Pedido "1" *-right- "*" VersaoPedido : tem versões >
+Pedido "1" *-up- "*" TransicaoEstado : regista >
+Pedido "0..1" -- "*" LigacaoGithub : ligado a >
+UserStory "0..1" -down- "*" LigacaoGithub : ligada a >
+' desenvolvimento
+Pedido "0..1" -down- "*" UserStory : origina >
+UserStory "1" *-down- "0..*" CriterioAceitacao : tem >
+UserStory "*" -- "*" UserStory : depende de >
+Sprint "0..1" -right- "*" UserStory : contém >
+Equipa "1" -down- "*" Sprint : planeia >
+Utilizador "0..1" -- "*" UserStory : responsável por >
+' roadmap
+Release "0..1" -up- "*" Pedido : inclui >
+Release "1" *-right- "*" Milestone : tem >
+Utilizador "1" -- "*" LinkPartilha : cria >
+note right of Voto
+Um utilizador só pode votar
+uma vez em cada pedido
+end note
+note left of CriterioAceitacao
+Definition of Ready: estaPronta()
+exige pelo menos um critério
+end note
+note bottom of LigacaoGithub
+Criada pelo webhook do GitHub quando
+um commit ou PR menciona F-012 ou US-007
+end note
+' enumerações ao fundo
+Anexo -[hidden]down- Perfil
+Perfil -[hidden]right- EstadoPedido
+EstadoPedido -[hidden]right- EstadoUserStory
+EstadoUserStory -[hidden]right- TipoLigacao
+note bottom of LinkPartilha
+Link só de leitura da Visão Executiva
+do roadmap, para quem não tem conta (US 1.4)
+end note
+@enduml

@@ -1,0 +1,25 @@
+@startuml uc4_gestor_projeto
+!include style.iuml
+title Casos de Uso — Gestor de Projeto (Inês)
+actor "Gestor de Projeto" as PM
+rectangle "Feature Request & Product Roadmap Management System" {
+usecase "Planear Sprint" as PS
+usecase "Mover User Story para\no Sprint Backlog" as MV
+usecase "Validar Definition\nof Ready (US 3.2)" as DR
+usecase "Atribuir trabalho a\nequipa ou membro" as AT
+usecase "Verificar capacidade\n(US 4.2)" as VC
+usecase "Consultar métricas\nde engenharia (US 4.1)" as MT
+usecase "Consultar Capacity\nPlanning (US 4.2)" as CP
+usecase "Receber alerta preditivo\nde atraso (US 4.3)" as AL
+usecase "Gerir equipas\ne workspaces" as EQ
+}
+PM -- PS
+PM -- MV
+PM -- AT
+PM -- MT
+PM -- CP
+PM -- AL
+PM -- EQ
+MV .> DR : <<include>>
+AT .> VC : <<include>>
+@enduml

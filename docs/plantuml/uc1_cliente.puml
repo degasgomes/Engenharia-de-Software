@@ -1,0 +1,29 @@
+@startuml uc1_cliente
+!include style.iuml
+title Casos de Uso — Cliente (Sofia)
+actor "Cliente" as C
+rectangle "Feature Request & Product Roadmap Management System" {
+usecase "Submeter pedido\n(US 2.1)" as S
+usecase "Anexar ficheiro" as A
+usecase "Enviar confirmação\npor e-mail" as E
+usecase "Explorar ideias\nem destaque (US 2.2)" as X
+usecase "Pesquisar e filtrar\npedidos" as F
+usecase "Votar em pedido\n(US 2.2)" as V
+usecase "Retirar voto" as R
+usecase "Acompanhar os\nmeus pedidos" as M
+usecase "Editar os meus pedidos\n(com histórico de versões)" as ED
+usecase "Pôr etiquetas" as T
+usecase "Receber notificação\nde mudança de estado\n(US 2.3)" as N
+}
+C -- S
+C -- X
+C -- V
+C -- M
+C -- ED
+C -- N
+A .> S : <<extend>>
+T .> ED : <<extend>>
+S .> E : <<include>>
+F .> X : <<extend>>
+R .> V : <<extend>>
+@enduml

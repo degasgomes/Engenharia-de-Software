@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import { matchPath, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import * as api from './api.js'
 import { useSessao } from './sessao.jsx'
 import Entrar from './pages/Entrar.jsx'
@@ -14,6 +14,8 @@ import Roadmap from './pages/Roadmap.jsx'
 import Equipas from './pages/Equipas.jsx'
 import Notificacoes from './pages/Notificacoes.jsx'
 import Workspace from './pages/Workspace.jsx'
+import Perfil from './pages/Perfil.jsx'
+import RoadmapPublico from './pages/RoadmapPublico.jsx'
 
 const NOMES_PERFIL = {
   CLIENTE: 'Cliente',
@@ -47,17 +49,26 @@ function MenuLateral() {
           Notificações{porLer > 0 && <span className="contador" aria-label={`${porLer} por ler`}>{porLer}</span>}
         </NavLink>
       </nav>
-      <div className="perfil">
+      <NavLink to="/perfil" className="perfil" title="O meu perfil">
         <strong>{utilizador.nome}</strong>
         <span>{NOMES_PERFIL[utilizador.perfil] ?? utilizador.perfil}</span>
-      </div>
+      </NavLink>
     </aside>
   )
 }
 
 export default function App() {
   const { utilizador, aCarregar, eInterno } = useSessao()
+  const { pathname } = useLocation()
 
+  // US 1.4: o roadmap partilhado abre-se com ou sem sessão, fora do resto da aplicação.
+  if (matchPath('/partilha/:token', pathname)) {
+    return (
+      <Routes>
+        <Route path="/partilha/:token" element={<RoadmapPublico />} />
+      </Routes>
+    )
+  }
   if (aCarregar) return <p className="info centrado">A carregar…</p>
   if (!utilizador) {
     return (
@@ -79,6 +90,7 @@ export default function App() {
         <Route path="/priorizacao" element={<Priorizacao />} />
         <Route path="/roadmap" element={<Roadmap />} />
         <Route path="/notificacoes" element={<Notificacoes />} />
+        <Route path="/perfil" element={<Perfil />} />
         {eInterno && <Route path="/user-stories" element={<UserStories />} />}
         {eInterno && <Route path="/backlog" element={<BacklogSprint />} />}
         {eInterno && <Route path="/equipas" element={<Equipas />} />}

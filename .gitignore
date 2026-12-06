@@ -170,9 +170,12 @@ CLAUDE.local.md
 .coverage
 htmlcov/
 
-# Documentos ficam fora do repositório (só código)
-docs/
+# Documentos: a pasta docs/ está no repositório; as versões antigas dos PDFs ficam só em local
+docs/versao_anterior/
 
 # Playwright
 frontend/playwright-report/
 frontend/test-results/
+
+# Agenda do Celery beat (worker -B)
+celerybeat-schedule*

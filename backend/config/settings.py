@@ -187,6 +187,10 @@ CELERY_TASK_ALWAYS_EAGER = not REDIS_URL
 CELERY_TASK_EAGER_PROPAGATES = True
 CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP = True
 CELERY_TASK_IGNORE_RESULT = True
+# US 4.3: o Worker procura stories atrasadas de hora a hora (o Dashboard também o faz ao abrir).
+CELERY_BEAT_SCHEDULE = {
+    "verificar-atrasos": {"task": "metricas.tasks.verificar_atrasos", "schedule": 3600},
+}
 
 # ADR-009: fornecedor de LLM. A chave fica no .env, fora do Git. Sem chave usa-se o adaptador
 # falso, que devolve um esboço fixo e não faz chamadas à rede (testes, CI e demonstrações).
