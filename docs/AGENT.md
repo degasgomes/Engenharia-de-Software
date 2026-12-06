@@ -8,11 +8,8 @@ qualquer pessoa (ou agente) continuar o trabalho a partir daqui. Complementa o
 
 | O quê | Estado |
 |---|---|
-| PR #3 `feature/sprint-5` | Funcionalidades do Sprint 5. CI verde, sem revisão |
-| PR #4 `feature/sprint-5-correcoes` → `feature/sprint-5` | Correções de produção, deploy no Render e README |
-| PR #5 `feature/sprint-5-requisitos` → `feature/sprint-5-correcoes` | Requisitos que faltavam e documentação na pasta `docs/` |
-| `main` | Ainda sem o Sprint 5 |
-| Tag `v1.0.0` e Release no GitHub | Por criar (notas em [`notas_v1.0.0.md`](notas_v1.0.0.md)) |
+| PRs #3, #4 e #5 | Na `main` desde 6/12/2026 (commits de merge, para manter os autores dos commits) |
+| Tag `v1.0.0` e Release no GitHub | Criadas: https://github.com/degasgomes/Engenharia-de-Software/releases/tag/v1.0.0 |
 | Deploy no Render | Configurado no `render.yaml`; falta criar o Blueprint no Render |
 
 ## O que se fez
@@ -77,23 +74,11 @@ de 16/12):
 
 ## O que falta (por ordem)
 
-1. **Revisão e merge**, por uma pessoa (o merge pelo Claude Code foi bloqueado pelas
-   permissões). Os PRs estão encadeados: primeiro o #5, depois o #4, por fim o #3.
+1. **Merge, tag e Release:** feitos a 6/12/2026. Os PRs entraram sem revisão de outro colega;
+   quem quiser rever pode fazê-lo nos PRs #3, #4 e #5, já fechados.
 
-   ```bash
-   gh pr checks 5 && gh pr merge 5 --merge
-   gh pr checks 4 && gh pr merge 4 --merge
-   gh pr checks 3 && gh pr merge 3 --squash --subject "Sprint 5 e versão 1.0.0"
-   ```
-
-   Pela regra da equipa, cada PR deve ser aprovado por alguém que não seja o autor.
-
-2. **Tag e Release** (a partir da raiz do repositório):
-
-   ```bash
-   git fetch && git tag -a v1.0.0 origin/main -m "Versão 1.0.0" && git push origin v1.0.0
-   gh release create v1.0.0 --title "FeatureFlow 1.0.0" --notes-file docs/notas_v1.0.0.md
-   ```
+2. **Pasta `docs/` local:** quem tinha uma `docs/` fora do Git tem de lhe mudar o nome antes de
+   passar para a `main` (`mv docs docs_local`); o Git recusa a troca enquanto ela existir.
 
 3. **Render:** render.com → entrar com o GitHub → *New → Blueprint* → repositório → confirmar.
    O site fica em `https://featureflow-eds.onrender.com` se o nome estiver livre; se o Render der
