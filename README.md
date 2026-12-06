@@ -42,11 +42,13 @@ trabalho planeado:
 
 ## Equipa
 
-| Membro | GitHub | Contribuição principal no repositório |
-|---|---|---|
-| Diogo Gomes | [@degasgomes](https://github.com/degasgomes) (commits como `degas17`) | Repositório, esqueleto inicial e primeira CI; revisão e merge dos PRs #1 e #2 |
-| Rodrigo Ferreira | [@RodrigoFerreira50](https://github.com/RodrigoFerreira50) | Mini Sprint 3 e Sprint 4 (PRs #1 e #2); correções de produção do Sprint 5 (PR #4) |
-| Afonso Paraíba | [@afonso7073](https://github.com/afonso7073) | Sprint 5 (PR #3): versões, triagem com IA, menções, dependências, GitHub, métricas, E2E e deploy |
+| Número | Nome |
+|---|---|
+| 51618 | Diogo Gomes |
+| 53584 | Rodrigo Ferreira |
+| 53702 | Tomé Pedro |
+| 54584 | Afonso Paraíba |
+| 55129 | Henrique Marques |
 
 ## História do projeto
 
