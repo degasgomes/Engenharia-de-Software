@@ -629,7 +629,6 @@ e o código PlantUML novo; as fontes estão em [`docs/plantuml/`](docs/plantuml)
 | EDS-14 | Modelo entidade-relação |
 | Diagramas de Sequência 1 a 4 | Triagem com IA, gerar User Stories, votar, Definition of Ready |
 | Diagramas de Estados e de Atividade | Ciclo de vida do pedido e da User Story; do pedido à User Story |
-| Planos dos Sprints 4 e 5 | Backlog do sprint, subtarefas, critérios e riscos |
 
 ADRs: 001 estilo arquitetural, 002 stack tecnológica, 003 adaptador de IA, 004 Celery e Redis,
 005 JWT e permissões por perfil, 006 API REST versionada, 007 atualização dos dashboards,
