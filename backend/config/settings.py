@@ -1,6 +1,7 @@
 import os
 from datetime import timedelta
 from pathlib import Path
+from urllib.parse import unquote, urlparse
 
 from django.core.exceptions import ImproperlyConfigured
 
@@ -17,6 +18,9 @@ if not SECRET_KEY:
         )
     SECRET_KEY = "dev-apenas-nao-usar-em-producao-chave-local"
 ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,backend").split(",")
+# O Render indica o domínio público do serviço nesta variável (render.yaml).
+if os.environ.get("RENDER_EXTERNAL_HOSTNAME"):
+    ALLOWED_HOSTS.append(os.environ["RENDER_EXTERNAL_HOSTNAME"])
 # Endereço público do front-end (https://...), para o admin do Django aceitar os formulários.
 CSRF_TRUSTED_ORIGINS = [
     o for o in os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",") if o
@@ -83,8 +87,21 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "config.wsgi.application"
 
-# PostgreSQL quando as variáveis existem (docker compose, CI); SQLite para testes rápidos locais.
-if os.environ.get("POSTGRES_DB"):
+# PostgreSQL quando as variáveis existem (docker compose, CI, alojamento); SQLite para testes
+# rápidos locais. O alojamento costuma dar um só endereço: DATABASE_URL=postgresql://u:p@host/bd.
+if os.environ.get("DATABASE_URL"):
+    _bd = urlparse(os.environ["DATABASE_URL"])
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": _bd.path.lstrip("/"),
+            "USER": unquote(_bd.username or ""),
+            "PASSWORD": unquote(_bd.password or ""),
+            "HOST": _bd.hostname,
+            "PORT": str(_bd.port or 5432),
+        }
+    }
+elif os.environ.get("POSTGRES_DB"):
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.postgresql",
