@@ -13,6 +13,8 @@ urlpatterns = [
     path("api/v1/", include("backlog.urls")),
     path("api/v1/", include("roadmap.urls")),
     path("api/v1/", include("colaboracao.urls")),
+    path("api/v1/", include("integracao_github.urls")),
+    path("api/v1/", include("metricas.urls")),
     path("api/v1/schema", SpectacularAPIView.as_view(), name="schema"),
     path("api/v1/docs", SpectacularSwaggerView.as_view(url_name="schema"), name="docs"),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

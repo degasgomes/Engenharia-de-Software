@@ -56,6 +56,14 @@ class UserStory(models.Model):
     data_conclusao = models.DateTimeField(null=True, blank=True)
     # US 1.3: a IA só sugere; fica registado que o esboço veio dela.
     gerada_por_ia = models.BooleanField(default=False)
+    # US 3.3: a story só arranca quando as stories de que depende estiverem concluídas.
+    depende_de = models.ManyToManyField(
+        "self",
+        symmetrical=False,
+        blank=True,
+        related_name="dependentes",
+        db_table="user_story_dependencia",
+    )
 
     class Meta:
         db_table = "user_story"
@@ -69,7 +77,30 @@ class UserStory(models.Model):
         """Definition of Ready (Diagrama de Sequência 4): pelo menos um critério de aceitação."""
         return self.criterios.exists()
 
+    def bloqueada_por(self):
+        """As stories de que esta depende e que ainda não estão concluídas."""
+        if self.estado == EstadoStory.CONCLUIDO:
+            return []
+        return [d for d in self.depende_de.all() if d.estado != EstadoStory.CONCLUIDO]
+
+    @property
+    def bloqueada(self):
+        return bool(self.bloqueada_por())
+
+    @property
+    def em_risco(self):
+        """«Em risco»: Sprint terminado, ou a terminar com a story bloqueada."""
+        if self.estado == EstadoStory.CONCLUIDO or self.sprint_id is None:
+            return False
+        dias = (self.sprint.data_fim - timezone.localdate()).days
+        return dias < 0 or (self.bloqueada and dias <= 3)
+
     def mudar_estado(self, novo):
+        if novo == EstadoStory.EM_PROGRESSO and self.estado == EstadoStory.A_FAZER:
+            bloqueios = self.bloqueada_por()
+            if bloqueios:
+                codigos = ", ".join(f"US-{d.pk:03d}" for d in bloqueios)
+                raise TransicaoStoryInvalida(f"A story está bloqueada por {codigos}.")
         if novo not in TRANSICOES[EstadoStory(self.estado)]:
             destino = EstadoStory(novo).label
             raise TransicaoStoryInvalida(

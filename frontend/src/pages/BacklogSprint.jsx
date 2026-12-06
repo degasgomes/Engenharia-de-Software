@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import * as api from '../api.js'
 import { useSessao } from '../sessao.jsx'
 import { useDados } from '../useDados.js'
-import { Erro, EstadoStory, Pagina, Pronta } from '../components.jsx'
+import { Erro, EstadoStory, Pagina, Pronta } from '../componentes/index.js'
 import { codigoStory, dataCurta } from '../formatos.js'
 
 // Métrica "Team workload": Story Points do Sprint face à capacidade da equipa e de cada membro.

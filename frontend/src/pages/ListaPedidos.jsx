@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useSessao } from '../sessao.jsx'
 import { usePedidos } from '../usePedidos.js'
-import { Avatar, BotaoVoto, Erro, Estado, Pagina } from '../components.jsx'
+import { Avatar, BotaoVoto, Erro, Estado, Pagina } from '../componentes/index.js'
 import { codigoPedido, tempoRelativo } from '../formatos.js'
 
 const POR_PAGINA = 5

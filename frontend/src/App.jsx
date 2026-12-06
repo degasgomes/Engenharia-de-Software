@@ -13,6 +13,7 @@ import BacklogSprint from './pages/BacklogSprint.jsx'
 import Roadmap from './pages/Roadmap.jsx'
 import Equipas from './pages/Equipas.jsx'
 import Notificacoes from './pages/Notificacoes.jsx'
+import Workspace from './pages/Workspace.jsx'
 
 const NOMES_PERFIL = {
   CLIENTE: 'Cliente',
@@ -81,6 +82,7 @@ export default function App() {
         {eInterno && <Route path="/user-stories" element={<UserStories />} />}
         {eInterno && <Route path="/backlog" element={<BacklogSprint />} />}
         {eInterno && <Route path="/equipas" element={<Equipas />} />}
+        {eInterno && <Route path="/equipas/:id" element={<Workspace />} />}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </div>

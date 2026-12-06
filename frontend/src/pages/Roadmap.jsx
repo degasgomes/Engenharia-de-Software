@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import * as api from '../api.js'
 import { useSessao } from '../sessao.jsx'
 import { useDados } from '../useDados.js'
-import { Erro, Estado, Pagina } from '../components.jsx'
+import { Erro, Estado, Pagina } from '../componentes/index.js'
 import { calcularGantt } from '../gantt.js'
 import { codigoPedido, dataCurta } from '../formatos.js'
 

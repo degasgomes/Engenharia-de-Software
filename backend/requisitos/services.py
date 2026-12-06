@@ -41,6 +41,16 @@ def criar_story(descricao, pedido=None, criterios=(), gerada_por_ia=False):
     return story
 
 
+def acrescentar_criterio(story, dados):
+    """Dado/Quando/Então de uma User Story (os três campos já vêm validados)."""
+    return CriterioAceitacao.objects.create(user_story=story, **dados)
+
+
+def retirar_criterio(story, criterio):
+    criterio.delete()
+    return story
+
+
 def gerar_user_story(pedido):
     """Diagrama de Sequência 2: até 2 tentativas com a IA; depois, a alternativa sem IA.
 

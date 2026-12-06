@@ -2,7 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import * as api from '../api.js'
 import { usePedidos } from '../usePedidos.js'
-import { Erro, Pagina } from '../components.jsx'
+import { Erro, Pagina } from '../componentes/index.js'
+import { CampoEtiquetas } from '../componentes/Etiquetas.jsx'
+import { parseEtiquetas } from '../etiquetas.js'
 
 const CHAVE_RASCUNHO = 'featureflow.rascunho'
 
@@ -29,6 +31,7 @@ export default function SubmeterPedido() {
   const [titulo, setTitulo] = useState(rascunho.titulo ?? '')
   const [problema, setProblema] = useState(rascunho.problema ?? '')
   const [categoria, setCategoria] = useState(rascunho.categoria ?? '')
+  const [tags, setTags] = useState(rascunho.tags ?? '')
   const [categorias, setCategorias] = useState([])
   const [anexo, setAnexo] = useState(null)
   const [aArrastar, setAArrastar] = useState(false)
@@ -55,7 +58,7 @@ export default function SubmeterPedido() {
 
   function guardarRascunho() {
     try {
-      localStorage.setItem(CHAVE_RASCUNHO, JSON.stringify({ titulo, problema, categoria }))
+      localStorage.setItem(CHAVE_RASCUNHO, JSON.stringify({ titulo, problema, categoria, tags }))
       setAviso('Rascunho guardado neste browser.')
     } catch {
       setAviso('Não foi possível guardar o rascunho.')
@@ -67,7 +70,7 @@ export default function SubmeterPedido() {
     setErro(null)
     setOcupado(true)
     try {
-      const pedido = await api.submeterPedido({ titulo, problema, categoria, anexo })
+      const pedido = await api.submeterPedido({ titulo, problema, categoria, anexo, tags: parseEtiquetas(tags) })
       try {
         localStorage.removeItem(CHAVE_RASCUNHO)
       } catch {
@@ -113,10 +116,7 @@ export default function SubmeterPedido() {
                   {categorias.map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}
                 </select>
               </label>
-              <label>
-                Tags
-                <input placeholder="Disponível no sprint completo" disabled />
-              </label>
+              <CampoEtiquetas valor={tags} aoMudar={setTags} />
             </div>
             <div className="campo">
               <span className="rotulo">Anexos</span>

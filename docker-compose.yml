@@ -32,6 +32,7 @@ services:
       # adaptador falso e não há chamadas à rede.
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       IA_ADAPTADOR: ${IA_ADAPTADOR:-}
+      GITHUB_WEBHOOK_SECRET: ${GITHUB_WEBHOOK_SECRET:-}
     volumes:
       - ./backend:/app
     ports:

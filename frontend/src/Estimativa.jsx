@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import * as api from './api.js'
-import { Erro } from './components.jsx'
+import { Erro } from './componentes/index.js'
 import { codigoPedido, NIVEL, score } from './formatos.js'
 
 // Onde o cursor fica desenhado enquanto o valor ainda não foi escolhido.

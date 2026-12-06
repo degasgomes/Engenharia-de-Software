@@ -27,6 +27,9 @@ INSTALLED_APPS = [
     "roadmap",
     "colaboracao",
     "integracao_ia",
+    # Sprint 5
+    "integracao_github",
+    "metricas",
 ]
 
 MIDDLEWARE = [
@@ -152,3 +155,6 @@ IA_ADAPTADOR = os.environ.get("IA_ADAPTADOR") or ("anthropic" if ANTHROPIC_API_K
 IA_MODELO = os.environ.get("IA_MODELO", "claude-opus-5-5")
 IA_TIMEOUT_SEGUNDOS = float(os.environ.get("IA_TIMEOUT_SEGUNDOS", "20"))
 IA_TENTATIVAS = 2
+
+# Sprint 5: o GitHub assina os eventos do webhook com este segredo. Vazio: o webhook fica desligado.
+GITHUB_WEBHOOK_SECRET = os.environ.get("GITHUB_WEBHOOK_SECRET", "")

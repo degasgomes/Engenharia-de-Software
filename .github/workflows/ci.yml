@@ -63,3 +63,92 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+
+  # Sprint 5: percursos completos no browser (Playwright) contra a aplicação a funcionar.
+  e2e:
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Arrancar a aplicação, sem chave de IA (adaptador falso)
+        run: docker compose up -d --build
+      - name: Esperar que o back-end e o front-end respondam
+        run: |
+          for i in $(seq 1 60); do
+            api=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8000/api/v1/pedidos || true)
+            web=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:5173/ || true)
+            if [ "$api" = 401 ] && [ "$web" = 200 ]; then exit 0; fi
+            sleep 3
+          done
+          docker compose logs
+          exit 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - run: npm run e2e
+        working-directory: frontend
+      - name: Relatório do Playwright
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            frontend/playwright-report
+            frontend/test-results
+          retention-days: 7
+      - name: Registos dos serviços
+        if: failure()
+        run: docker compose logs --tail 200
+
+  # Sprint 5: só num push para a main, depois de tudo verde. Publica as imagens no ghcr.io e
+  # pede o deploy ao alojamento (ver "Deployment" no README).
+  deploy:
+    runs-on: ubuntu-latest
+    needs: [backend, frontend, e2e]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Imagem do back-end
+        uses: docker/build-push-action@v6
+        with:
+          context: ./backend
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository }}/backend:latest
+            ghcr.io/${{ github.repository }}/backend:${{ github.sha }}
+      - name: Imagem do front-end
+        uses: docker/build-push-action@v6
+        with:
+          context: ./frontend
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository }}/frontend:latest
+            ghcr.io/${{ github.repository }}/frontend:${{ github.sha }}
+      - name: Deploy
+        env:
+          # Os segredos da aplicação (ANTHROPIC_API_KEY, GITHUB_WEBHOOK_SECRET, base de dados)
+          # ficam configurados no alojamento; aqui só estão os endereços que disparam o deploy.
+          DEPLOY_HOOK_BACKEND: ${{ secrets.DEPLOY_HOOK_BACKEND }}
+          DEPLOY_HOOK_FRONTEND: ${{ secrets.DEPLOY_HOOK_FRONTEND }}
+        run: |
+          if [ -z "$DEPLOY_HOOK_BACKEND" ] || [ -z "$DEPLOY_HOOK_FRONTEND" ]; then
+            echo "::warning::Deploy não configurado: faltam os segredos DEPLOY_HOOK_BACKEND e DEPLOY_HOOK_FRONTEND."
+            exit 0
+          fi
+          curl -fsS -X POST "$DEPLOY_HOOK_BACKEND"
+          curl -fsS -X POST "$DEPLOY_HOOK_FRONTEND"

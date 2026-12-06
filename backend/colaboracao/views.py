@@ -1,7 +1,9 @@
 from rest_framework import mixins, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
+from rest_framework.views import APIView
 
+from . import services
 from .models import Notificacao
 from .serializers import NotificacaoSerializer
 
@@ -20,3 +22,10 @@ class NotificacaoViewSet(mixins.ListModelMixin, mixins.UpdateModelMixin, viewset
     def marcar_todas(self, request):
         self.get_queryset().filter(lida=False).update(lida=True)
         return Response(self.get_serializer(self.get_queryset(), many=True).data)
+
+
+class MencionaveisView(APIView):
+    """Quem se pode mencionar num comentário (@handle)."""
+
+    def get(self, request):
+        return Response(services.mencionaveis())

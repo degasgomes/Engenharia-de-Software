@@ -172,3 +172,7 @@ htmlcov/
 
 # Documentos ficam fora do repositório (só código)
 docs/
+
+# Playwright
+frontend/playwright-report/
+frontend/test-results/

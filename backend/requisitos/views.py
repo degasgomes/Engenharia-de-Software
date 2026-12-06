@@ -26,7 +26,7 @@ class UserStoryViewSet(viewsets.ModelViewSet):
     def get_queryset(self):
         stories = UserStory.objects.select_related(
             "pedido", "sprint", "responsavel"
-        ).prefetch_related("criterios")
+        ).prefetch_related("criterios", "depende_de", "ligacoes_github")
         if pedido := self.request.query_params.get("pedido"):
             stories = stories.filter(pedido_id=pedido)
         return stories
@@ -48,13 +48,13 @@ class UserStoryViewSet(viewsets.ModelViewSet):
         story = self.get_object()
         dados = CriterioSerializer(data=request.data)
         dados.is_valid(raise_exception=True)
-        dados.save(user_story=story)
+        services.acrescentar_criterio(story, dados.validated_data)
         return self._resposta(story, status.HTTP_201_CREATED)
 
     @action(detail=True, methods=["delete"], url_path=r"criterios/(?P<criterio_id>\d+)")
     def retirar_criterio(self, request, pk=None, criterio_id=None):
         story = self.get_object()
-        get_object_or_404(story.criterios, pk=criterio_id).delete()
+        services.retirar_criterio(story, get_object_or_404(story.criterios, pk=criterio_id))
         return self._resposta(story)
 
     @action(detail=True, methods=["post"])

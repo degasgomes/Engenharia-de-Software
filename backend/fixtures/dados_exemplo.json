@@ -303,5 +303,254 @@
       "estado": "A_FAZER",
       "gerada_por_ia": false
     }
+  },
+  {
+    "model": "roadmap.release",
+    "pk": 3,
+    "fields": {
+      "nome": "v1.0",
+      "data_prevista": "2026-11-20",
+      "data_publicacao": "2026-11-20T12:00:00Z"
+    }
+  },
+  {
+    "model": "pedidos.tag",
+    "pk": 1,
+    "fields": {
+      "nome": "relatórios"
+    }
+  },
+  {
+    "model": "pedidos.tag",
+    "pk": 2,
+    "fields": {
+      "nome": "pdf"
+    }
+  },
+  {
+    "model": "pedidos.tag",
+    "pk": 3,
+    "fields": {
+      "nome": "integração"
+    }
+  },
+  {
+    "model": "pedidos.tag",
+    "pk": 4,
+    "fields": {
+      "nome": "pesquisa"
+    }
+  },
+  {
+    "model": "pedidos.pedido",
+    "pk": 6,
+    "fields": {
+      "autor": 3,
+      "categoria": 1,
+      "titulo": "Exportar relatórios em PDF",
+      "problema": "Precisamos de exportar os relatórios mensais em PDF para enviar à direção.",
+      "estado": "EM_TRIAGEM",
+      "data_submissao": "2026-12-02T09:00:00Z",
+      "tags": [
+        1,
+        2
+      ],
+      "sugestoes_ia": {
+        "duplicados": [
+          {
+            "id": 1,
+            "titulo": "Exportar relatórios para Excel"
+          }
+        ],
+        "categoria": "Relatórios",
+        "impacto": 4,
+        "esforco": 2,
+        "justificacao": "Estimativa automática de demonstração: impacto médio e uma descrição curta."
+      }
+    }
+  },
+  {
+    "model": "pedidos.pedido",
+    "pk": 7,
+    "fields": {
+      "autor": 2,
+      "categoria": 3,
+      "release": 3,
+      "titulo": "Pesquisa por etiquetas",
+      "problema": "Quero filtrar os pedidos por etiquetas para encontrar os que me interessam.",
+      "estado": "LANCADO",
+      "esforco": 2,
+      "impacto": 3,
+      "data_submissao": "2026-10-28T10:00:00Z",
+      "data_lancamento": "2026-11-20T12:00:00Z",
+      "tags": [
+        4
+      ]
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 2,
+      "pedido": 6,
+      "data": "2026-12-02T10:00:00Z"
+    }
+  },
+  {
+    "model": "pedidos.versaopedido",
+    "pk": 1,
+    "fields": {
+      "pedido": 6,
+      "numero": 1,
+      "titulo": "Exportar relatórios em PDF",
+      "problema": "Precisamos de exportar os relatórios mensais em PDF para enviar à direção.",
+      "categoria": "Relatórios",
+      "tags": "pdf, relatórios",
+      "autor": 3,
+      "data": "2026-12-02T09:00:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 1,
+    "fields": {
+      "pedido": 7,
+      "de": "SUBMETIDO",
+      "para": "EM_TRIAGEM",
+      "data": "2026-10-28T10:01:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 2,
+    "fields": {
+      "pedido": 7,
+      "de": "EM_TRIAGEM",
+      "para": "APROVADO",
+      "data": "2026-10-29T09:00:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 3,
+    "fields": {
+      "pedido": 7,
+      "de": "APROVADO",
+      "para": "PLANEADO",
+      "data": "2026-11-02T09:00:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 4,
+    "fields": {
+      "pedido": 7,
+      "de": "PLANEADO",
+      "para": "LANCADO",
+      "data": "2026-11-20T12:00:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 5,
+    "fields": {
+      "pedido": 6,
+      "de": "SUBMETIDO",
+      "para": "EM_TRIAGEM",
+      "data": "2026-12-02T09:00:05Z"
+    }
+  },
+  {
+    "model": "requisitos.userstory",
+    "pk": 4,
+    "fields": {
+      "pedido": 7,
+      "descricao": "Como cliente, eu preciso de filtrar os pedidos por etiqueta, para encontrar os que me interessam.",
+      "story_points": 3,
+      "ordem_backlog": 4,
+      "estado": "CONCLUIDO",
+      "gerada_por_ia": false,
+      "data_inicio": "2026-11-10T09:00:00Z",
+      "data_conclusao": "2026-11-18T17:00:00Z"
+    }
+  },
+  {
+    "model": "requisitos.userstory",
+    "pk": 5,
+    "fields": {
+      "pedido": 5,
+      "sprint": 1,
+      "responsavel": 5,
+      "descricao": "Como gestora, eu preciso de ver o histórico de envios, para confirmar que os relatórios chegaram.",
+      "story_points": 3,
+      "ordem_backlog": 5,
+      "estado": "A_FAZER",
+      "gerada_por_ia": false,
+      "depende_de": [
+        1
+      ]
+    }
+  },
+  {
+    "model": "requisitos.criterioaceitacao",
+    "pk": 3,
+    "fields": {
+      "user_story": 5,
+      "dado": "que um relatório foi enviado",
+      "quando": "abro o histórico",
+      "entao": "vejo a data e os destinatários do envio"
+    }
+  },
+  {
+    "model": "colaboracao.comentario",
+    "pk": 1,
+    "fields": {
+      "pedido": 5,
+      "autor": 1,
+      "texto": "@sofia confirmas que o envio semanal chega à tua equipa?",
+      "data": "2026-12-01T10:00:00Z",
+      "mencionados": [
+        2
+      ]
+    }
+  },
+  {
+    "model": "colaboracao.comentario",
+    "pk": 2,
+    "fields": {
+      "pedido": 5,
+      "autor": 2,
+      "texto": "Confirmo, obrigada @tiago!",
+      "data": "2026-12-01T11:30:00Z",
+      "mencionados": [
+        1
+      ]
+    }
+  },
+  {
+    "model": "integracao_github.ligacaogithub",
+    "pk": 1,
+    "fields": {
+      "user_story": 1,
+      "tipo": "COMMIT",
+      "referencia": "a1b2c3d",
+      "mensagem": "US-001: agendar o envio semanal de relatórios",
+      "autor": "Rui Programador",
+      "url": "https://github.com/degasgomes/Engenharia-de-Software/commit/a1b2c3d",
+      "data": "2026-12-01T16:00:00Z"
+    }
+  },
+  {
+    "model": "integracao_github.ligacaogithub",
+    "pk": 2,
+    "fields": {
+      "pedido": 5,
+      "tipo": "PR",
+      "referencia": "#12",
+      "mensagem": "F-005: relatórios agendados",
+      "autor": "rui",
+      "url": "https://github.com/degasgomes/Engenharia-de-Software/pull/12",
+      "data": "2026-12-03T10:00:00Z"
+    }
   }
 ]

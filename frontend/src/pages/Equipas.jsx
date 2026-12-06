@@ -1,8 +1,9 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import * as api from '../api.js'
 import { useSessao } from '../sessao.jsx'
 import { useDados } from '../useDados.js'
-import { Avatar, Erro, Pagina } from '../components.jsx'
+import { Avatar, Erro, Pagina } from '../componentes/index.js'
 
 const PERFIS = { GESTOR_PRODUTO: 'Gestor de Produto', GESTOR_PROJETO: 'Gestor de Projeto', PROGRAMADOR: 'Programador' }
 
@@ -11,7 +12,10 @@ function Equipa({ equipa, utilizadores, executar, ocupado, podePlanear }) {
   const deFora = utilizadores.filter((u) => !equipa.membros.some((m) => m.id === u.id))
   return (
     <section className="cartao">
-      <h2>{equipa.nome} <span className="suave">({equipa.membros.length})</span></h2>
+      <div className="cabecalho-cartao">
+        <h2>{equipa.nome} <span className="suave">({equipa.membros.length})</span></h2>
+        <Link to={`/equipas/${equipa.id}`} className="ligacao-suave">Abrir workspace →</Link>
+      </div>
       {equipa.membros.length === 0 && <p className="info">Esta equipa ainda não tem membros.</p>}
       <ul className="membros">
         {equipa.membros.map((m) => (

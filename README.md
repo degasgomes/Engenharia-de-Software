@@ -10,7 +10,9 @@ trabalho planeado:
 3. o **Gestor de Produto** avalia o esforço e o impacto e **aprova** ou **rejeita** o pedido;
 4. os pedidos aprovados dão origem a **User Stories** (com um esboço escrito por IA), que entram
    em **Sprints**; os pedidos são planeados em **Releases** do roadmap e o cliente é avisado
-   quando o pedido fica Planeado, Em Desenvolvimento e Lançado.
+   quando o pedido fica Planeado, Em Desenvolvimento e Lançado;
+5. a equipa discute os pedidos com **comentários e @menções**, e os **commits e pull requests do
+   GitHub** ficam ligados ao pedido e às stories, para haver rastreabilidade até ao código.
 
 ## Índice
 
@@ -22,7 +24,9 @@ trabalho planeado:
 - [Estrutura do repositório](#estrutura-do-repositório)
 - [API](#api-apiv1)
 - [Regras de negócio](#regras-de-negócio)
+- [Ligação ao GitHub (webhook)](#ligação-ao-github-webhook)
 - [Testes e qualidade](#testes-e-qualidade)
+- [Deployment](#deployment)
 - [Fluxo de trabalho](#fluxo-de-trabalho)
 
 ## Estado do projeto
@@ -30,8 +34,10 @@ trabalho planeado:
 | Sprint | Conteúdo | Estado |
 |---|---|---|
 | Mini Sprint 3 | Registo e login, submeter pedidos, votar, avaliar, aprovar e rejeitar | ✅ Concluído (na `main`) |
-| Sprint 4 | Worker e Redis, User Stories geradas com IA, critérios de aceitação, Product Backlog e quadro de estados, Sprints e Definition of Ready, equipas, Releases e Milestones, roadmap, notificações | ✅ Concluído (branch `feature/sprint-4`) |
-| Sprint 5 | Triagem com IA e duplicados, ligação a commits do GitHub, etiquetas, comentários, métricas | ⏳ Por fazer |
+| Sprint 4 | Worker e Redis, User Stories geradas com IA, critérios de aceitação, Product Backlog e quadro de estados, Sprints e Definition of Ready, equipas, Releases e Milestones, roadmap, notificações | ✅ Concluído (na `main`) |
+| Sprint 5 | Triagem com IA (duplicados, categoria e prioridade sugerida) e fusão de duplicados, etiquetas, edição de pedidos com histórico de versões, histórico de estados, comentários e @menções, dependências entre stories (bloqueada e em risco), ligação a commits e pull requests do GitHub, métricas (lead time e cycle time), workspace da equipa, matriz de priorização sem sobreposição, testes E2E, jobs de E2E e de deployment na CI | ✅ Concluído (branch `feature/sprint-5`); o deployment fica por configurar (ver [Deployment](#deployment)) |
+
+Versão atual: **1.0.0**. As notas da versão estão em *Releases*, no GitHub.
 
 ## Como correr
 
@@ -92,6 +98,12 @@ a tua chave em `ANTHROPIC_API_KEY` e volta a arrancar. O `.env` não entra no Gi
 Se aparecer `port is already allocated`, o projeto já está a correr. Abre logo
 http://localhost:5173 ou corre `docker compose down` antes de o arrancar de novo.
 
+No Windows, o ficheiro `.gitattributes` obriga o Git a gravar os ficheiros com fins de linha do
+Linux (LF). Sem isso, o `entrypoint.sh` falhava no Docker com `no such file or directory`.
+
+Os dados de exemplo só são carregados numa base de dados vazia. Depois de atualizar o código, corre
+`docker compose down -v` e `docker compose up --build` para ver os dados do Sprint 5.
+
 ## Contas de demonstração
 
 | Perfil | Email | Palavra-passe |
@@ -118,6 +130,12 @@ O registo público cria sempre contas de **Cliente**. Os outros perfis atribuem-
 - Ver o roadmap com as Releases e os Milestones.
 - Receber uma notificação, na aplicação e por e-mail, quando um pedido que submeteu ou em que
   votou fica Planeado, Em Desenvolvimento ou Lançado.
+- Pôr **etiquetas** (até 8) nos pedidos, separadas por vírgulas.
+- **Editar** os seus pedidos (enquanto não estão Rejeitados nem Lançados). Cada alteração fica
+  guardada como uma versão, no separador *Histórico*, com o histórico de estados.
+- **Comentar** os pedidos e **mencionar** pessoas com `@nome` (a parte do e-mail antes do `@`).
+  Quem é mencionado recebe uma notificação e um e-mail.
+- Ver, na *Rastreabilidade*, os commits e pull requests do GitHub ligados ao pedido.
 
 ### Gestor de Produto
 - Tudo o que o Cliente faz.
@@ -128,6 +146,12 @@ O registo público cria sempre contas de **Cliente**. Os outros perfis atribuem-
 - Gerar o esboço de uma User Story com IA a partir de um pedido aprovado, editá-lo ou descartá-lo.
 - Escrever critérios de aceitação (Dado/Quando/Então) e ordenar o Product Backlog.
 - Criar Releases e Milestones, associar pedidos aprovados e publicar a Release.
+- **Triagem com IA** em cada pedido Em Triagem: prioridade sugerida (impacto e esforço, com
+  justificação), categoria sugerida e possíveis duplicados. A IA só sugere: o Gestor aplica a
+  sugestão ou decide à mão.
+- **Fundir duplicados**: o pedido duplicado fica Rejeitado, aponta para o original e os seus votos
+  passam para o original (um utilizador nunca conta duas vezes).
+- Editar qualquer pedido que ainda não esteja terminado.
 
 ### Gestor de Projeto
 - Criar equipas e Sprints.
@@ -135,6 +159,11 @@ O registo público cria sempre contas de **Cliente**. Os outros perfis atribuem-
   (Definition of Ready).
 - Atribuir um responsável da equipa a cada story.
 - Ver a carga da equipa: os Story Points do Sprint face à capacidade da equipa e de cada membro.
+- Definir **dependências** entre User Stories. Uma story que depende de outra por concluir fica
+  **bloqueada** e não arranca; uma story de um Sprint terminado, ou a terminar com a story
+  bloqueada, fica **em risco**.
+- Abrir o **workspace** de cada equipa: Sprint atual com o quadro, carga por membro, stories em
+  risco e a conversa recente nos pedidos da equipa.
 
 ### Programador
 - Ver o backlog e os Sprints e mover as stories no quadro (A Fazer → Em Progresso → Em Revisão →
@@ -145,16 +174,16 @@ O registo público cria sempre contas de **Cliente**. Os outros perfis atribuem-
 | Ecrã | Caminho | Para quê |
 |---|---|---|
 | Entrar / Criar conta | `/entrar` | Autenticação |
-| Dashboard | `/` | Indicadores gerais |
+| Dashboard | `/` | Indicadores gerais, lead time, cycle time, progresso do roadmap, stories em risco e carga das equipas |
 | Pedidos | `/pedidos` | Lista com pesquisa, filtros e votos |
 | Submeter pedido | `/pedidos/novo` | Formulário com pedidos semelhantes |
 | Detalhe do pedido | `/pedidos/{id}` | Estado, votos, anexos e, para o Gestor, estimativa e decisão |
-| Priorização | `/priorizacao` | Matriz Impacto × Esforço e ranking |
-
+| Priorização | `/priorizacao` | Matriz Impacto × Esforço (pedidos com os mesmos valores afastam-se, para todos os códigos se lerem) e ranking |
 | User Stories | `/user-stories` | Gerar com IA, Product Backlog, critérios e quadro de estados |
 | Backlog e Sprint | `/backlog` | Criar Sprints e mover stories com Definition of Ready |
 | Roadmap | `/roadmap` | Roadmap visual (Gantt), Releases, Milestones e publicação |
 | Equipas | `/equipas` | Equipas e membros |
+| Workspace da equipa | `/equipas/{id}` | Sprint atual, quadro, carga, stories em risco e conversa recente |
 | Notificações | `/notificacoes` | Avisos das mudanças de estado dos pedidos |
 
 Os Clientes não veem User Stories, Backlog e Sprint nem Equipas.
@@ -196,13 +225,16 @@ backend/                Django + DRF
   config/               settings e URLs (/api/v1/)
   config/celery.py      configuração do Worker
   contas/               Utilizador, Perfil, Equipa, registo, JWT, permissões por perfil
-  pedidos/              Pedido, Categoria, Anexo, estados e transições, triagem
+  pedidos/              Pedido, Categoria, Tag, Anexo, VersaoPedido, TransicaoEstado, estados e
+                        transições, triagem com IA e fusão de duplicados
   priorizacao/          Voto (chave primária composta utilizador+pedido), votar/avaliar
   requisitos/           UserStory, CriterioAceitacao, gerar com IA, quadro de estados
   backlog/              Sprint e Definition of Ready
   roadmap/              Release, Milestone, associar pedidos e publicar
-  colaboracao/          Notificacao e a tarefa de e-mail do Worker
-  integracao_ia/        adaptador do serviço de IA (real e falso)
+  colaboracao/          Notificacao, Comentario (com @menções) e a tarefa de e-mail do Worker
+  integracao_ia/        adaptador do serviço de IA (real e falso): User Stories e triagem
+  integracao_github/    LigacaoGithub e o webhook de commits e pull requests
+  metricas/             lead time, cycle time, progresso do roadmap e carga das equipas
   fixtures/             dados de exemplo
   tests/                testes pytest
   entrypoint.sh         migra a base de dados e carrega os dados de exemplo ao arrancar
@@ -210,6 +242,9 @@ frontend/               React + Vite
   src/api.js            módulo único de chamadas à API (tokens, renovação, endpoints)
   src/sessao.jsx        sessão do utilizador e perfil
   src/pages/            um ficheiro por ecrã
+  src/componentes/      componentes partilhados (Pagina, Estado, Comentarios, TriagemIA, …)
+  src/matriz.js         posição dos pedidos na matriz Impacto × Esforço
+  e2e/                  testes E2E (Playwright)
   src/gantt.js          cálculo do roadmap visual
   src/tema.js           modo claro e modo escuro
   src/testes/           testes Vitest
@@ -240,8 +275,17 @@ Todos os endpoints, exceto os de autenticação, precisam do cabeçalho
 | DELETE | `/pedidos/{id}/votos` | autenticado | Retira o voto → 200 |
 | GET | `/categorias` | autenticado | Lista de categorias |
 | POST | `/pedidos/{id}/user-stories` | Gestor de Produto | Gera uma User Story com IA; 400 se o pedido não estiver aprovado |
+| PATCH | `/pedidos/{id}/editar` | autor ou Gestor de Produto | Edita título, descrição, categoria e etiquetas; cria uma versão |
+| GET | `/pedidos/{id}/versoes` | autenticado | Histórico de versões do pedido |
+| GET | `/pedidos/{id}/historico` | autenticado | Histórico de estados do pedido |
+| GET, POST | `/pedidos/{id}/comentarios` | autenticado | Lista e cria comentários; `@nome` avisa o mencionado |
+| POST | `/pedidos/{id}/fundir` | Gestor de Produto | Marca o pedido como duplicado de `destino` e passa os votos |
+| GET | `/mencionaveis` | autenticado | Quem se pode mencionar (`handle`) |
+| GET | `/metricas` | autenticado | Indicadores do Dashboard (a carga das equipas só para a equipa interna) |
+| GET | `/equipas/{id}/workspace` | equipa | Workspace da equipa |
+| POST | `/github/webhook` | assinatura do GitHub | Recebe `push` e `pull_request` e liga-os a pedidos e stories |
 | GET, POST | `/user-stories` | equipa / Gestores | Product Backlog; criar uma story manual |
-| PATCH, DELETE | `/user-stories/{id}` | Gestores | Editar (descrição, Story Points, responsável) ou descartar |
+| PATCH, DELETE | `/user-stories/{id}` | Gestores | Editar (descrição, Story Points, responsável, `depende_de`) ou descartar |
 | POST | `/user-stories/{id}/criterios` | Gestores | Acrescenta um critério Dado/Quando/Então |
 | DELETE | `/user-stories/{id}/criterios/{cid}` | Gestores | Retira um critério |
 | POST | `/user-stories/{id}/estado` | equipa | Move a story no quadro; 400 se saltar colunas |
@@ -286,12 +330,37 @@ A documentação interativa está em http://localhost:8000/api/v1/docs.
 | Progresso de uma Release = User Stories concluídas / total (100% depois de publicada) | `Release.progresso()` |
 | Só Planeado, Em Desenvolvimento e Lançado avisam o cliente (autor e votantes); aprovar e rejeitar não | `colaboracao/services.py` |
 | O e-mail é enviado pelo Worker, nunca dentro do pedido HTTP | `colaboracao/tasks.py` |
+| Cada gravação do pedido cria uma versão; um pedido Rejeitado ou Lançado já não se edita | `pedidos/services.py` |
+| Cada mudança de estado do pedido fica no histórico de estados | `Pedido._registar()` |
+| A triagem com IA só sugere; se a IA falhar, o pedido segue para a triagem sem sugestões | `pedidos/services.py`, `integracao_ia/adaptador.py` |
+| Fundir um duplicado rejeita-o e passa os votos, sem votos repetidos; o destino tem de aceitar votos | `pedidos/services.py` |
+| Uma story bloqueada (depende de outra por concluir) não arranca | `UserStory.mudar_estado()` |
+| Uma story não depende de si própria nem fecha um ciclo de dependências | `requisitos/serializers.py` |
+| Uma story está em risco se o Sprint terminou, ou termina em 3 dias ou menos e está bloqueada | `UserStory.em_risco` |
+| Uma @menção avisa o mencionado (nunca o autor do comentário) na aplicação e por e-mail | `colaboracao/services.py` |
+| O webhook só aceita pedidos com assinatura HMAC válida e fica desligado sem segredo | `integracao_github/services.py` |
+| Aprovados = pedidos que já passaram a aprovação (Aprovado, Planeado, Em Desenvolvimento, Lançado) | `metricas/services.py` |
 
 Estados de um pedido: `SUBMETIDO` → `EM_TRIAGEM` → `APROVADO` ou `REJEITADO` → `PLANEADO` →
 `EM_DESENVOLVIMENTO` → `LANCADO`.
 
 Estados de uma User Story: `A_FAZER` → `EM_PROGRESSO` → `EM_REVISAO` → `CONCLUIDO`. A revisão
 pode devolver a story a Em Progresso.
+
+## Ligação ao GitHub (webhook)
+
+O GitHub avisa o FeatureFlow de cada `push` e `pull_request`. Quando a mensagem do commit (ou o
+título ou corpo do pull request) menciona `F-012` (um pedido) ou `US-007` (uma User Story), fica
+uma ligação, visível em *Rastreabilidade*. Por exemplo: `git commit -m "US-007: agendar o envio"`.
+
+1. Escolhe um segredo e põe-no no `.env` (`GITHUB_WEBHOOK_SECRET=...`); volta a arrancar o sistema.
+2. No repositório do GitHub: *Settings → Webhooks → Add webhook*.
+3. *Payload URL*: `https://<o teu endereço>/api/v1/github/webhook`. Em desenvolvimento, é preciso
+   expor a porta 8000 com um túnel (por exemplo, `ngrok http 8000`).
+4. *Content type*: `application/json`. *Secret*: o mesmo valor do `.env`.
+5. Eventos: *Just let me select individual events* → **Pushes** e **Pull requests**.
+
+Sem segredo, o webhook responde 503. Com a assinatura errada, responde 403.
 
 ## Testes e qualidade
 
@@ -306,7 +375,7 @@ cd backend
 ```
 
 Sem a variável `POSTGRES_DB`, o back-end usa SQLite, o que chega para os testes locais. A CI
-corre os mesmos testes contra PostgreSQL. Neste momento há 106 testes, com cerca de 97% de
+corre os mesmos testes contra PostgreSQL. Neste momento há 174 testes, com cerca de 97% de
 cobertura do código da aplicação. Os testes nunca chamam a IA real nem precisam do Redis: usam
 um adaptador falso e as tarefas do Worker correm no próprio processo.
 
@@ -320,13 +389,60 @@ npm test
 npm run build
 ```
 
+### Testes E2E (Playwright)
+
+Percorrem a aplicação no browser, como um utilizador. Precisam do sistema a correr
+(`docker compose up -d --build`) e correm com os dados de exemplo e o adaptador falso de IA
+(**sem** chave da Anthropic):
+
+```bash
+cd frontend
+npm ci
+npx playwright install chromium
+npm run e2e
+```
+
+| Percurso | O que verifica |
+|---|---|
+| 1 | O cliente entra, submete um pedido com etiquetas e vota |
+| 2 | O gestor faz a triagem com IA, estima, aprova e vê o pedido na matriz de priorização |
+| 3 | Gerar uma User Story com IA, acrescentar um critério e pô-la num Sprint |
+| 4 | Associar o pedido a uma Release e publicá-la; o cliente vê as notificações |
+| 5 | Comentário com `@menção` e notificação ao mencionado |
+
+Cada teste cria os seus próprios dados com nomes únicos, por isso podem repetir-se sem limpar a
+base de dados. Para ter a certeza de que partem de uma base limpa: `docker compose down -v` e
+`docker compose up -d --build`. Se um teste falhar, ficam o ecrã e o trace em `frontend/test-results` (na CI, o relatório HTML é guardado como artefacto).
+
 ### Integração contínua
 
 O workflow `.github/workflows/ci.yml` corre em cada pull request e em cada push para `main` e
 `develop`:
 
 - **Back-end:** ruff, verificação de migrações em falta, pytest em PostgreSQL com cobertura mínima de 70% (RNF-09) e carregamento dos dados de exemplo.
-- **Front-end:** ESLint, testes Vitest (48 testes) e build.
+- **Front-end:** ESLint, testes Vitest (82 testes) e build.
+- **E2E:** arranca o `docker compose`, corre o Playwright e guarda o relatório como artefacto
+  se falhar.
+- **Deployment:** só num push para a `main`, depois dos três jobs anteriores.
+
+## Deployment
+
+O job `deploy` da CI corre só num push para a `main`, depois de os testes passarem. Publica as
+imagens do back-end e do front-end em `ghcr.io/<utilizador>/<repositório>/backend` e `/frontend`
+(com as etiquetas `latest` e o hash do commit) e pede o deploy ao alojamento.
+
+Para o ligar a um alojamento (Render, Railway, Fly.io ou um servidor):
+
+1. Cria os serviços no alojamento a partir das imagens, mais uma base de dados PostgreSQL e um Redis.
+2. Configura nos serviços as variáveis: `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=0`,
+   `DJANGO_ALLOWED_HOSTS`, `POSTGRES_*`, `REDIS_URL`, `ANTHROPIC_API_KEY` e `GITHUB_WEBHOOK_SECRET`.
+3. Em *Settings → Secrets and variables → Actions*, cria `DEPLOY_HOOK_BACKEND` e
+   `DEPLOY_HOOK_FRONTEND` com os endereços de deploy do alojamento.
+
+Sem estes segredos, o job publica as imagens e avisa que o deploy não está configurado.
+
+**Limitações conhecidas:** as imagens usam o servidor de desenvolvimento do Django e do Vite, como
+no `docker compose`, e não um servidor de produção; os anexos ficam no disco do contentor.
 
 ## Fluxo de trabalho
 

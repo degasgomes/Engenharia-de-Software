@@ -1,11 +1,12 @@
 """Serviços de domínio da colaboração: notificações na aplicação e por e-mail (US 2.3)."""
 
 import logging
+import re
 
 from contas.models import Utilizador
 from pedidos.models import EstadoPedido
 
-from .models import Notificacao
+from .models import Comentario, Notificacao
 from .tasks import enviar_email
 
 logger = logging.getLogger(__name__)
@@ -51,3 +52,49 @@ def notificar_transicao(pedido):
             [utilizador.email],
         )
     return notificacoes
+
+
+# --- comentários e menções (US 2.4) ---------------------------------------------------------------
+
+# @tiago menciona quem tem o e-mail tiago@...: o "handle" é a parte do e-mail antes do @.
+PADRAO_MENCAO = re.compile(r"(?<![\w@])@([\w.\-]+)")
+
+
+def handle(utilizador):
+    return utilizador.email.split("@")[0].lower()
+
+
+def mencionaveis():
+    return [
+        {"id": u.id, "nome": u.nome, "handle": handle(u)}
+        for u in Utilizador.objects.filter(is_active=True).order_by("nome")
+    ]
+
+
+def encontrar_mencionados(texto, autor):
+    handles = {h.rstrip(".-").lower() for h in PADRAO_MENCAO.findall(texto)}
+    if not handles:
+        return []
+    return [
+        u
+        for u in Utilizador.objects.filter(is_active=True).exclude(pk=autor.pk)
+        if handle(u) in handles
+    ]
+
+
+def comentar(pedido, autor, texto):
+    """Guarda o comentário e avisa, na aplicação e por e-mail, quem foi mencionado."""
+    comentario = Comentario.objects.create(pedido=pedido, autor=autor, texto=texto.strip())
+    mencionados = encontrar_mencionados(comentario.texto, autor)
+    comentario.mencionados.set(mencionados)
+    mensagem = f'{autor.nome} mencionou-te num comentário do pedido "{pedido.titulo}".'
+    Notificacao.objects.bulk_create(
+        [Notificacao(utilizador=u, pedido=pedido, mensagem=mensagem) for u in mencionados]
+    )
+    for u in mencionados:
+        por_na_fila(
+            f"Foste mencionado: {pedido.titulo}",
+            f"Olá {u.nome},\n\n{mensagem}\n\n«{comentario.texto}»\n\nFeatureFlow",
+            [u.email],
+        )
+    return comentario

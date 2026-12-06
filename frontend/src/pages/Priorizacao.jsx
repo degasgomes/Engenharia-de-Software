@@ -3,8 +3,9 @@ import { Link } from 'react-router-dom'
 import { useSessao } from '../sessao.jsx'
 import { usePedidos } from '../usePedidos.js'
 import Estimativa from '../Estimativa.jsx'
-import { Erro, Estado, Pagina } from '../components.jsx'
+import { Erro, Estado, Pagina } from '../componentes/index.js'
 import { codigoPedido, score } from '../formatos.js'
+import { espalharPorCelula } from '../matriz.js'
 
 // Diagrama de Estados 1: o Gestor só decide depois da triagem.
 const EM_AVALIACAO = ['EM_TRIAGEM']
@@ -39,11 +40,11 @@ export default function Priorizacao() {
               <span className="quadrante q2">Grandes apostas</span>
               <span className="quadrante q3">Preencher</span>
               <span className="quadrante q4">Evitar</span>
-              {avaliados.map((p) => (
+              {espalharPorCelula(avaliados).map(({ pedido: p, desvio }) => (
                 <button
                   key={p.id}
                   className={`ponto ${p.id === selecionado?.id ? 'selecionado' : ''} ${p.estado === 'APROVADO' ? 'aprovado' : ''}`}
-                  style={{ left: posicao(p.esforco), bottom: posicao(p.impacto) }}
+                  style={{ left: posicao(p.esforco), bottom: `calc(${posicao(p.impacto)} + ${desvio}px)` }}
                   onClick={() => setSelecionadoId(p.id)}
                   title={`${p.titulo} — impacto ${p.impacto}, esforço ${p.esforco}`}
                 >
