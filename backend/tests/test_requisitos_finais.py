@@ -311,3 +311,21 @@ def test_a_tarefa_do_worker_envia_os_avisos(gestor_projeto, sprint, pedido_aprov
     verificar_atrasos.delay()
 
     assert Notificacao.objects.filter(utilizador=gestor_projeto).count() == 1
+
+
+def test_dois_pedidos_ao_mesmo_tempo_nao_repetem_o_aviso(
+    gestor_projeto, sprint, pedido_aprovado, release
+):
+    # O Dashboard (de 30 em 30 s) e o Worker podem ler a mesma story antes de o aviso ficar
+    # registado: os dois têm a story com alerta_atraso_enviado=False.
+    pedido_aprovado.release = release
+    pedido_aprovado.save()
+    concluida(sprint, 3, dias=1)
+    story = em_progresso_ha(5, pedido_aprovado, sprint)
+    copia = UserStory.objects.get(pk=story.pk)
+    alerta = {"dias": 5.0, "media_dias": 1.0, "release": "v1.1"}
+
+    metricas._avisar_atraso(story, alerta)
+    metricas._avisar_atraso(copia, alerta)
+
+    assert Notificacao.objects.filter(utilizador=gestor_projeto).count() == 1
