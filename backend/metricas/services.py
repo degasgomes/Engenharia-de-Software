@@ -113,6 +113,14 @@ def _decimal(valor):
 
 
 def _avisar_atraso(story, alerta):
+    # Marca a story antes de avisar, numa só operação na base de dados: se o Dashboard e o
+    # Worker chegarem ao mesmo tempo, só um deles muda a marca e envia o aviso.
+    marcadas = UserStory.objects.filter(pk=story.pk, alerta_atraso_enviado=False).update(
+        alerta_atraso_enviado=True
+    )
+    if not marcadas:
+        return
+    story.alerta_atraso_enviado = True
     dias, media = _decimal(alerta["dias"]), _decimal(alerta["media_dias"])
     mensagem = (
         f'A US-{story.pk:03d} "{story.descricao[:60]}" está Em Progresso há {dias} dias, '
@@ -129,8 +137,6 @@ def _avisar_atraso(story, alerta):
             f"Olá {gestor.nome},\n\n{mensagem}\n\nFeatureFlow",
             [gestor.email],
         )
-    story.alerta_atraso_enviado = True
-    story.save(update_fields=["alerta_atraso_enviado"])
 
 
 def verificar_atrasos():
