@@ -613,7 +613,7 @@ and variables → Actions*. O Worker usa a imagem do back-end com o comando
 
 ## Documentação do projeto
 
-Os documentos de engenharia estão na pasta [`docs/`](docs/README.md), atualizados para a versão
+Os documentos de engenharia estão na pasta [`docs/`](docs), atualizados para a versão
 1.0.0. Os diagramas que mudaram durante a implementação têm uma secção "Atualização do Sprint 5"
 e o código PlantUML novo; as fontes estão em [`docs/plantuml/`](docs/plantuml).
 
