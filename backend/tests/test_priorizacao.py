@@ -169,13 +169,46 @@ def test_pedido_aprovado_continua_aberto_a_votos(como, outro_cliente, pedido):
 
 
 def test_dados_de_exemplo_carregam_com_votos(db):
+    from collections import Counter
+
     from django.core.management import call_command
 
+    from colaboracao.models import Notificacao
     from pedidos.models import Pedido
+    from requisitos.models import UserStory
 
     call_command("loaddata", "dados_exemplo", verbosity=0)
-    assert Voto.objects.count() == 6
     assert Pedido.objects.get(pk=3).total_votos() == 2
+    # Volume para a demonstração: pedidos em todos os estados, votos, stories e notificações.
+    assert Counter(Pedido.objects.values_list("estado", flat=True)) == {
+        "EM_TRIAGEM": 6,
+        "APROVADO": 5,
+        "REJEITADO": 5,
+        "PLANEADO": 4,
+        "EM_DESENVOLVIMENTO": 6,
+        "LANCADO": 6,
+    }
+    assert Voto.objects.count() > 50
+    assert UserStory.objects.count() > 20
+    # Os dados respeitam as regras de negócio.
+    assert not Pedido.objects.filter(estado="LANCADO", data_lancamento=None).exists()
+    assert not Pedido.objects.filter(estado="REJEITADO", justificacao_rejeicao="").exists()
+    assert not Pedido.objects.filter(
+        estado__in=["PLANEADO", "EM_DESENVOLVIMENTO", "LANCADO"], release=None
+    ).exists()
+    assert not Pedido.objects.filter(
+        estado__in=["APROVADO", "PLANEADO", "EM_DESENVOLVIMENTO", "LANCADO"], impacto=None
+    ).exists()
+    assert all(s.esta_pronta() for s in UserStory.objects.exclude(sprint=None))
+    for pedido in Pedido.objects.exclude(estado="SUBMETIDO"):
+        assert pedido.versoes.exists() or pedido.pk <= 7
+    # Só quem submeteu ou votou é notificado, e só nas 3 passagens da US 2.3.
+    for n in Notificacao.objects.select_related("pedido"):
+        assert (
+            n.utilizador_id == n.pedido.autor_id
+            or n.pedido.votos.filter(utilizador=n.utilizador).exists()
+        )
+    assert not Notificacao.objects.filter(pedido__estado__in=["APROVADO", "REJEITADO"]).exists()
     # Sprint 4: equipa, sprint, release e User Stories para a demonstração
     agendar = Pedido.objects.get(pk=5)
     assert agendar.release.nome == "v1.1"
@@ -191,5 +224,5 @@ def test_dados_de_exemplo_carregam_com_votos(db):
     from metricas import services as metricas
 
     assert agendar.estado == "EM_DESENVOLVIMENTO"
-    assert metricas.velocity()[0]["story_points"] == 13
-    assert [alerta["id"] for alerta in metricas.verificar_atrasos()] == [1]
+    assert metricas.velocity()[0]["story_points"] == 31
+    assert 1 in [alerta["id"] for alerta in metricas.verificar_atrasos()]

@@ -68,6 +68,62 @@
     }
   },
   {
+    "model": "contas.utilizador",
+    "pk": 6,
+    "fields": {
+      "nome": "Ana Cliente",
+      "email": "ana@exemplo.pt",
+      "password": "argon2$argon2id$v=19$m=102400,t=2,p=8$bWg1R3dacHM5Z3NiMEhDYU5TREUyMw$D+kn9egbZ5ReoF8/telfta0MFU5iDzezGmw0+wQpPBo",
+      "perfil": "CLIENTE",
+      "capacidade_sp": null,
+      "is_staff": false,
+      "is_superuser": false,
+      "is_active": true
+    }
+  },
+  {
+    "model": "contas.utilizador",
+    "pk": 7,
+    "fields": {
+      "nome": "Miguel Cliente",
+      "email": "miguel@exemplo.pt",
+      "password": "argon2$argon2id$v=19$m=102400,t=2,p=8$bWg1R3dacHM5Z3NiMEhDYU5TREUyMw$D+kn9egbZ5ReoF8/telfta0MFU5iDzezGmw0+wQpPBo",
+      "perfil": "CLIENTE",
+      "capacidade_sp": null,
+      "is_staff": false,
+      "is_superuser": false,
+      "is_active": true
+    }
+  },
+  {
+    "model": "contas.utilizador",
+    "pk": 8,
+    "fields": {
+      "nome": "Carla Cliente",
+      "email": "carla@exemplo.pt",
+      "password": "argon2$argon2id$v=19$m=102400,t=2,p=8$bWg1R3dacHM5Z3NiMEhDYU5TREUyMw$D+kn9egbZ5ReoF8/telfta0MFU5iDzezGmw0+wQpPBo",
+      "perfil": "CLIENTE",
+      "capacidade_sp": null,
+      "is_staff": false,
+      "is_superuser": false,
+      "is_active": true
+    }
+  },
+  {
+    "model": "contas.utilizador",
+    "pk": 9,
+    "fields": {
+      "nome": "Marta Programadora",
+      "email": "marta@exemplo.pt",
+      "password": "argon2$argon2id$v=19$m=102400,t=2,p=8$dDc2bDNNT2NpcUtONlFqZUUwU3U1cQ$bRPXo954lws1gsQto/OcwLoCWOKAcZKRfDohxd3MB7I",
+      "perfil": "PROGRAMADOR",
+      "capacidade_sp": 20,
+      "is_staff": false,
+      "is_superuser": false,
+      "is_active": true
+    }
+  },
+  {
     "model": "contas.equipa",
     "pk": 1,
     "fields": {
@@ -75,35 +131,9 @@
       "membros": [
         1,
         4,
-        5
+        5,
+        9
       ]
-    }
-  },
-  {
-    "model": "roadmap.release",
-    "pk": 1,
-    "fields": {
-      "nome": "v1.1",
-      "data_prevista": "2026-12-04",
-      "data_publicacao": null
-    }
-  },
-  {
-    "model": "roadmap.milestone",
-    "pk": 1,
-    "fields": {
-      "release": 1,
-      "nome": "Beta para clientes",
-      "data": "2026-11-27"
-    }
-  },
-  {
-    "model": "roadmap.release",
-    "pk": 2,
-    "fields": {
-      "nome": "v1.2",
-      "data_prevista": "2027-01-15",
-      "data_publicacao": null
     }
   },
   {
@@ -125,6 +155,84 @@
     "pk": 3,
     "fields": {
       "nome": "Usabilidade"
+    }
+  },
+  {
+    "model": "pedidos.categoria",
+    "pk": 4,
+    "fields": {
+      "nome": "Desempenho"
+    }
+  },
+  {
+    "model": "pedidos.categoria",
+    "pk": 5,
+    "fields": {
+      "nome": "Segurança"
+    }
+  },
+  {
+    "model": "pedidos.tag",
+    "pk": 1,
+    "fields": {
+      "nome": "relatórios"
+    }
+  },
+  {
+    "model": "pedidos.tag",
+    "pk": 2,
+    "fields": {
+      "nome": "pdf"
+    }
+  },
+  {
+    "model": "pedidos.tag",
+    "pk": 3,
+    "fields": {
+      "nome": "integração"
+    }
+  },
+  {
+    "model": "pedidos.tag",
+    "pk": 4,
+    "fields": {
+      "nome": "pesquisa"
+    }
+  },
+  {
+    "model": "roadmap.release",
+    "pk": 1,
+    "fields": {
+      "nome": "v1.1",
+      "data_prevista": "2026-12-04",
+      "data_publicacao": null
+    }
+  },
+  {
+    "model": "roadmap.release",
+    "pk": 2,
+    "fields": {
+      "nome": "v1.2",
+      "data_prevista": "2027-01-15",
+      "data_publicacao": null
+    }
+  },
+  {
+    "model": "roadmap.release",
+    "pk": 3,
+    "fields": {
+      "nome": "v1.0",
+      "data_prevista": "2026-11-20",
+      "data_publicacao": "2026-11-20T12:00:00Z"
+    }
+  },
+  {
+    "model": "roadmap.milestone",
+    "pk": 1,
+    "fields": {
+      "release": 1,
+      "nome": "Beta para clientes",
+      "data": "2026-11-27"
     }
   },
   {
@@ -197,163 +305,6 @@
     }
   },
   {
-    "model": "priorizacao.voto",
-    "fields": {
-      "utilizador": 2,
-      "pedido": 2,
-      "data": "2026-10-27T10:00:00Z"
-    }
-  },
-  {
-    "model": "priorizacao.voto",
-    "fields": {
-      "utilizador": 3,
-      "pedido": 1,
-      "data": "2026-10-27T11:00:00Z"
-    }
-  },
-  {
-    "model": "priorizacao.voto",
-    "fields": {
-      "utilizador": 2,
-      "pedido": 3,
-      "data": "2026-10-21T09:00:00Z"
-    }
-  },
-  {
-    "model": "priorizacao.voto",
-    "fields": {
-      "utilizador": 3,
-      "pedido": 3,
-      "data": "2026-10-21T09:05:00Z"
-    }
-  },
-  {
-    "model": "priorizacao.voto",
-    "fields": {
-      "utilizador": 2,
-      "pedido": 5,
-      "data": "2026-10-23T09:00:00Z"
-    }
-  },
-  {
-    "model": "backlog.sprint",
-    "pk": 1,
-    "fields": {
-      "equipa": 1,
-      "numero": 1,
-      "objetivo": "Relatórios agendados prontos para a beta",
-      "data_inicio": "2026-11-16",
-      "data_fim": "2026-11-27"
-    }
-  },
-  {
-    "model": "backlog.sprint",
-    "pk": 2,
-    "fields": {
-      "equipa": 1,
-      "numero": 2,
-      "objetivo": "Agendamento de relatórios",
-      "data_inicio": "2026-11-30",
-      "data_fim": "2026-12-11"
-    }
-  },
-  {
-    "model": "requisitos.userstory",
-    "pk": 1,
-    "fields": {
-      "pedido": 5,
-      "sprint": 2,
-      "responsavel": 5,
-      "descricao": "Como gestora, eu preciso de agendar o envio semanal de um relatório, para que a direção o receba sem eu ter de me lembrar.",
-      "story_points": 5,
-      "ordem_backlog": 1,
-      "estado": "EM_PROGRESSO",
-      "gerada_por_ia": false,
-      "data_inicio": "2026-12-01T09:00:00Z"
-    }
-  },
-  {
-    "model": "requisitos.criterioaceitacao",
-    "pk": 1,
-    "fields": {
-      "user_story": 1,
-      "dado": "que tenho um relatório guardado",
-      "quando": "escolho o dia da semana e a hora do envio",
-      "entao": "o relatório é enviado por e-mail nesse dia, todas as semanas"
-    }
-  },
-  {
-    "model": "requisitos.userstory",
-    "pk": 2,
-    "fields": {
-      "pedido": 5,
-      "descricao": "Como gestora, eu preciso de escolher quem recebe o relatório agendado, para que chegue às pessoas certas.",
-      "story_points": 3,
-      "ordem_backlog": 2,
-      "estado": "A_FAZER",
-      "gerada_por_ia": false
-    }
-  },
-  {
-    "model": "requisitos.criterioaceitacao",
-    "pk": 2,
-    "fields": {
-      "user_story": 2,
-      "dado": "que estou a agendar um relatório",
-      "quando": "acrescento endereços de e-mail",
-      "entao": "todos os endereços recebem o relatório"
-    }
-  },
-  {
-    "model": "requisitos.userstory",
-    "pk": 3,
-    "fields": {
-      "pedido": 5,
-      "descricao": "Como gestora, eu preciso de pausar um agendamento, para que não sejam enviados relatórios nas férias.",
-      "ordem_backlog": 3,
-      "estado": "A_FAZER",
-      "gerada_por_ia": false
-    }
-  },
-  {
-    "model": "roadmap.release",
-    "pk": 3,
-    "fields": {
-      "nome": "v1.0",
-      "data_prevista": "2026-11-20",
-      "data_publicacao": "2026-11-20T12:00:00Z"
-    }
-  },
-  {
-    "model": "pedidos.tag",
-    "pk": 1,
-    "fields": {
-      "nome": "relatórios"
-    }
-  },
-  {
-    "model": "pedidos.tag",
-    "pk": 2,
-    "fields": {
-      "nome": "pdf"
-    }
-  },
-  {
-    "model": "pedidos.tag",
-    "pk": 3,
-    "fields": {
-      "nome": "integração"
-    }
-  },
-  {
-    "model": "pedidos.tag",
-    "pk": 4,
-    "fields": {
-      "nome": "pesquisa"
-    }
-  },
-  {
     "model": "pedidos.pedido",
     "pk": 6,
     "fields": {
@@ -401,11 +352,387 @@
     }
   },
   {
-    "model": "priorizacao.voto",
+    "model": "pedidos.pedido",
+    "pk": 8,
     "fields": {
-      "utilizador": 2,
-      "pedido": 6,
-      "data": "2026-12-02T10:00:00Z"
+      "autor": 6,
+      "categoria": 3,
+      "release": null,
+      "titulo": "Atalhos de teclado",
+      "problema": "Uso a aplicação o dia inteiro e ter de ir sempre ao rato para criar um pedido atrasa-me.",
+      "estado": "EM_TRIAGEM",
+      "esforco": null,
+      "impacto": null,
+      "data_submissao": "2026-11-09T09:00:00Z"
+    }
+  },
+  {
+    "model": "pedidos.pedido",
+    "pk": 9,
+    "fields": {
+      "autor": 7,
+      "categoria": 4,
+      "release": null,
+      "titulo": "Pesquisa mais rápida",
+      "problema": "Com mais de mil registos, a pesquisa demora vários segundos a responder.",
+      "estado": "EM_TRIAGEM",
+      "esforco": 4,
+      "impacto": 4,
+      "data_submissao": "2026-11-10T09:10:00Z"
+    }
+  },
+  {
+    "model": "pedidos.pedido",
+    "pk": 10,
+    "fields": {
+      "autor": 8,
+      "categoria": 5,
+      "release": null,
+      "titulo": "Autenticação em dois passos",
+      "problema": "A nossa política de segurança exige um segundo fator para todas as ferramentas internas.",
+      "estado": "EM_TRIAGEM",
+      "esforco": null,
+      "impacto": null,
+      "data_submissao": "2026-11-10T09:20:00Z"
+    }
+  },
+  {
+    "model": "pedidos.pedido",
+    "pk": 11,
+    "fields": {
+      "autor": 3,
+      "categoria": 1,
+      "release": null,
+      "titulo": "Relatórios em PDF",
+      "problema": "Os clientes pedem-nos os relatórios num formato que não possam alterar.",
+      "estado": "APROVADO",
+      "esforco": 2,
+      "impacto": 4,
+      "data_submissao": "2026-10-28T09:30:00Z"
+    }
+  },
+  {
+    "model": "pedidos.pedido",
+    "pk": 12,
+    "fields": {
+      "autor": 6,
+      "categoria": 2,
+      "release": null,
+      "titulo": "Importar contactos de CSV",
+      "problema": "Ao mudar para esta ferramenta tivemos de escrever 300 contactos um a um.",
+      "estado": "APROVADO",
+      "esforco": 3,
+      "impacto": 4,
+      "data_submissao": "2026-10-29T09:40:00Z"
+    }
+  },
+  {
+    "model": "pedidos.pedido",
+    "pk": 13,
+    "fields": {
+      "autor": 7,
+      "categoria": 3,
+      "release": null,
+      "titulo": "Guardar filtros favoritos",
+      "problema": "Todos os dias volto a escolher os mesmos cinco filtros na lista.",
+      "estado": "APROVADO",
+      "esforco": 1,
+      "impacto": 3,
+      "data_submissao": "2026-11-02T09:50:00Z"
+    }
+  },
+  {
+    "model": "pedidos.pedido",
+    "pk": 14,
+    "fields": {
+      "autor": 8,
+      "categoria": 5,
+      "release": null,
+      "titulo": "Registo de quem alterou o quê",
+      "problema": "Numa auditoria não conseguimos provar quem mudou um valor nem quando.",
+      "estado": "APROVADO",
+      "esforco": 3,
+      "impacto": 5,
+      "data_submissao": "2026-11-03T09:00:00Z"
+    }
+  },
+  {
+    "model": "pedidos.pedido",
+    "pk": 15,
+    "fields": {
+      "autor": 2,
+      "categoria": 2,
+      "release": null,
+      "titulo": "Integração com fax",
+      "problema": "Alguns fornecedores ainda nos pedem os documentos por fax.",
+      "estado": "REJEITADO",
+      "esforco": 5,
+      "impacto": 1,
+      "data_submissao": "2026-10-21T09:10:00Z",
+      "justificacao_rejeicao": "O volume é muito baixo e há serviços externos de fax por e-mail que resolvem o problema."
+    }
+  },
+  {
+    "model": "pedidos.pedido",
+    "pk": 16,
+    "fields": {
+      "autor": 6,
+      "categoria": 3,
+      "release": null,
+      "titulo": "Tema com as cores de cada utilizador",
+      "problema": "Gostava de escolher as minhas próprias cores para a aplicação.",
+      "estado": "REJEITADO",
+      "esforco": 4,
+      "impacto": 1,
+      "data_submissao": "2026-10-24T09:20:00Z",
+      "justificacao_rejeicao": "Fica coberto pelo modo escuro (F-003); temas livres dificultam a acessibilidade."
+    }
+  },
+  {
+    "model": "pedidos.pedido",
+    "pk": 17,
+    "fields": {
+      "autor": 7,
+      "categoria": 4,
+      "release": null,
+      "titulo": "Versão para Windows XP",
+      "problema": "Temos dois computadores antigos na fábrica que ainda usam Windows XP.",
+      "estado": "REJEITADO",
+      "esforco": 5,
+      "impacto": 1,
+      "data_submissao": "2026-10-26T09:30:00Z",
+      "justificacao_rejeicao": "O sistema operativo já não recebe atualizações de segurança."
+    }
+  },
+  {
+    "model": "pedidos.pedido",
+    "pk": 18,
+    "fields": {
+      "autor": 8,
+      "categoria": 1,
+      "release": null,
+      "titulo": "Enviar relatórios por SMS",
+      "problema": "Queria receber o relatório completo por SMS todas as manhãs.",
+      "estado": "REJEITADO",
+      "esforco": 4,
+      "impacto": 2,
+      "data_submissao": "2026-10-27T09:40:00Z",
+      "justificacao_rejeicao": "Um relatório não cabe num SMS; o envio agendado por e-mail (F-005) responde à necessidade."
+    }
+  },
+  {
+    "model": "pedidos.pedido",
+    "pk": 19,
+    "fields": {
+      "autor": 2,
+      "categoria": 2,
+      "release": 1,
+      "titulo": "Integração com o Google Calendar",
+      "problema": "Marcamos as entregas à mão no calendário e esquecemo-nos de as atualizar.",
+      "estado": "PLANEADO",
+      "esforco": 3,
+      "impacto": 4,
+      "data_submissao": "2026-10-23T09:50:00Z"
+    }
+  },
+  {
+    "model": "pedidos.pedido",
+    "pk": 20,
+    "fields": {
+      "autor": 6,
+      "categoria": 3,
+      "release": 2,
+      "titulo": "Página inicial à medida",
+      "problema": "Cada pessoa da equipa precisa de ver indicadores diferentes logo ao entrar.",
+      "estado": "PLANEADO",
+      "esforco": 4,
+      "impacto": 4,
+      "data_submissao": "2026-10-25T09:00:00Z"
+    }
+  },
+  {
+    "model": "pedidos.pedido",
+    "pk": 21,
+    "fields": {
+      "autor": 7,
+      "categoria": 4,
+      "release": 2,
+      "titulo": "Carregar listas longas por páginas",
+      "problema": "A lista de clientes bloqueia o browser quando tem mais de 5 000 linhas.",
+      "estado": "PLANEADO",
+      "esforco": 2,
+      "impacto": 4,
+      "data_submissao": "2026-10-27T09:10:00Z"
+    }
+  },
+  {
+    "model": "pedidos.pedido",
+    "pk": 22,
+    "fields": {
+      "autor": 8,
+      "categoria": 5,
+      "release": 2,
+      "titulo": "Terminar sessões inativas",
+      "problema": "Há computadores partilhados onde a sessão fica aberta o dia inteiro.",
+      "estado": "PLANEADO",
+      "esforco": 2,
+      "impacto": 5,
+      "data_submissao": "2026-10-28T09:20:00Z"
+    }
+  },
+  {
+    "model": "pedidos.pedido",
+    "pk": 23,
+    "fields": {
+      "autor": 2,
+      "categoria": 1,
+      "release": 1,
+      "titulo": "Gráficos nos relatórios",
+      "problema": "As tabelas de números não chegam para as reuniões com a direção.",
+      "estado": "EM_DESENVOLVIMENTO",
+      "esforco": 3,
+      "impacto": 4,
+      "data_submissao": "2026-10-15T09:30:00Z"
+    }
+  },
+  {
+    "model": "pedidos.pedido",
+    "pk": 24,
+    "fields": {
+      "autor": 3,
+      "categoria": 2,
+      "release": 1,
+      "titulo": "Integração com o Microsoft Teams",
+      "problema": "A outra metade da empresa usa o Teams e fica sem receber os avisos.",
+      "estado": "EM_DESENVOLVIMENTO",
+      "esforco": 3,
+      "impacto": 4,
+      "data_submissao": "2026-10-16T09:40:00Z"
+    }
+  },
+  {
+    "model": "pedidos.pedido",
+    "pk": 25,
+    "fields": {
+      "autor": 6,
+      "categoria": 3,
+      "release": 1,
+      "titulo": "Anular a última ação",
+      "problema": "Apaguei um registo por engano e não havia forma de voltar atrás.",
+      "estado": "EM_DESENVOLVIMENTO",
+      "esforco": 3,
+      "impacto": 5,
+      "data_submissao": "2026-10-17T09:50:00Z"
+    }
+  },
+  {
+    "model": "pedidos.pedido",
+    "pk": 26,
+    "fields": {
+      "autor": 7,
+      "categoria": 4,
+      "release": 1,
+      "titulo": "Abrir a aplicação mais depressa",
+      "problema": "O primeiro ecrã demora mais de seis segundos em redes lentas.",
+      "estado": "EM_DESENVOLVIMENTO",
+      "esforco": 4,
+      "impacto": 4,
+      "data_submissao": "2026-10-18T09:00:00Z"
+    }
+  },
+  {
+    "model": "pedidos.pedido",
+    "pk": 27,
+    "fields": {
+      "autor": 8,
+      "categoria": 5,
+      "release": 1,
+      "titulo": "Regras para palavras-passe fortes",
+      "problema": "Há contas com palavras-passe de quatro letras.",
+      "estado": "EM_DESENVOLVIMENTO",
+      "esforco": 2,
+      "impacto": 5,
+      "data_submissao": "2026-10-19T09:10:00Z"
+    }
+  },
+  {
+    "model": "pedidos.pedido",
+    "pk": 28,
+    "fields": {
+      "autor": 2,
+      "categoria": 1,
+      "release": 3,
+      "titulo": "Filtrar relatórios por datas",
+      "problema": "Só conseguíamos ver o mês inteiro e precisamos de comparar semanas.",
+      "estado": "LANCADO",
+      "esforco": 2,
+      "impacto": 4,
+      "data_submissao": "2026-09-28T09:20:00Z",
+      "data_lancamento": "2026-11-20T12:00:00Z"
+    }
+  },
+  {
+    "model": "pedidos.pedido",
+    "pk": 29,
+    "fields": {
+      "autor": 3,
+      "categoria": 2,
+      "release": 3,
+      "titulo": "Avisos por e-mail",
+      "problema": "Só sabíamos das alterações se abríssemos a aplicação.",
+      "estado": "LANCADO",
+      "esforco": 2,
+      "impacto": 5,
+      "data_submissao": "2026-09-29T09:30:00Z",
+      "data_lancamento": "2026-11-20T12:00:00Z"
+    }
+  },
+  {
+    "model": "pedidos.pedido",
+    "pk": 30,
+    "fields": {
+      "autor": 6,
+      "categoria": 3,
+      "release": 3,
+      "titulo": "Pesquisar por código do pedido",
+      "problema": "Nas reuniões falamos pelos códigos e a pesquisa só aceitava o título.",
+      "estado": "LANCADO",
+      "esforco": 1,
+      "impacto": 3,
+      "data_submissao": "2026-10-01T09:40:00Z",
+      "data_lancamento": "2026-11-20T12:00:00Z"
+    }
+  },
+  {
+    "model": "pedidos.pedido",
+    "pk": 31,
+    "fields": {
+      "autor": 7,
+      "categoria": 4,
+      "release": 3,
+      "titulo": "Guardar o rascunho ao escrever",
+      "problema": "Perdi um pedido inteiro quando a ligação caiu a meio.",
+      "estado": "LANCADO",
+      "esforco": 2,
+      "impacto": 4,
+      "data_submissao": "2026-10-02T09:50:00Z",
+      "data_lancamento": "2026-11-20T12:00:00Z"
+    }
+  },
+  {
+    "model": "pedidos.pedido",
+    "pk": 32,
+    "fields": {
+      "autor": 8,
+      "categoria": 5,
+      "release": 3,
+      "titulo": "Recuperar a palavra-passe",
+      "problema": "Quem se esquecia da palavra-passe tinha de telefonar para o suporte.",
+      "estado": "LANCADO",
+      "esforco": 2,
+      "impacto": 5,
+      "data_submissao": "2026-10-05T09:00:00Z",
+      "data_lancamento": "2026-11-20T12:00:00Z"
     }
   },
   {
@@ -420,6 +747,356 @@
       "tags": "pdf, relatórios",
       "autor": 3,
       "data": "2026-12-02T09:00:00Z"
+    }
+  },
+  {
+    "model": "pedidos.versaopedido",
+    "pk": 2,
+    "fields": {
+      "pedido": 8,
+      "numero": 1,
+      "titulo": "Atalhos de teclado",
+      "problema": "Uso a aplicação o dia inteiro e ter de ir sempre ao rato para criar um pedido atrasa-me.",
+      "categoria": "Usabilidade",
+      "tags": "",
+      "autor": 6,
+      "data": "2026-11-09T09:00:00Z"
+    }
+  },
+  {
+    "model": "pedidos.versaopedido",
+    "pk": 3,
+    "fields": {
+      "pedido": 9,
+      "numero": 1,
+      "titulo": "Pesquisa mais rápida",
+      "problema": "Com mais de mil registos, a pesquisa demora vários segundos a responder.",
+      "categoria": "Desempenho",
+      "tags": "",
+      "autor": 7,
+      "data": "2026-11-10T09:10:00Z"
+    }
+  },
+  {
+    "model": "pedidos.versaopedido",
+    "pk": 4,
+    "fields": {
+      "pedido": 10,
+      "numero": 1,
+      "titulo": "Autenticação em dois passos",
+      "problema": "A nossa política de segurança exige um segundo fator para todas as ferramentas internas.",
+      "categoria": "Segurança",
+      "tags": "",
+      "autor": 8,
+      "data": "2026-11-10T09:20:00Z"
+    }
+  },
+  {
+    "model": "pedidos.versaopedido",
+    "pk": 5,
+    "fields": {
+      "pedido": 11,
+      "numero": 1,
+      "titulo": "Relatórios em PDF",
+      "problema": "Os clientes pedem-nos os relatórios num formato que não possam alterar.",
+      "categoria": "Relatórios",
+      "tags": "",
+      "autor": 3,
+      "data": "2026-10-28T09:30:00Z"
+    }
+  },
+  {
+    "model": "pedidos.versaopedido",
+    "pk": 6,
+    "fields": {
+      "pedido": 12,
+      "numero": 1,
+      "titulo": "Importar contactos de CSV",
+      "problema": "Ao mudar para esta ferramenta tivemos de escrever 300 contactos um a um.",
+      "categoria": "Integrações",
+      "tags": "",
+      "autor": 6,
+      "data": "2026-10-29T09:40:00Z"
+    }
+  },
+  {
+    "model": "pedidos.versaopedido",
+    "pk": 7,
+    "fields": {
+      "pedido": 13,
+      "numero": 1,
+      "titulo": "Guardar filtros favoritos",
+      "problema": "Todos os dias volto a escolher os mesmos cinco filtros na lista.",
+      "categoria": "Usabilidade",
+      "tags": "",
+      "autor": 7,
+      "data": "2026-11-02T09:50:00Z"
+    }
+  },
+  {
+    "model": "pedidos.versaopedido",
+    "pk": 8,
+    "fields": {
+      "pedido": 14,
+      "numero": 1,
+      "titulo": "Registo de quem alterou o quê",
+      "problema": "Numa auditoria não conseguimos provar quem mudou um valor nem quando.",
+      "categoria": "Segurança",
+      "tags": "",
+      "autor": 8,
+      "data": "2026-11-03T09:00:00Z"
+    }
+  },
+  {
+    "model": "pedidos.versaopedido",
+    "pk": 9,
+    "fields": {
+      "pedido": 15,
+      "numero": 1,
+      "titulo": "Integração com fax",
+      "problema": "Alguns fornecedores ainda nos pedem os documentos por fax.",
+      "categoria": "Integrações",
+      "tags": "",
+      "autor": 2,
+      "data": "2026-10-21T09:10:00Z"
+    }
+  },
+  {
+    "model": "pedidos.versaopedido",
+    "pk": 10,
+    "fields": {
+      "pedido": 16,
+      "numero": 1,
+      "titulo": "Tema com as cores de cada utilizador",
+      "problema": "Gostava de escolher as minhas próprias cores para a aplicação.",
+      "categoria": "Usabilidade",
+      "tags": "",
+      "autor": 6,
+      "data": "2026-10-24T09:20:00Z"
+    }
+  },
+  {
+    "model": "pedidos.versaopedido",
+    "pk": 11,
+    "fields": {
+      "pedido": 17,
+      "numero": 1,
+      "titulo": "Versão para Windows XP",
+      "problema": "Temos dois computadores antigos na fábrica que ainda usam Windows XP.",
+      "categoria": "Desempenho",
+      "tags": "",
+      "autor": 7,
+      "data": "2026-10-26T09:30:00Z"
+    }
+  },
+  {
+    "model": "pedidos.versaopedido",
+    "pk": 12,
+    "fields": {
+      "pedido": 18,
+      "numero": 1,
+      "titulo": "Enviar relatórios por SMS",
+      "problema": "Queria receber o relatório completo por SMS todas as manhãs.",
+      "categoria": "Relatórios",
+      "tags": "",
+      "autor": 8,
+      "data": "2026-10-27T09:40:00Z"
+    }
+  },
+  {
+    "model": "pedidos.versaopedido",
+    "pk": 13,
+    "fields": {
+      "pedido": 19,
+      "numero": 1,
+      "titulo": "Integração com o Google Calendar",
+      "problema": "Marcamos as entregas à mão no calendário e esquecemo-nos de as atualizar.",
+      "categoria": "Integrações",
+      "tags": "",
+      "autor": 2,
+      "data": "2026-10-23T09:50:00Z"
+    }
+  },
+  {
+    "model": "pedidos.versaopedido",
+    "pk": 14,
+    "fields": {
+      "pedido": 20,
+      "numero": 1,
+      "titulo": "Página inicial à medida",
+      "problema": "Cada pessoa da equipa precisa de ver indicadores diferentes logo ao entrar.",
+      "categoria": "Usabilidade",
+      "tags": "",
+      "autor": 6,
+      "data": "2026-10-25T09:00:00Z"
+    }
+  },
+  {
+    "model": "pedidos.versaopedido",
+    "pk": 15,
+    "fields": {
+      "pedido": 21,
+      "numero": 1,
+      "titulo": "Carregar listas longas por páginas",
+      "problema": "A lista de clientes bloqueia o browser quando tem mais de 5 000 linhas.",
+      "categoria": "Desempenho",
+      "tags": "",
+      "autor": 7,
+      "data": "2026-10-27T09:10:00Z"
+    }
+  },
+  {
+    "model": "pedidos.versaopedido",
+    "pk": 16,
+    "fields": {
+      "pedido": 22,
+      "numero": 1,
+      "titulo": "Terminar sessões inativas",
+      "problema": "Há computadores partilhados onde a sessão fica aberta o dia inteiro.",
+      "categoria": "Segurança",
+      "tags": "",
+      "autor": 8,
+      "data": "2026-10-28T09:20:00Z"
+    }
+  },
+  {
+    "model": "pedidos.versaopedido",
+    "pk": 17,
+    "fields": {
+      "pedido": 23,
+      "numero": 1,
+      "titulo": "Gráficos nos relatórios",
+      "problema": "As tabelas de números não chegam para as reuniões com a direção.",
+      "categoria": "Relatórios",
+      "tags": "",
+      "autor": 2,
+      "data": "2026-10-15T09:30:00Z"
+    }
+  },
+  {
+    "model": "pedidos.versaopedido",
+    "pk": 18,
+    "fields": {
+      "pedido": 24,
+      "numero": 1,
+      "titulo": "Integração com o Microsoft Teams",
+      "problema": "A outra metade da empresa usa o Teams e fica sem receber os avisos.",
+      "categoria": "Integrações",
+      "tags": "",
+      "autor": 3,
+      "data": "2026-10-16T09:40:00Z"
+    }
+  },
+  {
+    "model": "pedidos.versaopedido",
+    "pk": 19,
+    "fields": {
+      "pedido": 25,
+      "numero": 1,
+      "titulo": "Anular a última ação",
+      "problema": "Apaguei um registo por engano e não havia forma de voltar atrás.",
+      "categoria": "Usabilidade",
+      "tags": "",
+      "autor": 6,
+      "data": "2026-10-17T09:50:00Z"
+    }
+  },
+  {
+    "model": "pedidos.versaopedido",
+    "pk": 20,
+    "fields": {
+      "pedido": 26,
+      "numero": 1,
+      "titulo": "Abrir a aplicação mais depressa",
+      "problema": "O primeiro ecrã demora mais de seis segundos em redes lentas.",
+      "categoria": "Desempenho",
+      "tags": "",
+      "autor": 7,
+      "data": "2026-10-18T09:00:00Z"
+    }
+  },
+  {
+    "model": "pedidos.versaopedido",
+    "pk": 21,
+    "fields": {
+      "pedido": 27,
+      "numero": 1,
+      "titulo": "Regras para palavras-passe fortes",
+      "problema": "Há contas com palavras-passe de quatro letras.",
+      "categoria": "Segurança",
+      "tags": "",
+      "autor": 8,
+      "data": "2026-10-19T09:10:00Z"
+    }
+  },
+  {
+    "model": "pedidos.versaopedido",
+    "pk": 22,
+    "fields": {
+      "pedido": 28,
+      "numero": 1,
+      "titulo": "Filtrar relatórios por datas",
+      "problema": "Só conseguíamos ver o mês inteiro e precisamos de comparar semanas.",
+      "categoria": "Relatórios",
+      "tags": "",
+      "autor": 2,
+      "data": "2026-09-28T09:20:00Z"
+    }
+  },
+  {
+    "model": "pedidos.versaopedido",
+    "pk": 23,
+    "fields": {
+      "pedido": 29,
+      "numero": 1,
+      "titulo": "Avisos por e-mail",
+      "problema": "Só sabíamos das alterações se abríssemos a aplicação.",
+      "categoria": "Integrações",
+      "tags": "",
+      "autor": 3,
+      "data": "2026-09-29T09:30:00Z"
+    }
+  },
+  {
+    "model": "pedidos.versaopedido",
+    "pk": 24,
+    "fields": {
+      "pedido": 30,
+      "numero": 1,
+      "titulo": "Pesquisar por código do pedido",
+      "problema": "Nas reuniões falamos pelos códigos e a pesquisa só aceitava o título.",
+      "categoria": "Usabilidade",
+      "tags": "",
+      "autor": 6,
+      "data": "2026-10-01T09:40:00Z"
+    }
+  },
+  {
+    "model": "pedidos.versaopedido",
+    "pk": 25,
+    "fields": {
+      "pedido": 31,
+      "numero": 1,
+      "titulo": "Guardar o rascunho ao escrever",
+      "problema": "Perdi um pedido inteiro quando a ligação caiu a meio.",
+      "categoria": "Desempenho",
+      "tags": "",
+      "autor": 7,
+      "data": "2026-10-02T09:50:00Z"
+    }
+  },
+  {
+    "model": "pedidos.versaopedido",
+    "pk": 26,
+    "fields": {
+      "pedido": 32,
+      "numero": 1,
+      "titulo": "Recuperar a palavra-passe",
+      "problema": "Quem se esquecia da palavra-passe tinha de telefonar para o suporte.",
+      "categoria": "Segurança",
+      "tags": "",
+      "autor": 8,
+      "data": "2026-10-05T09:00:00Z"
     }
   },
   {
@@ -480,6 +1157,1264 @@
       "de": "PLANEADO",
       "para": "EM_DESENVOLVIMENTO",
       "data": "2026-12-01T09:00:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 7,
+    "fields": {
+      "pedido": 8,
+      "de": "SUBMETIDO",
+      "para": "EM_TRIAGEM",
+      "data": "2026-11-09T09:01:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 8,
+    "fields": {
+      "pedido": 9,
+      "de": "SUBMETIDO",
+      "para": "EM_TRIAGEM",
+      "data": "2026-11-10T09:11:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 9,
+    "fields": {
+      "pedido": 10,
+      "de": "SUBMETIDO",
+      "para": "EM_TRIAGEM",
+      "data": "2026-11-10T09:21:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 10,
+    "fields": {
+      "pedido": 11,
+      "de": "SUBMETIDO",
+      "para": "EM_TRIAGEM",
+      "data": "2026-10-28T09:31:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 11,
+    "fields": {
+      "pedido": 11,
+      "de": "EM_TRIAGEM",
+      "para": "APROVADO",
+      "data": "2026-10-30T09:30:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 12,
+    "fields": {
+      "pedido": 12,
+      "de": "SUBMETIDO",
+      "para": "EM_TRIAGEM",
+      "data": "2026-10-29T09:41:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 13,
+    "fields": {
+      "pedido": 12,
+      "de": "EM_TRIAGEM",
+      "para": "APROVADO",
+      "data": "2026-10-31T09:40:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 14,
+    "fields": {
+      "pedido": 13,
+      "de": "SUBMETIDO",
+      "para": "EM_TRIAGEM",
+      "data": "2026-11-02T09:51:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 15,
+    "fields": {
+      "pedido": 13,
+      "de": "EM_TRIAGEM",
+      "para": "APROVADO",
+      "data": "2026-11-04T09:50:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 16,
+    "fields": {
+      "pedido": 14,
+      "de": "SUBMETIDO",
+      "para": "EM_TRIAGEM",
+      "data": "2026-11-03T09:01:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 17,
+    "fields": {
+      "pedido": 14,
+      "de": "EM_TRIAGEM",
+      "para": "APROVADO",
+      "data": "2026-11-05T09:00:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 18,
+    "fields": {
+      "pedido": 15,
+      "de": "SUBMETIDO",
+      "para": "EM_TRIAGEM",
+      "data": "2026-10-21T09:11:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 19,
+    "fields": {
+      "pedido": 15,
+      "de": "EM_TRIAGEM",
+      "para": "REJEITADO",
+      "data": "2026-10-23T09:10:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 20,
+    "fields": {
+      "pedido": 16,
+      "de": "SUBMETIDO",
+      "para": "EM_TRIAGEM",
+      "data": "2026-10-24T09:21:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 21,
+    "fields": {
+      "pedido": 16,
+      "de": "EM_TRIAGEM",
+      "para": "REJEITADO",
+      "data": "2026-10-26T09:20:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 22,
+    "fields": {
+      "pedido": 17,
+      "de": "SUBMETIDO",
+      "para": "EM_TRIAGEM",
+      "data": "2026-10-26T09:31:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 23,
+    "fields": {
+      "pedido": 17,
+      "de": "EM_TRIAGEM",
+      "para": "REJEITADO",
+      "data": "2026-10-28T09:30:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 24,
+    "fields": {
+      "pedido": 18,
+      "de": "SUBMETIDO",
+      "para": "EM_TRIAGEM",
+      "data": "2026-10-27T09:41:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 25,
+    "fields": {
+      "pedido": 18,
+      "de": "EM_TRIAGEM",
+      "para": "REJEITADO",
+      "data": "2026-10-29T09:40:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 26,
+    "fields": {
+      "pedido": 19,
+      "de": "SUBMETIDO",
+      "para": "EM_TRIAGEM",
+      "data": "2026-10-23T09:51:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 27,
+    "fields": {
+      "pedido": 19,
+      "de": "EM_TRIAGEM",
+      "para": "APROVADO",
+      "data": "2026-10-25T09:50:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 28,
+    "fields": {
+      "pedido": 19,
+      "de": "APROVADO",
+      "para": "PLANEADO",
+      "data": "2026-10-28T09:50:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 29,
+    "fields": {
+      "pedido": 20,
+      "de": "SUBMETIDO",
+      "para": "EM_TRIAGEM",
+      "data": "2026-10-25T09:01:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 30,
+    "fields": {
+      "pedido": 20,
+      "de": "EM_TRIAGEM",
+      "para": "APROVADO",
+      "data": "2026-10-27T09:00:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 31,
+    "fields": {
+      "pedido": 20,
+      "de": "APROVADO",
+      "para": "PLANEADO",
+      "data": "2026-10-30T09:00:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 32,
+    "fields": {
+      "pedido": 21,
+      "de": "SUBMETIDO",
+      "para": "EM_TRIAGEM",
+      "data": "2026-10-27T09:11:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 33,
+    "fields": {
+      "pedido": 21,
+      "de": "EM_TRIAGEM",
+      "para": "APROVADO",
+      "data": "2026-10-29T09:10:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 34,
+    "fields": {
+      "pedido": 21,
+      "de": "APROVADO",
+      "para": "PLANEADO",
+      "data": "2026-11-01T09:10:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 35,
+    "fields": {
+      "pedido": 22,
+      "de": "SUBMETIDO",
+      "para": "EM_TRIAGEM",
+      "data": "2026-10-28T09:21:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 36,
+    "fields": {
+      "pedido": 22,
+      "de": "EM_TRIAGEM",
+      "para": "APROVADO",
+      "data": "2026-10-30T09:20:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 37,
+    "fields": {
+      "pedido": 22,
+      "de": "APROVADO",
+      "para": "PLANEADO",
+      "data": "2026-11-02T09:20:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 38,
+    "fields": {
+      "pedido": 23,
+      "de": "SUBMETIDO",
+      "para": "EM_TRIAGEM",
+      "data": "2026-10-15T09:31:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 39,
+    "fields": {
+      "pedido": 23,
+      "de": "EM_TRIAGEM",
+      "para": "APROVADO",
+      "data": "2026-10-17T09:30:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 40,
+    "fields": {
+      "pedido": 23,
+      "de": "APROVADO",
+      "para": "PLANEADO",
+      "data": "2026-10-20T09:30:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 41,
+    "fields": {
+      "pedido": 23,
+      "de": "PLANEADO",
+      "para": "EM_DESENVOLVIMENTO",
+      "data": "2026-12-03T09:00:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 42,
+    "fields": {
+      "pedido": 24,
+      "de": "SUBMETIDO",
+      "para": "EM_TRIAGEM",
+      "data": "2026-10-16T09:41:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 43,
+    "fields": {
+      "pedido": 24,
+      "de": "EM_TRIAGEM",
+      "para": "APROVADO",
+      "data": "2026-10-18T09:40:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 44,
+    "fields": {
+      "pedido": 24,
+      "de": "APROVADO",
+      "para": "PLANEADO",
+      "data": "2026-10-21T09:40:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 45,
+    "fields": {
+      "pedido": 24,
+      "de": "PLANEADO",
+      "para": "EM_DESENVOLVIMENTO",
+      "data": "2026-12-03T09:00:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 46,
+    "fields": {
+      "pedido": 25,
+      "de": "SUBMETIDO",
+      "para": "EM_TRIAGEM",
+      "data": "2026-10-17T09:51:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 47,
+    "fields": {
+      "pedido": 25,
+      "de": "EM_TRIAGEM",
+      "para": "APROVADO",
+      "data": "2026-10-19T09:50:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 48,
+    "fields": {
+      "pedido": 25,
+      "de": "APROVADO",
+      "para": "PLANEADO",
+      "data": "2026-10-22T09:50:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 49,
+    "fields": {
+      "pedido": 25,
+      "de": "PLANEADO",
+      "para": "EM_DESENVOLVIMENTO",
+      "data": "2026-12-03T09:00:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 50,
+    "fields": {
+      "pedido": 26,
+      "de": "SUBMETIDO",
+      "para": "EM_TRIAGEM",
+      "data": "2026-10-18T09:01:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 51,
+    "fields": {
+      "pedido": 26,
+      "de": "EM_TRIAGEM",
+      "para": "APROVADO",
+      "data": "2026-10-20T09:00:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 52,
+    "fields": {
+      "pedido": 26,
+      "de": "APROVADO",
+      "para": "PLANEADO",
+      "data": "2026-10-23T09:00:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 53,
+    "fields": {
+      "pedido": 26,
+      "de": "PLANEADO",
+      "para": "EM_DESENVOLVIMENTO",
+      "data": "2026-12-03T09:00:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 54,
+    "fields": {
+      "pedido": 27,
+      "de": "SUBMETIDO",
+      "para": "EM_TRIAGEM",
+      "data": "2026-10-19T09:11:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 55,
+    "fields": {
+      "pedido": 27,
+      "de": "EM_TRIAGEM",
+      "para": "APROVADO",
+      "data": "2026-10-21T09:10:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 56,
+    "fields": {
+      "pedido": 27,
+      "de": "APROVADO",
+      "para": "PLANEADO",
+      "data": "2026-10-24T09:10:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 57,
+    "fields": {
+      "pedido": 27,
+      "de": "PLANEADO",
+      "para": "EM_DESENVOLVIMENTO",
+      "data": "2026-12-03T09:00:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 58,
+    "fields": {
+      "pedido": 28,
+      "de": "SUBMETIDO",
+      "para": "EM_TRIAGEM",
+      "data": "2026-09-28T09:21:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 59,
+    "fields": {
+      "pedido": 28,
+      "de": "EM_TRIAGEM",
+      "para": "APROVADO",
+      "data": "2026-09-30T09:20:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 60,
+    "fields": {
+      "pedido": 28,
+      "de": "APROVADO",
+      "para": "PLANEADO",
+      "data": "2026-10-03T09:20:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 61,
+    "fields": {
+      "pedido": 28,
+      "de": "PLANEADO",
+      "para": "LANCADO",
+      "data": "2026-11-20T12:00:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 62,
+    "fields": {
+      "pedido": 29,
+      "de": "SUBMETIDO",
+      "para": "EM_TRIAGEM",
+      "data": "2026-09-29T09:31:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 63,
+    "fields": {
+      "pedido": 29,
+      "de": "EM_TRIAGEM",
+      "para": "APROVADO",
+      "data": "2026-10-01T09:30:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 64,
+    "fields": {
+      "pedido": 29,
+      "de": "APROVADO",
+      "para": "PLANEADO",
+      "data": "2026-10-04T09:30:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 65,
+    "fields": {
+      "pedido": 29,
+      "de": "PLANEADO",
+      "para": "LANCADO",
+      "data": "2026-11-20T12:00:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 66,
+    "fields": {
+      "pedido": 30,
+      "de": "SUBMETIDO",
+      "para": "EM_TRIAGEM",
+      "data": "2026-10-01T09:41:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 67,
+    "fields": {
+      "pedido": 30,
+      "de": "EM_TRIAGEM",
+      "para": "APROVADO",
+      "data": "2026-10-03T09:40:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 68,
+    "fields": {
+      "pedido": 30,
+      "de": "APROVADO",
+      "para": "PLANEADO",
+      "data": "2026-10-06T09:40:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 69,
+    "fields": {
+      "pedido": 30,
+      "de": "PLANEADO",
+      "para": "LANCADO",
+      "data": "2026-11-20T12:00:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 70,
+    "fields": {
+      "pedido": 31,
+      "de": "SUBMETIDO",
+      "para": "EM_TRIAGEM",
+      "data": "2026-10-02T09:51:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 71,
+    "fields": {
+      "pedido": 31,
+      "de": "EM_TRIAGEM",
+      "para": "APROVADO",
+      "data": "2026-10-04T09:50:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 72,
+    "fields": {
+      "pedido": 31,
+      "de": "APROVADO",
+      "para": "PLANEADO",
+      "data": "2026-10-07T09:50:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 73,
+    "fields": {
+      "pedido": 31,
+      "de": "PLANEADO",
+      "para": "LANCADO",
+      "data": "2026-11-20T12:00:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 74,
+    "fields": {
+      "pedido": 32,
+      "de": "SUBMETIDO",
+      "para": "EM_TRIAGEM",
+      "data": "2026-10-05T09:01:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 75,
+    "fields": {
+      "pedido": 32,
+      "de": "EM_TRIAGEM",
+      "para": "APROVADO",
+      "data": "2026-10-07T09:00:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 76,
+    "fields": {
+      "pedido": 32,
+      "de": "APROVADO",
+      "para": "PLANEADO",
+      "data": "2026-10-10T09:00:00Z"
+    }
+  },
+  {
+    "model": "pedidos.transicaoestado",
+    "pk": 77,
+    "fields": {
+      "pedido": 32,
+      "de": "PLANEADO",
+      "para": "LANCADO",
+      "data": "2026-11-20T12:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 2,
+      "pedido": 2,
+      "data": "2026-10-27T10:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 3,
+      "pedido": 1,
+      "data": "2026-10-27T11:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 2,
+      "pedido": 3,
+      "data": "2026-10-21T09:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 3,
+      "pedido": 3,
+      "data": "2026-10-21T09:05:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 2,
+      "pedido": 5,
+      "data": "2026-10-23T09:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 2,
+      "pedido": 6,
+      "data": "2026-12-02T10:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 2,
+      "pedido": 8,
+      "data": "2026-11-09T10:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 3,
+      "pedido": 9,
+      "data": "2026-11-10T10:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 6,
+      "pedido": 9,
+      "data": "2026-11-10T11:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 8,
+      "pedido": 9,
+      "data": "2026-11-10T12:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 2,
+      "pedido": 10,
+      "data": "2026-11-10T10:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 3,
+      "pedido": 10,
+      "data": "2026-11-10T11:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 6,
+      "pedido": 10,
+      "data": "2026-11-10T12:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 7,
+      "pedido": 10,
+      "data": "2026-11-10T13:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 6,
+      "pedido": 11,
+      "data": "2026-10-28T10:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 7,
+      "pedido": 11,
+      "data": "2026-10-28T11:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 2,
+      "pedido": 12,
+      "data": "2026-10-29T10:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 8,
+      "pedido": 12,
+      "data": "2026-10-29T11:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 3,
+      "pedido": 13,
+      "data": "2026-11-02T10:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 2,
+      "pedido": 14,
+      "data": "2026-11-03T10:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 3,
+      "pedido": 14,
+      "data": "2026-11-03T11:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 6,
+      "pedido": 14,
+      "data": "2026-11-03T12:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 7,
+      "pedido": 15,
+      "data": "2026-10-21T10:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 3,
+      "pedido": 18,
+      "data": "2026-10-27T10:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 6,
+      "pedido": 19,
+      "data": "2026-10-23T10:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 7,
+      "pedido": 19,
+      "data": "2026-10-23T11:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 8,
+      "pedido": 19,
+      "data": "2026-10-23T12:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 2,
+      "pedido": 20,
+      "data": "2026-10-25T10:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 3,
+      "pedido": 20,
+      "data": "2026-10-25T11:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 8,
+      "pedido": 21,
+      "data": "2026-10-27T10:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 2,
+      "pedido": 22,
+      "data": "2026-10-28T10:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 6,
+      "pedido": 22,
+      "data": "2026-10-28T11:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 7,
+      "pedido": 22,
+      "data": "2026-10-28T12:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 3,
+      "pedido": 23,
+      "data": "2026-10-15T10:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 6,
+      "pedido": 23,
+      "data": "2026-10-15T11:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 7,
+      "pedido": 23,
+      "data": "2026-10-15T12:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 8,
+      "pedido": 23,
+      "data": "2026-10-15T13:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 1,
+      "pedido": 23,
+      "data": "2026-10-15T14:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 2,
+      "pedido": 24,
+      "data": "2026-10-16T10:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 8,
+      "pedido": 24,
+      "data": "2026-10-16T11:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 2,
+      "pedido": 25,
+      "data": "2026-10-17T10:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 3,
+      "pedido": 25,
+      "data": "2026-10-17T11:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 7,
+      "pedido": 25,
+      "data": "2026-10-17T12:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 6,
+      "pedido": 26,
+      "data": "2026-10-18T10:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 2,
+      "pedido": 27,
+      "data": "2026-10-19T10:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 3,
+      "pedido": 27,
+      "data": "2026-10-19T11:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 3,
+      "pedido": 28,
+      "data": "2026-09-28T10:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 6,
+      "pedido": 28,
+      "data": "2026-09-28T11:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 7,
+      "pedido": 28,
+      "data": "2026-09-28T12:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 2,
+      "pedido": 29,
+      "data": "2026-09-29T10:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 6,
+      "pedido": 29,
+      "data": "2026-09-29T11:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 8,
+      "pedido": 29,
+      "data": "2026-09-29T12:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 1,
+      "pedido": 29,
+      "data": "2026-09-29T13:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 2,
+      "pedido": 30,
+      "data": "2026-10-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 7,
+      "pedido": 30,
+      "data": "2026-10-01T11:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 3,
+      "pedido": 31,
+      "data": "2026-10-02T10:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 8,
+      "pedido": 31,
+      "data": "2026-10-02T11:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 2,
+      "pedido": 32,
+      "data": "2026-10-05T10:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 3,
+      "pedido": 32,
+      "data": "2026-10-05T11:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 6,
+      "pedido": 32,
+      "data": "2026-10-05T12:00:00Z"
+    }
+  },
+  {
+    "model": "priorizacao.voto",
+    "fields": {
+      "utilizador": 7,
+      "pedido": 32,
+      "data": "2026-10-05T13:00:00Z"
+    }
+  },
+  {
+    "model": "backlog.sprint",
+    "pk": 1,
+    "fields": {
+      "equipa": 1,
+      "numero": 1,
+      "objetivo": "Relatórios agendados prontos para a beta",
+      "data_inicio": "2026-11-16",
+      "data_fim": "2026-11-27"
+    }
+  },
+  {
+    "model": "backlog.sprint",
+    "pk": 2,
+    "fields": {
+      "equipa": 1,
+      "numero": 2,
+      "objetivo": "Agendamento de relatórios",
+      "data_inicio": "2026-11-30",
+      "data_fim": "2026-12-11"
+    }
+  },
+  {
+    "model": "requisitos.userstory",
+    "pk": 1,
+    "fields": {
+      "pedido": 5,
+      "sprint": 2,
+      "responsavel": 5,
+      "descricao": "Como gestora, eu preciso de agendar o envio semanal de um relatório, para que a direção o receba sem eu ter de me lembrar.",
+      "story_points": 5,
+      "ordem_backlog": 1,
+      "estado": "EM_PROGRESSO",
+      "gerada_por_ia": false,
+      "data_inicio": "2026-12-01T09:00:00Z"
+    }
+  },
+  {
+    "model": "requisitos.userstory",
+    "pk": 2,
+    "fields": {
+      "pedido": 5,
+      "descricao": "Como gestora, eu preciso de escolher quem recebe o relatório agendado, para que chegue às pessoas certas.",
+      "story_points": 3,
+      "ordem_backlog": 2,
+      "estado": "A_FAZER",
+      "gerada_por_ia": false
+    }
+  },
+  {
+    "model": "requisitos.userstory",
+    "pk": 3,
+    "fields": {
+      "pedido": 5,
+      "descricao": "Como gestora, eu preciso de pausar um agendamento, para que não sejam enviados relatórios nas férias.",
+      "ordem_backlog": 3,
+      "estado": "A_FAZER",
+      "gerada_por_ia": false
     }
   },
   {
@@ -547,6 +2482,265 @@
     }
   },
   {
+    "model": "requisitos.userstory",
+    "pk": 8,
+    "fields": {
+      "pedido": 28,
+      "sprint": 1,
+      "responsavel": 5,
+      "descricao": "Como analista, eu preciso de escolher um intervalo de datas no relatório, para que possa comparar semanas.",
+      "story_points": 3,
+      "ordem_backlog": 8,
+      "estado": "CONCLUIDO",
+      "gerada_por_ia": false,
+      "data_inicio": "2026-11-17T09:00:00Z",
+      "data_conclusao": "2026-11-20T17:00:00Z"
+    }
+  },
+  {
+    "model": "requisitos.userstory",
+    "pk": 9,
+    "fields": {
+      "pedido": 29,
+      "sprint": 1,
+      "responsavel": 9,
+      "descricao": "Como cliente, eu preciso de receber um e-mail quando um pedido meu muda de estado, para que não tenha de abrir a aplicação.",
+      "story_points": 5,
+      "ordem_backlog": 9,
+      "estado": "CONCLUIDO",
+      "gerada_por_ia": false,
+      "data_inicio": "2026-11-17T09:00:00Z",
+      "data_conclusao": "2026-11-20T17:00:00Z"
+    }
+  },
+  {
+    "model": "requisitos.userstory",
+    "pk": 10,
+    "fields": {
+      "pedido": 30,
+      "sprint": 1,
+      "responsavel": 5,
+      "descricao": "Como gestor, eu preciso de pesquisar pelo código do pedido, para que o encontre durante as reuniões.",
+      "story_points": 2,
+      "ordem_backlog": 10,
+      "estado": "CONCLUIDO",
+      "gerada_por_ia": false,
+      "data_inicio": "2026-11-17T09:00:00Z",
+      "data_conclusao": "2026-11-20T17:00:00Z"
+    }
+  },
+  {
+    "model": "requisitos.userstory",
+    "pk": 11,
+    "fields": {
+      "pedido": 31,
+      "sprint": 1,
+      "responsavel": 9,
+      "descricao": "Como cliente, eu preciso de que o rascunho fique guardado enquanto escrevo, para que não perca o texto se a ligação cair.",
+      "story_points": 3,
+      "ordem_backlog": 11,
+      "estado": "CONCLUIDO",
+      "gerada_por_ia": false,
+      "data_inicio": "2026-11-17T09:00:00Z",
+      "data_conclusao": "2026-11-20T17:00:00Z"
+    }
+  },
+  {
+    "model": "requisitos.userstory",
+    "pk": 12,
+    "fields": {
+      "pedido": 32,
+      "sprint": 1,
+      "responsavel": 5,
+      "descricao": "Como utilizador, eu preciso de recuperar a palavra-passe por e-mail, para que não dependa do suporte.",
+      "story_points": 5,
+      "ordem_backlog": 12,
+      "estado": "CONCLUIDO",
+      "gerada_por_ia": false,
+      "data_inicio": "2026-11-17T09:00:00Z",
+      "data_conclusao": "2026-11-20T17:00:00Z"
+    }
+  },
+  {
+    "model": "requisitos.userstory",
+    "pk": 13,
+    "fields": {
+      "pedido": 23,
+      "sprint": 2,
+      "responsavel": 5,
+      "descricao": "Como gestora, eu preciso de ver um gráfico de barras no relatório mensal, para que apresente a evolução à direção.",
+      "story_points": 5,
+      "ordem_backlog": 13,
+      "estado": "EM_REVISAO",
+      "gerada_por_ia": true,
+      "data_inicio": "2026-12-03T09:00:00Z"
+    }
+  },
+  {
+    "model": "requisitos.userstory",
+    "pk": 14,
+    "fields": {
+      "pedido": 23,
+      "sprint": 2,
+      "responsavel": 9,
+      "descricao": "Como gestora, eu preciso de exportar o gráfico como imagem, para que o cole numa apresentação.",
+      "story_points": 3,
+      "ordem_backlog": 14,
+      "estado": "A_FAZER",
+      "gerada_por_ia": true
+    }
+  },
+  {
+    "model": "requisitos.userstory",
+    "pk": 15,
+    "fields": {
+      "pedido": 24,
+      "sprint": 2,
+      "responsavel": 9,
+      "descricao": "Como utilizador do Teams, eu preciso de receber os avisos num canal, para que a equipa os veja onde trabalha.",
+      "story_points": 5,
+      "ordem_backlog": 15,
+      "estado": "EM_PROGRESSO",
+      "gerada_por_ia": false,
+      "data_inicio": "2026-12-03T09:00:00Z"
+    }
+  },
+  {
+    "model": "requisitos.userstory",
+    "pk": 16,
+    "fields": {
+      "pedido": 25,
+      "sprint": 2,
+      "responsavel": 5,
+      "descricao": "Como utilizador, eu preciso de anular a última ação durante 10 segundos, para que possa corrigir um engano.",
+      "story_points": 5,
+      "ordem_backlog": 16,
+      "estado": "EM_PROGRESSO",
+      "gerada_por_ia": true,
+      "data_inicio": "2026-12-03T09:00:00Z"
+    }
+  },
+  {
+    "model": "requisitos.userstory",
+    "pk": 17,
+    "fields": {
+      "pedido": 26,
+      "sprint": null,
+      "responsavel": null,
+      "descricao": "Como utilizador, eu preciso de que o primeiro ecrã abra em menos de 2 segundos, para que possa trabalhar em redes lentas.",
+      "story_points": 8,
+      "ordem_backlog": 17,
+      "estado": "A_FAZER",
+      "gerada_por_ia": false
+    }
+  },
+  {
+    "model": "requisitos.userstory",
+    "pk": 18,
+    "fields": {
+      "pedido": 26,
+      "sprint": 2,
+      "responsavel": 5,
+      "descricao": "Como programador, eu preciso de medir o tempo de arranque em cada versão, para que uma regressão seja detetada.",
+      "story_points": 3,
+      "ordem_backlog": 18,
+      "estado": "EM_PROGRESSO",
+      "gerada_por_ia": false,
+      "data_inicio": "2026-12-03T09:00:00Z"
+    }
+  },
+  {
+    "model": "requisitos.userstory",
+    "pk": 19,
+    "fields": {
+      "pedido": 27,
+      "sprint": 2,
+      "responsavel": 9,
+      "descricao": "Como administrador, eu preciso de exigir palavras-passe com pelo menos 10 caracteres, para que as contas fiquem protegidas.",
+      "story_points": 2,
+      "ordem_backlog": 19,
+      "estado": "EM_REVISAO",
+      "gerada_por_ia": false,
+      "data_inicio": "2026-12-03T09:00:00Z"
+    }
+  },
+  {
+    "model": "requisitos.userstory",
+    "pk": 20,
+    "fields": {
+      "pedido": 19,
+      "sprint": null,
+      "responsavel": null,
+      "descricao": "Como gestor de projeto, eu preciso de ver as entregas no Google Calendar, para que não as marque à mão.",
+      "story_points": 5,
+      "ordem_backlog": 20,
+      "estado": "A_FAZER",
+      "gerada_por_ia": true
+    }
+  },
+  {
+    "model": "requisitos.userstory",
+    "pk": 21,
+    "fields": {
+      "pedido": 20,
+      "sprint": null,
+      "responsavel": null,
+      "descricao": "Como utilizador, eu preciso de escolher os indicadores da página inicial, para que veja primeiro o que me interessa.",
+      "story_points": 8,
+      "ordem_backlog": 21,
+      "estado": "A_FAZER",
+      "gerada_por_ia": true
+    }
+  },
+  {
+    "model": "requisitos.userstory",
+    "pk": 22,
+    "fields": {
+      "pedido": 21,
+      "sprint": null,
+      "responsavel": null,
+      "descricao": "Como utilizador, eu preciso de que a lista carregue 50 linhas de cada vez, para que o browser não bloqueie.",
+      "story_points": 3,
+      "ordem_backlog": 22,
+      "estado": "A_FAZER",
+      "gerada_por_ia": false
+    }
+  },
+  {
+    "model": "requisitos.userstory",
+    "pk": 23,
+    "fields": {
+      "pedido": 22,
+      "sprint": null,
+      "responsavel": null,
+      "descricao": "Como administrador, eu preciso de terminar a sessão ao fim de 30 minutos sem atividade, para que um computador partilhado não fique aberto.",
+      "story_points": 3,
+      "ordem_backlog": 23,
+      "estado": "A_FAZER",
+      "gerada_por_ia": false
+    }
+  },
+  {
+    "model": "requisitos.criterioaceitacao",
+    "pk": 1,
+    "fields": {
+      "user_story": 1,
+      "dado": "que tenho um relatório guardado",
+      "quando": "escolho o dia da semana e a hora do envio",
+      "entao": "o relatório é enviado por e-mail nesse dia, todas as semanas"
+    }
+  },
+  {
+    "model": "requisitos.criterioaceitacao",
+    "pk": 2,
+    "fields": {
+      "user_story": 2,
+      "dado": "que estou a agendar um relatório",
+      "quando": "acrescento endereços de e-mail",
+      "entao": "todos os endereços recebem o relatório"
+    }
+  },
+  {
     "model": "requisitos.criterioaceitacao",
     "pk": 3,
     "fields": {
@@ -554,6 +2748,176 @@
       "dado": "que um relatório foi enviado",
       "quando": "abro o histórico",
       "entao": "vejo a data e os destinatários do envio"
+    }
+  },
+  {
+    "model": "requisitos.criterioaceitacao",
+    "pk": 4,
+    "fields": {
+      "user_story": 8,
+      "dado": "que estou num relatório",
+      "quando": "escolho a data de início e a de fim",
+      "entao": "só aparecem os registos desse intervalo"
+    }
+  },
+  {
+    "model": "requisitos.criterioaceitacao",
+    "pk": 5,
+    "fields": {
+      "user_story": 9,
+      "dado": "que submeti um pedido",
+      "quando": "o pedido passa a Planeado",
+      "entao": "recebo um e-mail com o novo estado"
+    }
+  },
+  {
+    "model": "requisitos.criterioaceitacao",
+    "pk": 6,
+    "fields": {
+      "user_story": 10,
+      "dado": "que existe o pedido F-028",
+      "quando": "pesquiso por F-028",
+      "entao": "o pedido aparece em primeiro lugar"
+    }
+  },
+  {
+    "model": "requisitos.criterioaceitacao",
+    "pk": 7,
+    "fields": {
+      "user_story": 11,
+      "dado": "que estou a escrever um pedido",
+      "quando": "fecho o separador e volto a abrir",
+      "entao": "o texto que escrevi continua lá"
+    }
+  },
+  {
+    "model": "requisitos.criterioaceitacao",
+    "pk": 8,
+    "fields": {
+      "user_story": 12,
+      "dado": "que me esqueci da palavra-passe",
+      "quando": "peço a recuperação com o meu e-mail",
+      "entao": "recebo uma ligação válida durante 30 minutos"
+    }
+  },
+  {
+    "model": "requisitos.criterioaceitacao",
+    "pk": 9,
+    "fields": {
+      "user_story": 13,
+      "dado": "um relatório com dados de três meses",
+      "quando": "abro o separador Gráficos",
+      "entao": "vejo uma barra por mês"
+    }
+  },
+  {
+    "model": "requisitos.criterioaceitacao",
+    "pk": 10,
+    "fields": {
+      "user_story": 14,
+      "dado": "que estou a ver um gráfico",
+      "quando": "clico em Exportar imagem",
+      "entao": "é descarregado um ficheiro PNG"
+    }
+  },
+  {
+    "model": "requisitos.criterioaceitacao",
+    "pk": 11,
+    "fields": {
+      "user_story": 15,
+      "dado": "que liguei um canal do Teams",
+      "quando": "um pedido muda de estado",
+      "entao": "aparece uma mensagem nesse canal"
+    }
+  },
+  {
+    "model": "requisitos.criterioaceitacao",
+    "pk": 12,
+    "fields": {
+      "user_story": 16,
+      "dado": "que apaguei um registo",
+      "quando": "clico em Anular dentro de 10 segundos",
+      "entao": "o registo volta a aparecer"
+    }
+  },
+  {
+    "model": "requisitos.criterioaceitacao",
+    "pk": 13,
+    "fields": {
+      "user_story": 17,
+      "dado": "uma ligação 3G",
+      "quando": "abro a aplicação",
+      "entao": "o primeiro ecrã aparece em menos de 2 segundos"
+    }
+  },
+  {
+    "model": "requisitos.criterioaceitacao",
+    "pk": 14,
+    "fields": {
+      "user_story": 18,
+      "dado": "uma versão nova",
+      "quando": "a CI corre",
+      "entao": "o tempo de arranque fica registado"
+    }
+  },
+  {
+    "model": "requisitos.criterioaceitacao",
+    "pk": 15,
+    "fields": {
+      "user_story": 19,
+      "dado": "que estou a criar uma conta",
+      "quando": "escolho uma palavra-passe com 6 caracteres",
+      "entao": "o registo é recusado com uma mensagem clara"
+    }
+  },
+  {
+    "model": "requisitos.criterioaceitacao",
+    "pk": 16,
+    "fields": {
+      "user_story": 20,
+      "dado": "que liguei a minha conta Google",
+      "quando": "uma release recebe uma data",
+      "entao": "o evento aparece no meu calendário"
+    }
+  },
+  {
+    "model": "requisitos.criterioaceitacao",
+    "pk": 17,
+    "fields": {
+      "user_story": 22,
+      "dado": "uma lista com 5 000 linhas",
+      "quando": "abro a lista",
+      "entao": "aparecem as primeiras 50 e as outras ao deslocar"
+    }
+  },
+  {
+    "model": "requisitos.criterioaceitacao",
+    "pk": 18,
+    "fields": {
+      "user_story": 4,
+      "dado": "tenho pedidos com a etiqueta \"relatórios\"",
+      "quando": "filtro por essa etiqueta",
+      "entao": "vejo só os pedidos com ela"
+    }
+  },
+  {
+    "model": "requisitos.criterioaceitacao",
+    "pk": 19,
+    "fields": {
+      "user_story": 6,
+      "dado": "estou a submeter um pedido",
+      "quando": "escrevo \"pdf, relatórios\" nas etiquetas",
+      "entao": "o pedido fica com as duas etiquetas"
+    }
+  },
+  {
+    "model": "requisitos.criterioaceitacao",
+    "pk": 20,
+    "fields": {
+      "user_story": 7,
+      "dado": "um pedido tem etiquetas",
+      "quando": "abro a lista de pedidos",
+      "entao": "vejo as etiquetas junto ao título"
     }
   },
   {
@@ -580,6 +2944,1205 @@
       "mencionados": [
         1
       ]
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 1,
+    "fields": {
+      "utilizador": 2,
+      "pedido": 19,
+      "lida": false,
+      "data": "2026-11-05T11:00:00Z",
+      "mensagem": "O pedido \"Integração com o Google Calendar\" foi planeado para a release v1.1."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 2,
+    "fields": {
+      "utilizador": 6,
+      "pedido": 19,
+      "lida": false,
+      "data": "2026-11-05T11:00:00Z",
+      "mensagem": "O pedido \"Integração com o Google Calendar\" foi planeado para a release v1.1."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 3,
+    "fields": {
+      "utilizador": 7,
+      "pedido": 19,
+      "lida": false,
+      "data": "2026-11-05T11:00:00Z",
+      "mensagem": "O pedido \"Integração com o Google Calendar\" foi planeado para a release v1.1."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 4,
+    "fields": {
+      "utilizador": 8,
+      "pedido": 19,
+      "lida": false,
+      "data": "2026-11-05T11:00:00Z",
+      "mensagem": "O pedido \"Integração com o Google Calendar\" foi planeado para a release v1.1."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 5,
+    "fields": {
+      "utilizador": 6,
+      "pedido": 20,
+      "lida": false,
+      "data": "2026-11-05T11:00:00Z",
+      "mensagem": "O pedido \"Página inicial à medida\" foi planeado para a release v1.2."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 6,
+    "fields": {
+      "utilizador": 2,
+      "pedido": 20,
+      "lida": false,
+      "data": "2026-11-05T11:00:00Z",
+      "mensagem": "O pedido \"Página inicial à medida\" foi planeado para a release v1.2."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 7,
+    "fields": {
+      "utilizador": 3,
+      "pedido": 20,
+      "lida": false,
+      "data": "2026-11-05T11:00:00Z",
+      "mensagem": "O pedido \"Página inicial à medida\" foi planeado para a release v1.2."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 8,
+    "fields": {
+      "utilizador": 7,
+      "pedido": 21,
+      "lida": false,
+      "data": "2026-11-05T11:00:00Z",
+      "mensagem": "O pedido \"Carregar listas longas por páginas\" foi planeado para a release v1.2."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 9,
+    "fields": {
+      "utilizador": 8,
+      "pedido": 21,
+      "lida": false,
+      "data": "2026-11-05T11:00:00Z",
+      "mensagem": "O pedido \"Carregar listas longas por páginas\" foi planeado para a release v1.2."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 10,
+    "fields": {
+      "utilizador": 8,
+      "pedido": 22,
+      "lida": false,
+      "data": "2026-11-05T11:00:00Z",
+      "mensagem": "O pedido \"Terminar sessões inativas\" foi planeado para a release v1.2."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 11,
+    "fields": {
+      "utilizador": 2,
+      "pedido": 22,
+      "lida": false,
+      "data": "2026-11-05T11:00:00Z",
+      "mensagem": "O pedido \"Terminar sessões inativas\" foi planeado para a release v1.2."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 12,
+    "fields": {
+      "utilizador": 6,
+      "pedido": 22,
+      "lida": false,
+      "data": "2026-11-05T11:00:00Z",
+      "mensagem": "O pedido \"Terminar sessões inativas\" foi planeado para a release v1.2."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 13,
+    "fields": {
+      "utilizador": 7,
+      "pedido": 22,
+      "lida": false,
+      "data": "2026-11-05T11:00:00Z",
+      "mensagem": "O pedido \"Terminar sessões inativas\" foi planeado para a release v1.2."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 14,
+    "fields": {
+      "utilizador": 2,
+      "pedido": 23,
+      "lida": true,
+      "data": "2026-10-21T11:00:00Z",
+      "mensagem": "O pedido \"Gráficos nos relatórios\" foi planeado para a release v1.1."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 15,
+    "fields": {
+      "utilizador": 3,
+      "pedido": 23,
+      "lida": true,
+      "data": "2026-10-21T11:00:00Z",
+      "mensagem": "O pedido \"Gráficos nos relatórios\" foi planeado para a release v1.1."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 16,
+    "fields": {
+      "utilizador": 6,
+      "pedido": 23,
+      "lida": true,
+      "data": "2026-10-21T11:00:00Z",
+      "mensagem": "O pedido \"Gráficos nos relatórios\" foi planeado para a release v1.1."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 17,
+    "fields": {
+      "utilizador": 7,
+      "pedido": 23,
+      "lida": true,
+      "data": "2026-10-21T11:00:00Z",
+      "mensagem": "O pedido \"Gráficos nos relatórios\" foi planeado para a release v1.1."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 18,
+    "fields": {
+      "utilizador": 8,
+      "pedido": 23,
+      "lida": true,
+      "data": "2026-10-21T11:00:00Z",
+      "mensagem": "O pedido \"Gráficos nos relatórios\" foi planeado para a release v1.1."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 19,
+    "fields": {
+      "utilizador": 1,
+      "pedido": 23,
+      "lida": true,
+      "data": "2026-10-21T11:00:00Z",
+      "mensagem": "O pedido \"Gráficos nos relatórios\" foi planeado para a release v1.1."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 20,
+    "fields": {
+      "utilizador": 2,
+      "pedido": 23,
+      "lida": false,
+      "data": "2026-11-09T10:00:00Z",
+      "mensagem": "O pedido \"Gráficos nos relatórios\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 21,
+    "fields": {
+      "utilizador": 3,
+      "pedido": 23,
+      "lida": false,
+      "data": "2026-11-09T10:00:00Z",
+      "mensagem": "O pedido \"Gráficos nos relatórios\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 22,
+    "fields": {
+      "utilizador": 6,
+      "pedido": 23,
+      "lida": false,
+      "data": "2026-11-09T10:00:00Z",
+      "mensagem": "O pedido \"Gráficos nos relatórios\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 23,
+    "fields": {
+      "utilizador": 7,
+      "pedido": 23,
+      "lida": false,
+      "data": "2026-11-09T10:00:00Z",
+      "mensagem": "O pedido \"Gráficos nos relatórios\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 24,
+    "fields": {
+      "utilizador": 8,
+      "pedido": 23,
+      "lida": false,
+      "data": "2026-11-09T10:00:00Z",
+      "mensagem": "O pedido \"Gráficos nos relatórios\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 25,
+    "fields": {
+      "utilizador": 1,
+      "pedido": 23,
+      "lida": false,
+      "data": "2026-11-09T10:00:00Z",
+      "mensagem": "O pedido \"Gráficos nos relatórios\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 26,
+    "fields": {
+      "utilizador": 3,
+      "pedido": 24,
+      "lida": true,
+      "data": "2026-10-21T11:00:00Z",
+      "mensagem": "O pedido \"Integração com o Microsoft Teams\" foi planeado para a release v1.1."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 27,
+    "fields": {
+      "utilizador": 2,
+      "pedido": 24,
+      "lida": true,
+      "data": "2026-10-21T11:00:00Z",
+      "mensagem": "O pedido \"Integração com o Microsoft Teams\" foi planeado para a release v1.1."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 28,
+    "fields": {
+      "utilizador": 8,
+      "pedido": 24,
+      "lida": true,
+      "data": "2026-10-21T11:00:00Z",
+      "mensagem": "O pedido \"Integração com o Microsoft Teams\" foi planeado para a release v1.1."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 29,
+    "fields": {
+      "utilizador": 3,
+      "pedido": 24,
+      "lida": false,
+      "data": "2026-11-09T10:00:00Z",
+      "mensagem": "O pedido \"Integração com o Microsoft Teams\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 30,
+    "fields": {
+      "utilizador": 2,
+      "pedido": 24,
+      "lida": false,
+      "data": "2026-11-09T10:00:00Z",
+      "mensagem": "O pedido \"Integração com o Microsoft Teams\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 31,
+    "fields": {
+      "utilizador": 8,
+      "pedido": 24,
+      "lida": false,
+      "data": "2026-11-09T10:00:00Z",
+      "mensagem": "O pedido \"Integração com o Microsoft Teams\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 32,
+    "fields": {
+      "utilizador": 6,
+      "pedido": 25,
+      "lida": true,
+      "data": "2026-10-21T11:00:00Z",
+      "mensagem": "O pedido \"Anular a última ação\" foi planeado para a release v1.1."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 33,
+    "fields": {
+      "utilizador": 2,
+      "pedido": 25,
+      "lida": true,
+      "data": "2026-10-21T11:00:00Z",
+      "mensagem": "O pedido \"Anular a última ação\" foi planeado para a release v1.1."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 34,
+    "fields": {
+      "utilizador": 3,
+      "pedido": 25,
+      "lida": true,
+      "data": "2026-10-21T11:00:00Z",
+      "mensagem": "O pedido \"Anular a última ação\" foi planeado para a release v1.1."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 35,
+    "fields": {
+      "utilizador": 7,
+      "pedido": 25,
+      "lida": true,
+      "data": "2026-10-21T11:00:00Z",
+      "mensagem": "O pedido \"Anular a última ação\" foi planeado para a release v1.1."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 36,
+    "fields": {
+      "utilizador": 6,
+      "pedido": 25,
+      "lida": false,
+      "data": "2026-11-09T10:00:00Z",
+      "mensagem": "O pedido \"Anular a última ação\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 37,
+    "fields": {
+      "utilizador": 2,
+      "pedido": 25,
+      "lida": false,
+      "data": "2026-11-09T10:00:00Z",
+      "mensagem": "O pedido \"Anular a última ação\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 38,
+    "fields": {
+      "utilizador": 3,
+      "pedido": 25,
+      "lida": false,
+      "data": "2026-11-09T10:00:00Z",
+      "mensagem": "O pedido \"Anular a última ação\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 39,
+    "fields": {
+      "utilizador": 7,
+      "pedido": 25,
+      "lida": false,
+      "data": "2026-11-09T10:00:00Z",
+      "mensagem": "O pedido \"Anular a última ação\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 40,
+    "fields": {
+      "utilizador": 7,
+      "pedido": 26,
+      "lida": true,
+      "data": "2026-10-21T11:00:00Z",
+      "mensagem": "O pedido \"Abrir a aplicação mais depressa\" foi planeado para a release v1.1."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 41,
+    "fields": {
+      "utilizador": 6,
+      "pedido": 26,
+      "lida": true,
+      "data": "2026-10-21T11:00:00Z",
+      "mensagem": "O pedido \"Abrir a aplicação mais depressa\" foi planeado para a release v1.1."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 42,
+    "fields": {
+      "utilizador": 7,
+      "pedido": 26,
+      "lida": false,
+      "data": "2026-11-09T10:00:00Z",
+      "mensagem": "O pedido \"Abrir a aplicação mais depressa\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 43,
+    "fields": {
+      "utilizador": 6,
+      "pedido": 26,
+      "lida": false,
+      "data": "2026-11-09T10:00:00Z",
+      "mensagem": "O pedido \"Abrir a aplicação mais depressa\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 44,
+    "fields": {
+      "utilizador": 8,
+      "pedido": 27,
+      "lida": true,
+      "data": "2026-10-21T11:00:00Z",
+      "mensagem": "O pedido \"Regras para palavras-passe fortes\" foi planeado para a release v1.1."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 45,
+    "fields": {
+      "utilizador": 2,
+      "pedido": 27,
+      "lida": true,
+      "data": "2026-10-21T11:00:00Z",
+      "mensagem": "O pedido \"Regras para palavras-passe fortes\" foi planeado para a release v1.1."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 46,
+    "fields": {
+      "utilizador": 3,
+      "pedido": 27,
+      "lida": true,
+      "data": "2026-10-21T11:00:00Z",
+      "mensagem": "O pedido \"Regras para palavras-passe fortes\" foi planeado para a release v1.1."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 47,
+    "fields": {
+      "utilizador": 8,
+      "pedido": 27,
+      "lida": false,
+      "data": "2026-11-09T10:00:00Z",
+      "mensagem": "O pedido \"Regras para palavras-passe fortes\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 48,
+    "fields": {
+      "utilizador": 2,
+      "pedido": 27,
+      "lida": false,
+      "data": "2026-11-09T10:00:00Z",
+      "mensagem": "O pedido \"Regras para palavras-passe fortes\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 49,
+    "fields": {
+      "utilizador": 3,
+      "pedido": 27,
+      "lida": false,
+      "data": "2026-11-09T10:00:00Z",
+      "mensagem": "O pedido \"Regras para palavras-passe fortes\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 50,
+    "fields": {
+      "utilizador": 2,
+      "pedido": 28,
+      "lida": true,
+      "data": "2026-10-07T11:00:00Z",
+      "mensagem": "O pedido \"Filtrar relatórios por datas\" foi planeado para a release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 51,
+    "fields": {
+      "utilizador": 3,
+      "pedido": 28,
+      "lida": true,
+      "data": "2026-10-07T11:00:00Z",
+      "mensagem": "O pedido \"Filtrar relatórios por datas\" foi planeado para a release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 52,
+    "fields": {
+      "utilizador": 6,
+      "pedido": 28,
+      "lida": true,
+      "data": "2026-10-07T11:00:00Z",
+      "mensagem": "O pedido \"Filtrar relatórios por datas\" foi planeado para a release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 53,
+    "fields": {
+      "utilizador": 7,
+      "pedido": 28,
+      "lida": true,
+      "data": "2026-10-07T11:00:00Z",
+      "mensagem": "O pedido \"Filtrar relatórios por datas\" foi planeado para a release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 54,
+    "fields": {
+      "utilizador": 2,
+      "pedido": 28,
+      "lida": true,
+      "data": "2026-10-20T09:00:00Z",
+      "mensagem": "O pedido \"Filtrar relatórios por datas\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 55,
+    "fields": {
+      "utilizador": 3,
+      "pedido": 28,
+      "lida": true,
+      "data": "2026-10-20T09:00:00Z",
+      "mensagem": "O pedido \"Filtrar relatórios por datas\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 56,
+    "fields": {
+      "utilizador": 6,
+      "pedido": 28,
+      "lida": true,
+      "data": "2026-10-20T09:00:00Z",
+      "mensagem": "O pedido \"Filtrar relatórios por datas\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 57,
+    "fields": {
+      "utilizador": 7,
+      "pedido": 28,
+      "lida": true,
+      "data": "2026-10-20T09:00:00Z",
+      "mensagem": "O pedido \"Filtrar relatórios por datas\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 58,
+    "fields": {
+      "utilizador": 2,
+      "pedido": 28,
+      "lida": true,
+      "data": "2026-10-30T16:00:00Z",
+      "mensagem": "O pedido \"Filtrar relatórios por datas\" foi lançado na release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 59,
+    "fields": {
+      "utilizador": 3,
+      "pedido": 28,
+      "lida": true,
+      "data": "2026-10-30T16:00:00Z",
+      "mensagem": "O pedido \"Filtrar relatórios por datas\" foi lançado na release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 60,
+    "fields": {
+      "utilizador": 6,
+      "pedido": 28,
+      "lida": true,
+      "data": "2026-10-30T16:00:00Z",
+      "mensagem": "O pedido \"Filtrar relatórios por datas\" foi lançado na release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 61,
+    "fields": {
+      "utilizador": 7,
+      "pedido": 28,
+      "lida": true,
+      "data": "2026-10-30T16:00:00Z",
+      "mensagem": "O pedido \"Filtrar relatórios por datas\" foi lançado na release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 62,
+    "fields": {
+      "utilizador": 3,
+      "pedido": 29,
+      "lida": true,
+      "data": "2026-10-07T11:00:00Z",
+      "mensagem": "O pedido \"Avisos por e-mail\" foi planeado para a release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 63,
+    "fields": {
+      "utilizador": 2,
+      "pedido": 29,
+      "lida": true,
+      "data": "2026-10-07T11:00:00Z",
+      "mensagem": "O pedido \"Avisos por e-mail\" foi planeado para a release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 64,
+    "fields": {
+      "utilizador": 6,
+      "pedido": 29,
+      "lida": true,
+      "data": "2026-10-07T11:00:00Z",
+      "mensagem": "O pedido \"Avisos por e-mail\" foi planeado para a release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 65,
+    "fields": {
+      "utilizador": 8,
+      "pedido": 29,
+      "lida": true,
+      "data": "2026-10-07T11:00:00Z",
+      "mensagem": "O pedido \"Avisos por e-mail\" foi planeado para a release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 66,
+    "fields": {
+      "utilizador": 1,
+      "pedido": 29,
+      "lida": true,
+      "data": "2026-10-07T11:00:00Z",
+      "mensagem": "O pedido \"Avisos por e-mail\" foi planeado para a release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 67,
+    "fields": {
+      "utilizador": 3,
+      "pedido": 29,
+      "lida": true,
+      "data": "2026-10-20T09:00:00Z",
+      "mensagem": "O pedido \"Avisos por e-mail\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 68,
+    "fields": {
+      "utilizador": 2,
+      "pedido": 29,
+      "lida": true,
+      "data": "2026-10-20T09:00:00Z",
+      "mensagem": "O pedido \"Avisos por e-mail\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 69,
+    "fields": {
+      "utilizador": 6,
+      "pedido": 29,
+      "lida": true,
+      "data": "2026-10-20T09:00:00Z",
+      "mensagem": "O pedido \"Avisos por e-mail\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 70,
+    "fields": {
+      "utilizador": 8,
+      "pedido": 29,
+      "lida": true,
+      "data": "2026-10-20T09:00:00Z",
+      "mensagem": "O pedido \"Avisos por e-mail\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 71,
+    "fields": {
+      "utilizador": 1,
+      "pedido": 29,
+      "lida": true,
+      "data": "2026-10-20T09:00:00Z",
+      "mensagem": "O pedido \"Avisos por e-mail\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 72,
+    "fields": {
+      "utilizador": 3,
+      "pedido": 29,
+      "lida": true,
+      "data": "2026-10-30T16:00:00Z",
+      "mensagem": "O pedido \"Avisos por e-mail\" foi lançado na release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 73,
+    "fields": {
+      "utilizador": 2,
+      "pedido": 29,
+      "lida": true,
+      "data": "2026-10-30T16:00:00Z",
+      "mensagem": "O pedido \"Avisos por e-mail\" foi lançado na release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 74,
+    "fields": {
+      "utilizador": 6,
+      "pedido": 29,
+      "lida": true,
+      "data": "2026-10-30T16:00:00Z",
+      "mensagem": "O pedido \"Avisos por e-mail\" foi lançado na release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 75,
+    "fields": {
+      "utilizador": 8,
+      "pedido": 29,
+      "lida": true,
+      "data": "2026-10-30T16:00:00Z",
+      "mensagem": "O pedido \"Avisos por e-mail\" foi lançado na release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 76,
+    "fields": {
+      "utilizador": 1,
+      "pedido": 29,
+      "lida": true,
+      "data": "2026-10-30T16:00:00Z",
+      "mensagem": "O pedido \"Avisos por e-mail\" foi lançado na release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 77,
+    "fields": {
+      "utilizador": 6,
+      "pedido": 30,
+      "lida": true,
+      "data": "2026-10-07T11:00:00Z",
+      "mensagem": "O pedido \"Pesquisar por código do pedido\" foi planeado para a release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 78,
+    "fields": {
+      "utilizador": 2,
+      "pedido": 30,
+      "lida": true,
+      "data": "2026-10-07T11:00:00Z",
+      "mensagem": "O pedido \"Pesquisar por código do pedido\" foi planeado para a release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 79,
+    "fields": {
+      "utilizador": 7,
+      "pedido": 30,
+      "lida": true,
+      "data": "2026-10-07T11:00:00Z",
+      "mensagem": "O pedido \"Pesquisar por código do pedido\" foi planeado para a release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 80,
+    "fields": {
+      "utilizador": 6,
+      "pedido": 30,
+      "lida": true,
+      "data": "2026-10-20T09:00:00Z",
+      "mensagem": "O pedido \"Pesquisar por código do pedido\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 81,
+    "fields": {
+      "utilizador": 2,
+      "pedido": 30,
+      "lida": true,
+      "data": "2026-10-20T09:00:00Z",
+      "mensagem": "O pedido \"Pesquisar por código do pedido\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 82,
+    "fields": {
+      "utilizador": 7,
+      "pedido": 30,
+      "lida": true,
+      "data": "2026-10-20T09:00:00Z",
+      "mensagem": "O pedido \"Pesquisar por código do pedido\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 83,
+    "fields": {
+      "utilizador": 6,
+      "pedido": 30,
+      "lida": true,
+      "data": "2026-10-30T16:00:00Z",
+      "mensagem": "O pedido \"Pesquisar por código do pedido\" foi lançado na release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 84,
+    "fields": {
+      "utilizador": 2,
+      "pedido": 30,
+      "lida": true,
+      "data": "2026-10-30T16:00:00Z",
+      "mensagem": "O pedido \"Pesquisar por código do pedido\" foi lançado na release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 85,
+    "fields": {
+      "utilizador": 7,
+      "pedido": 30,
+      "lida": true,
+      "data": "2026-10-30T16:00:00Z",
+      "mensagem": "O pedido \"Pesquisar por código do pedido\" foi lançado na release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 86,
+    "fields": {
+      "utilizador": 7,
+      "pedido": 31,
+      "lida": true,
+      "data": "2026-10-07T11:00:00Z",
+      "mensagem": "O pedido \"Guardar o rascunho ao escrever\" foi planeado para a release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 87,
+    "fields": {
+      "utilizador": 3,
+      "pedido": 31,
+      "lida": true,
+      "data": "2026-10-07T11:00:00Z",
+      "mensagem": "O pedido \"Guardar o rascunho ao escrever\" foi planeado para a release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 88,
+    "fields": {
+      "utilizador": 8,
+      "pedido": 31,
+      "lida": true,
+      "data": "2026-10-07T11:00:00Z",
+      "mensagem": "O pedido \"Guardar o rascunho ao escrever\" foi planeado para a release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 89,
+    "fields": {
+      "utilizador": 7,
+      "pedido": 31,
+      "lida": true,
+      "data": "2026-10-20T09:00:00Z",
+      "mensagem": "O pedido \"Guardar o rascunho ao escrever\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 90,
+    "fields": {
+      "utilizador": 3,
+      "pedido": 31,
+      "lida": true,
+      "data": "2026-10-20T09:00:00Z",
+      "mensagem": "O pedido \"Guardar o rascunho ao escrever\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 91,
+    "fields": {
+      "utilizador": 8,
+      "pedido": 31,
+      "lida": true,
+      "data": "2026-10-20T09:00:00Z",
+      "mensagem": "O pedido \"Guardar o rascunho ao escrever\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 92,
+    "fields": {
+      "utilizador": 7,
+      "pedido": 31,
+      "lida": true,
+      "data": "2026-10-30T16:00:00Z",
+      "mensagem": "O pedido \"Guardar o rascunho ao escrever\" foi lançado na release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 93,
+    "fields": {
+      "utilizador": 3,
+      "pedido": 31,
+      "lida": true,
+      "data": "2026-10-30T16:00:00Z",
+      "mensagem": "O pedido \"Guardar o rascunho ao escrever\" foi lançado na release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 94,
+    "fields": {
+      "utilizador": 8,
+      "pedido": 31,
+      "lida": true,
+      "data": "2026-10-30T16:00:00Z",
+      "mensagem": "O pedido \"Guardar o rascunho ao escrever\" foi lançado na release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 95,
+    "fields": {
+      "utilizador": 8,
+      "pedido": 32,
+      "lida": true,
+      "data": "2026-10-07T11:00:00Z",
+      "mensagem": "O pedido \"Recuperar a palavra-passe\" foi planeado para a release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 96,
+    "fields": {
+      "utilizador": 2,
+      "pedido": 32,
+      "lida": true,
+      "data": "2026-10-07T11:00:00Z",
+      "mensagem": "O pedido \"Recuperar a palavra-passe\" foi planeado para a release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 97,
+    "fields": {
+      "utilizador": 3,
+      "pedido": 32,
+      "lida": true,
+      "data": "2026-10-07T11:00:00Z",
+      "mensagem": "O pedido \"Recuperar a palavra-passe\" foi planeado para a release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 98,
+    "fields": {
+      "utilizador": 6,
+      "pedido": 32,
+      "lida": true,
+      "data": "2026-10-07T11:00:00Z",
+      "mensagem": "O pedido \"Recuperar a palavra-passe\" foi planeado para a release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 99,
+    "fields": {
+      "utilizador": 7,
+      "pedido": 32,
+      "lida": true,
+      "data": "2026-10-07T11:00:00Z",
+      "mensagem": "O pedido \"Recuperar a palavra-passe\" foi planeado para a release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 100,
+    "fields": {
+      "utilizador": 8,
+      "pedido": 32,
+      "lida": true,
+      "data": "2026-10-20T09:00:00Z",
+      "mensagem": "O pedido \"Recuperar a palavra-passe\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 101,
+    "fields": {
+      "utilizador": 2,
+      "pedido": 32,
+      "lida": true,
+      "data": "2026-10-20T09:00:00Z",
+      "mensagem": "O pedido \"Recuperar a palavra-passe\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 102,
+    "fields": {
+      "utilizador": 3,
+      "pedido": 32,
+      "lida": true,
+      "data": "2026-10-20T09:00:00Z",
+      "mensagem": "O pedido \"Recuperar a palavra-passe\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 103,
+    "fields": {
+      "utilizador": 6,
+      "pedido": 32,
+      "lida": true,
+      "data": "2026-10-20T09:00:00Z",
+      "mensagem": "O pedido \"Recuperar a palavra-passe\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 104,
+    "fields": {
+      "utilizador": 7,
+      "pedido": 32,
+      "lida": true,
+      "data": "2026-10-20T09:00:00Z",
+      "mensagem": "O pedido \"Recuperar a palavra-passe\" entrou em desenvolvimento."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 105,
+    "fields": {
+      "utilizador": 8,
+      "pedido": 32,
+      "lida": true,
+      "data": "2026-10-30T16:00:00Z",
+      "mensagem": "O pedido \"Recuperar a palavra-passe\" foi lançado na release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 106,
+    "fields": {
+      "utilizador": 2,
+      "pedido": 32,
+      "lida": true,
+      "data": "2026-10-30T16:00:00Z",
+      "mensagem": "O pedido \"Recuperar a palavra-passe\" foi lançado na release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 107,
+    "fields": {
+      "utilizador": 3,
+      "pedido": 32,
+      "lida": true,
+      "data": "2026-10-30T16:00:00Z",
+      "mensagem": "O pedido \"Recuperar a palavra-passe\" foi lançado na release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 108,
+    "fields": {
+      "utilizador": 6,
+      "pedido": 32,
+      "lida": true,
+      "data": "2026-10-30T16:00:00Z",
+      "mensagem": "O pedido \"Recuperar a palavra-passe\" foi lançado na release v1.0."
+    }
+  },
+  {
+    "model": "colaboracao.notificacao",
+    "pk": 109,
+    "fields": {
+      "utilizador": 7,
+      "pedido": 32,
+      "lida": true,
+      "data": "2026-10-30T16:00:00Z",
+      "mensagem": "O pedido \"Recuperar a palavra-passe\" foi lançado na release v1.0."
     }
   },
   {

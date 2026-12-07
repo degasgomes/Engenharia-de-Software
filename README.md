@@ -110,9 +110,10 @@ Reconstruída a partir do histórico do Git e dos pull requests.
 | Admin do Django | http://localhost:8000/admin/ |
 
 Na primeira execução, o back-end aplica as migrações e carrega os dados de exemplo
-(`backend/fixtures/dados_exemplo.json`, 49 objetos): 5 utilizadores, 1 equipa, 7 pedidos com
-etiquetas, votos, versões, histórico de estados e comentários, 5 User Stories, 1 Sprint, 3
-Releases e 2 ligações ao GitHub. Os dados só são carregados numa base de dados vazia e só porque
+(`backend/fixtures/dados_exemplo.json`, 377 objetos): 9 utilizadores, 1 equipa, 32 pedidos em
+todos os estados (com etiquetas, versões, histórico de estados e comentários), 61 votos, 23 User
+Stories, 2 Sprints (um terminado e um a decorrer), 3 Releases (uma publicada), 109 notificações e
+2 ligações ao GitHub. Os dados só são carregados numa base de dados vazia e só porque
 o `docker-compose.yml` define `CARREGAR_DADOS_EXEMPLO=1`.
 
 Os e-mails não são enviados de verdade em desenvolvimento: aparecem no registo do Worker
@@ -138,9 +139,9 @@ copia `.env.example` para `.env`, põe a tua chave em `ANTHROPIC_API_KEY` e volt
 |---|---|---|
 | Gestor de Produto (também admin do Django) | `tiago@exemplo.pt` | `demo-gestor-2026` |
 | Cliente | `sofia@exemplo.pt` | `demo-cliente-2026` |
-| Cliente | `joao@exemplo.pt` | `demo-cliente-2026` |
+| Cliente | `joao@exemplo.pt`, `ana@exemplo.pt`, `miguel@exemplo.pt`, `carla@exemplo.pt` | `demo-cliente-2026` |
 | Gestora de Projeto | `ines@exemplo.pt` | `demo-equipa-2026` |
-| Programador | `rui@exemplo.pt` | `demo-equipa-2026` |
+| Programador | `rui@exemplo.pt`, `marta@exemplo.pt` | `demo-equipa-2026` |
 
 O registo público cria sempre contas de **Cliente**. Os outros perfis atribuem-se no admin do Django.
 
