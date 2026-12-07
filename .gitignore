@@ -189,3 +189,4 @@ frontend/test-results/
 
 # Agenda do Celery beat (worker -B)
 celerybeat-schedule*
+docs/adr/
