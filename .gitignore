@@ -172,6 +172,15 @@ htmlcov/
 
 # Documentos: a pasta docs/ está no repositório; as versões antigas dos PDFs ficam só em local
 docs/versao_anterior/
+# Documentos internos da equipa: ficam só em local (no GitHub só os diagramas e modelos)
+docs/AGENT.md
+docs/HANDOFF.md
+docs/Guia_Estudo_Diagramas.pdf
+docs/Mini_Sprint3_Execucao.md
+docs/Sprint4_Plano_Completo.pdf
+docs/Sprint5_Plano_Completo.pdf
+docs/Sprint5_Checklist_Qualidade.md
+docs/notas_v1.0.0.md
 
 # Playwright
 frontend/playwright-report/
